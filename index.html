@@ -1010,6 +1010,154 @@ body.visor-on { background: var(--gray-100); }
   .emb-card { position:relative; } .emb-card .win-mini { position:absolute; top:8px; right:8px; } .emb-card .emb-name { padding-right:28px; }
 }
 body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app { display:none !important; }
+
+.pn-card { margin-top:16px; } .pn-tags { margin:0 0 10px; display:flex; gap:6px; flex-wrap:wrap; } .pn-tag { background:var(--gray-100); border-radius:999px; padding:3px 10px; font-size:12px; font-weight:600; color:var(--gray-600); }
+.pn-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px; }
+.pn-tile { display:flex; align-items:center; gap:10px; text-align:left; background:var(--gray-50,#F8FAFC); border:1px solid var(--gray-200); border-radius:12px; padding:10px 12px; cursor:pointer; font-family:inherit; color:inherit; }
+.dark .pn-tile { background:var(--gray-900,#0F172A); } .pn-tile:hover, .pn-tile.on { border-color:var(--blue-600); }
+.pn-ic { font-size:22px; } .pn-tn { flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; } .pn-tn b { font-size:13px; line-height:1.2; } .pn-tn small { font-size:11px; color:var(--gray-500); }
+.pn-bar { display:block; height:6px; background:var(--gray-200); border-radius:99px; overflow:hidden; } .pn-bar i { display:block; height:100%; background:var(--blue-600); border-radius:99px; }
+.pn-chip { font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; white-space:nowrap; }
+.pn-s-pendiente { background:#E2E8F0; color:#475569; } .pn-s-en_curso { background:#DBEAFE; color:#1D4ED8; } .pn-s-espera { background:#FEF3C7; color:#92400E; } .pn-s-lista { background:#DCFCE7; color:#166534; } .pn-s-bloqueada { background:#FEE2E2; color:#B91C1C; }
+.pn-rec { margin-top:14px; font-size:13px; color:var(--gray-600); display:flex; flex-direction:column; gap:3px; } .pn-rec span { color:var(--gray-400); }
+.pn-det { margin-top:14px; border-top:1px solid var(--gray-200); padding-top:14px; } .pn-dh { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:10px; } .pn-dt { font-size:17px; font-weight:800; flex:1; min-width:180px; }
+.pn-sel { font-size:12px; font-weight:600; display:flex; align-items:center; gap:6px; } .pn-sel select { padding:6px 8px; border-radius:8px; border:1px solid var(--gray-200); font-family:inherit; }
+.pn-aviso { background:#FEF2F2; color:#991B1B; border-radius:8px; padding:8px 12px; font-size:13px; margin-bottom:10px; }
+.pn-cols { display:grid; grid-template-columns:1fr 1fr; gap:18px; } @media (max-width:760px) { .pn-cols { grid-template-columns:1fr; } }
+.pn-h { font-size:13px; font-weight:800; margin:12px 0 6px; text-transform:uppercase; letter-spacing:.03em; color:var(--gray-500); }
+.pn-t, .pn-e { display:flex; align-items:center; gap:8px; padding:5px 0; border-bottom:1px dashed var(--gray-200); font-size:14px; } .pn-tx { flex:1; } .pn-t.hecha .pn-tx { text-decoration:line-through; color:var(--gray-400); } .pn-t small { color:var(--gray-500); }
+.pn-e a { flex:1; color:var(--blue-700); overflow-wrap:anywhere; } .pn-b { font-size:13px; padding:4px 0; border-bottom:1px dashed var(--gray-200); } .pn-b span { color:var(--gray-400); font-size:12px; margin-right:4px; }
+.pn-x { border:none; background:transparent; color:var(--gray-400); font-size:18px; cursor:pointer; line-height:1; padding:0 4px; } .pn-x:hover { color:var(--red,#DC2626); }
+.pn-form { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; } .pn-form input[type=text] { flex:1; min-width:140px; } .pn-form input { padding:8px 10px; border:1px solid var(--gray-200); border-radius:8px; font-family:inherit; font-size:14px; }
+.pn-files { display:flex; flex-wrap:wrap; gap:10px; margin:6px 0; } .pn-f { width:112px; display:flex; flex-direction:column; align-items:center; gap:3px; position:relative; font-size:12px; } .pn-f img, .pn-fdoc { width:112px; height:84px; object-fit:cover; border-radius:10px; background:var(--gray-100); border:1px solid var(--gray-200); cursor:pointer; font-size:30px; } .pn-f span { max-width:112px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .pn-f small { color:var(--gray-500); } .pn-f .pn-x { position:absolute; top:2px; right:4px; background:rgba(255,255,255,.85); border-radius:50%; width:20px; height:20px; font-size:15px; }
+.pn-up { width:112px; height:84px; border:2px dashed var(--gray-300,#CBD5E1); border-radius:10px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-weight:700; font-size:13px; color:var(--blue-700); } .pn-up:hover { border-color:var(--blue-600); }
+.pn-chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; } .pn-chip2 { border:1px solid var(--gray-200); background:var(--gray-100); border-radius:999px; padding:3px 10px; font-size:12px; cursor:pointer; font-family:inherit; }
+.pn-notas { width:100%; margin-top:6px; padding:8px 10px; border:1px solid var(--gray-200); border-radius:8px; font-family:inherit; font-size:14px; resize:vertical; box-sizing:border-box; }
+.pn-scroll { overflow-x:auto; } .pn-tabla { border-collapse:separate; border-spacing:4px; width:100%; font-size:13px; } .pn-tabla th { font-weight:700; text-align:center; vertical-align:bottom; padding:4px; } .pn-tabla thead th span { display:block; font-size:10px; font-weight:600; color:var(--gray-500); max-width:90px; margin:0 auto; } .pn-tabla tbody th { text-align:left; } .pn-lnk { border:none; background:none; font-weight:700; cursor:pointer; color:var(--blue-700); font-family:inherit; font-size:13px; text-align:left; }
+.pn-cel { width:100%; min-width:54px; border:none; border-radius:8px; padding:8px 4px; font-weight:800; font-size:12px; cursor:pointer; font-family:inherit; } .pn-na { text-align:center; color:var(--gray-300,#CBD5E1); } .pn-tot { text-align:center; } .pn-leyenda { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 10px; }
+.pn-det.pn-solo { margin-top:0; border-top:none; padding-top:0; }
+.pn-back { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--gray-200); background:var(--gray-100); color:var(--gray-700); border-radius:8px; padding:6px 12px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; }
+.pn-back:hover { background:var(--blue-50); border-color:var(--blue-500); color:var(--blue-700); }
+.dark .pn-back { background:var(--gray-700); border-color:var(--gray-600); color:var(--gray-100); }
+.pn-ficha { background:var(--gray-50,#F8FAFC); border:1px solid var(--gray-200); border-radius:12px; padding:14px; margin:10px 0 14px; }
+.dark .pn-ficha { background:var(--gray-900,#0F172A); border-color:var(--gray-700); }
+.pn-fsec { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.03em; color:var(--blue-700); margin:12px 0 8px; padding-top:10px; border-top:1px dashed var(--gray-200); }
+.pn-fsec:first-child { margin-top:0; padding-top:0; border-top:none; }
+.dark .pn-fsec { color:#93C5FD; border-color:var(--gray-700); }
+.pn-fgrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+@media (max-width:680px) { .pn-fgrid { grid-template-columns:1fr; } }
+.pn-fld { display:flex; flex-direction:column; gap:4px; min-width:0; }
+.pn-fld.full { grid-column:1 / -1; }
+.pn-fld label { font-size:12px; font-weight:700; color:var(--gray-700); display:flex; align-items:center; justify-content:space-between; gap:6px; }
+.dark .pn-fld label { color:var(--gray-200); }
+.pn-fld input, .pn-fld select, .pn-fld textarea { width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid var(--gray-200); border-radius:8px; font-family:inherit; font-size:13.5px; background:var(--white,#fff); color:var(--gray-900); }
+.dark .pn-fld input, .dark .pn-fld select, .dark .pn-fld textarea { background:var(--gray-800); border-color:var(--gray-600); color:var(--gray-100); }
+.pn-fld input:focus, .pn-fld select:focus, .pn-fld textarea:focus { border-color:var(--blue-600); outline:none; }
+.pn-qlink { font-size:11px; font-weight:700; color:var(--blue-600); text-decoration:none; }
+.pn-qlink:hover { text-decoration:underline; }
+.pn-chks { display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+.pn-chk { display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; background:var(--white,#fff); border:1px solid var(--gray-200); border-radius:999px; padding:5px 11px; cursor:pointer; }
+.dark .pn-chk { background:var(--gray-800); border-color:var(--gray-600); }
+.pn-fbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; padding-top:12px; border-top:1px solid var(--gray-200); }
+.dark .pn-fbar { border-color:var(--gray-700); }
+.pn-fopts { display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-size:12.5px; color:var(--gray-600); }
+.dark .pn-fopts { color:var(--gray-300); }
+.pn-fopts label { display:inline-flex; align-items:center; gap:5px; cursor:pointer; }
+.pn-fbtns { display:flex; flex-wrap:wrap; gap:8px; }
+
+/* ── Consolidado primera tarjeta, Tarjetas de Trabajo, Negocios 1-200, Vendedoras y Contratos GoMart ── */
+.dash-consol-card { border-left: 4px solid var(--blue-600); }
+.dash-consol-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 10px; margin-top:4px; }
+.dash-consol-item { background:var(--gray-100); border-radius:8px; padding:6px 8px; min-width:0; }
+.dark .dash-consol-item { background:var(--gray-700); }
+.dash-consol-item span { display:block; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.3px; color:var(--gray-400); }
+.dash-consol-item b { display:block; font-size:13px; font-weight:800; color:var(--gray-900); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dash-consol-item small { display:block; font-size:10px; color:var(--gray-400); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+@media (max-width:760px) { .dash-consol-grid { gap:4px 6px; } .dash-consol-item { padding:5px 6px; } .dash-consol-item b { font-size:11.5px; } }
+
+.tt-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(265px,1fr)); gap:14px; margin-bottom:24px; }
+.tt-card { background:var(--white); border:1px solid var(--gray-200); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow); cursor:pointer; transition:border-color .15s, box-shadow .15s; display:flex; flex-direction:column; gap:10px; position:relative; }
+.tt-card:hover { border-color:var(--blue-500); box-shadow:0 4px 14px rgba(15,23,42,0.10); }
+.tt-card.tt-cerrada { opacity:.72; border-style:dashed; }
+.tt-top { display:flex; align-items:flex-start; gap:10px; }
+.tt-ic { width:38px; height:38px; border-radius:10px; background:var(--blue-50); color:var(--blue-700); display:flex; align-items:center; justify-content:center; flex:none; }
+.dark .tt-ic { background:rgba(59,130,246,0.14); color:#93C5FD; }
+.tt-head { flex:1; min-width:0; }
+.tt-nom { font-size:14px; font-weight:800; color:var(--gray-900); line-height:1.25; overflow-wrap:anywhere; }
+.tt-desc { font-size:12px; color:var(--gray-400); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.tt-pill { display:inline-block; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.4px; padding:2px 8px; border-radius:999px; white-space:nowrap; }
+.tt-st-activo { background:#D1FAE5; color:#065F46; }
+.tt-st-desarrollo { background:#DBEAFE; color:#1E40AF; }
+.tt-st-planificacion { background:#FEF3C7; color:#92400E; }
+.tt-st-pausada { background:#FFEDD5; color:#9A3412; }
+.tt-st-cerrada { background:#E2E8F0; color:#475569; }
+.tt-nums { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; background:var(--gray-100); border-radius:8px; padding:8px; }
+.dark .tt-nums { background:var(--gray-700); }
+.tt-nums div span { display:block; font-size:10px; color:var(--gray-400); text-transform:uppercase; }
+.tt-nums div b { display:block; font-size:12px; color:var(--gray-900); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.tt-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:11.5px; color:var(--gray-400); flex-wrap:wrap; }
+.tt-link-badge { font-size:10.5px; font-weight:700; color:var(--blue-700); background:var(--blue-50); padding:2px 7px; border-radius:999px; }
+.dark .tt-link-badge { background:rgba(96,165,250,.15); color:#93C5FD; }
+
+.neg-top12-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; margin-bottom:20px; }
+.neg-top-card { background:var(--white); border:1px solid var(--gray-200); border-radius:10px; padding:14px; box-shadow:var(--shadow); cursor:pointer; transition:border-color .15s, box-shadow .15s; display:flex; flex-direction:column; gap:8px; }
+.neg-top-card:hover { border-color:var(--blue-500); box-shadow:0 4px 14px rgba(15,23,42,0.10); }
+.neg-top-card.imp { border-top:3px solid var(--gold); }
+.neg-top-h { display:flex; align-items:center; gap:8px; }
+.neg-num { display:inline-flex; align-items:center; justify-content:center; font-family:ui-monospace,Consolas,monospace; font-size:11px; font-weight:800; background:var(--blue-50); color:var(--blue-700); padding:2px 7px; border-radius:6px; flex:none; }
+.dark .neg-num { background:rgba(96,165,250,.15); color:#93C5FD; }
+.neg-top-nom { flex:1; min-width:0; font-size:14px; font-weight:700; color:var(--gray-900); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.neg-top-nom.vacio { color:var(--gray-400); font-weight:500; font-style:italic; }
+.neg-star { background:none; border:none; font-size:16px; cursor:pointer; line-height:1; padding:0 2px; color:var(--gray-400); flex:none; }
+.neg-star.on { color:var(--gold); }
+.neg-st { display:inline-block; font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:999px; white-space:nowrap; }
+.neg-st-sin_iniciar { background:#E2E8F0; color:#475569; }
+.neg-st-prospecto { background:#FEF3C7; color:#92400E; }
+.neg-st-gestion { background:#DBEAFE; color:#1E40AF; }
+.neg-st-activo { background:#DCFCE7; color:#166534; }
+.neg-st-pausado { background:#FFEDD5; color:#9A3412; }
+.neg-row-click { cursor:pointer; }
+.neg-row-click:hover td { background:var(--blue-50) !important; }
+.dark .neg-row-click:hover td { background:rgba(59,130,246,0.12) !important; }
+
+.vg-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(285px,1fr)); gap:14px; margin-top:14px; }
+.vg-card { background:var(--white); border:1px solid var(--gray-200); border-radius:10px; padding:16px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:10px; }
+.vg-st-activa { background:#DCFCE7; color:#166534; }
+.vg-st-prueba { background:#DBEAFE; color:#1E40AF; }
+.vg-st-pausada { background:#FEF3C7; color:#92400E; }
+.vg-st-retirada { background:#E2E8F0; color:#475569; }
+.cg-st-vigente { background:#DCFCE7; color:#166534; }
+.cg-st-por_vencer { background:#FEF3C7; color:#92400E; }
+.cg-st-vencido { background:#FEE2E2; color:#991B1B; }
+.cg-st-borrador { background:#E2E8F0; color:#475569; }
+.cg-st-renovado { background:#DBEAFE; color:#1E40AF; }
+.cg-st-cancelado { background:#FFEDD5; color:#9A3412; }
+
+/* ── GoHotels (Negocio Madre · Línea de Hoteles 8 áreas) ── */
+.gh-hero { background:linear-gradient(135deg, #0F2557 0%, #1D4ED8 100%); color:#fff; border-radius:var(--radius); padding:22px; margin-bottom:18px; box-shadow:var(--shadow); }
+.gh-hero-top { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+.gh-badge { display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.6px; text-transform:uppercase; background:rgba(245,158,11,0.22); color:#FDE68A; border:1px solid rgba(245,158,11,0.45); padding:3px 10px; border-radius:999px; margin-bottom:6px; }
+.gh-hero h2 { font-size:21px; font-weight:800; margin:0 0 4px; }
+.gh-hero p { font-size:13px; color:rgba(255,255,255,0.85); margin:0; max-width:720px; line-height:1.45; }
+.gh-hero-acts { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.gh-btn-gold { padding:10px 16px; border:none; border-radius:8px; background:var(--gold); color:var(--blue-900); font-weight:800; font-size:13px; cursor:pointer; }
+.gh-btn-ghost { padding:9px 14px; border:1px solid rgba(255,255,255,0.35); border-radius:8px; background:rgba(255,255,255,0.1); color:#fff; font-weight:700; font-size:13px; cursor:pointer; }
+.gh-areas-strip { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:4px; margin:8px 0; }
+.gh-area-pip { height:8px; border-radius:4px; background:var(--gray-200); }
+.gh-area-pip.lista { background:var(--green); }
+.gh-area-pip.en_curso { background:var(--blue-500); }
+.gh-area-pip.espera { background:var(--gold); }
+.gh-calc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:10px; margin-bottom:12px; }
+.gh-calc-out { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+.gh-kpi { background:var(--gray-100); border-radius:10px; padding:10px 12px; }
+.dark .gh-kpi { background:var(--gray-700); }
+.gh-kpi span { display:block; font-size:11px; color:var(--gray-400); text-transform:uppercase; font-weight:700; }
+.gh-kpi b { display:block; font-size:16px; font-weight:800; color:var(--gray-900); margin-top:2px; }
+.gh-phases { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-top:10px; }
+.gh-phase { background:var(--gray-100); border-radius:10px; padding:12px; border-top:3px solid var(--blue-600); }
+.dark .gh-phase { background:var(--gray-700); }
+.gh-phase h4 { font-size:13px; font-weight:800; margin:0 0 6px; color:var(--gray-900); }
+.gh-phase ul { margin:0; padding-left:16px; font-size:12.5px; color:var(--gray-600); line-height:1.5; }
 </style>
 <body>
 
@@ -1134,7 +1282,14 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
       <div class="nav-item" onclick="goPage('embudo')" id="nav-embudo"><span class="ni" data-i="funnel"></span><span class="nn">Embudo</span></div>
       <div class="nav-item" onclick="goPage('analisis')" id="nav-analisis"><span class="ni" data-i="chart"></span><span class="nn">Análisis</span></div>
       <div class="nav-item" onclick="goPage('listados')" id="nav-listados"><span class="ni" data-i="list"></span><span class="nn">Listados</span></div>
+      <div class="nav-item" onclick="goPage('tablero')" id="nav-tablero"><span class="ni" data-i="list"></span><span class="nn">Tablero de clientes</span></div>
       <div class="nav-item" onclick="goPage('contactos')" id="nav-contactos"><span class="ni" data-i="users"></span><span class="nn">Contactos</span></div>
+      <div class="nav-section">GoMart &amp; Negocios</div>
+      <div class="nav-item" onclick="goPage('tarjetas')" id="nav-tarjetas"><span class="ni" data-i="briefcase"></span><span class="nn">Tarjetas de trabajo</span></div>
+      <div class="nav-item" onclick="goPage('gohotels')" id="nav-gohotels"><span class="ni" data-i="hotel"></span><span class="nn">GoHotels · Hoteles</span></div>
+      <div class="nav-item" onclick="goPage('negocios')" id="nav-negocios"><span class="ni" data-i="store"></span><span class="nn">NEGOCIOS (1–200)</span></div>
+      <div class="nav-item" onclick="goPage('vendedoras')" id="nav-vendedoras"><span class="ni" data-i="users"></span><span class="nn">Vendedoras GoMart</span></div>
+      <div class="nav-item" onclick="goPage('contratos')" id="nav-contratos"><span class="ni" data-i="note"></span><span class="nn">Contratos GoMart</span></div>
       <div class="nav-section">Módulos</div>
       <div id="sb-modules"></div>
       <div class="nav-section">Gestión</div>
@@ -1148,7 +1303,7 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
       <div class="nav-item" onclick="toggleDark()" id="nav-dark"><span class="ni" data-i="moon"></span><span class="nn">Modo Oscuro</span></div>
       <div class="nav-item" onclick="authSalir()" id="nav-salir" style="display:none"><span class="ni" data-i="exit"></span><span class="nn">Cerrar sesión</span></div>
       <div class="nav-item" onclick="goPage('config')" id="nav-config"><span class="ni" data-i="gear"></span><span class="nn">Configuración</span></div>
-      <div class="build-tag" title="Versión de Atocha cargada en este momento"><b class="build-ed">GOOGLE</b> · Versión 16-nov · ordenar tablas, botón fijo, backup de todos · etiqueta PERSONAL / GOOGLE</div>
+      <div class="build-tag" title="Versión de Atocha cargada en este momento"><b class="build-ed">GOOGLE</b> · Versión 12-dic · tareas Open / Closed · etiqueta PERSONAL / GOOGLE</div>
     </div>
   </nav>
 
@@ -1651,6 +1806,7 @@ function ensureDefaults() {
   if (!Array.isArray(state.soportes)) state.soportes = [];
   if (!state.modules) state.modules = [];
   if (state.dark === undefined) state.dark = false;
+  if (typeof ensureExtensionDefaults === 'function') ensureExtensionDefaults();
 }
 
 // ═══════════════════════════════════════════
@@ -2413,6 +2569,8 @@ function anVisorHtml(d) {
 }
 
 function goPage(page) {
+  ensureDefaults();
+  const cambio = page !== currentPage;
   currentPage = page;
   closeSidebar();
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
@@ -2438,11 +2596,18 @@ function goPage(page) {
   else if (page === 'listados') renderListados();
   else if (page === 'contactos') renderContactos();
   else if (page === 'embudo') renderEmbudo();
+  else if (page === 'tablero') renderTablero();
+  else if (page === 'tarjetas') renderTarjetasTrabajo();
+  else if (page === 'gohotels') renderGoHotelsPage();
+  else if (page === 'negocios') renderNegociosPage();
+  else if (page === 'vendedoras') renderVendedorasPage();
+  else if (page === 'contratos') renderContratosPage();
   else if (page === 'sync') renderSync();
   else if (page === 'backup') renderBackup();
   else if (page === 'config') renderConfig();
   else if (page.startsWith('mod_')) {
     const id = page.replace('mod_', '');
+    if (cambio) modSec[id] = pnAbierta[id] ? 'panel' : '';
     renderModule(id);
   }
 }
@@ -2452,6 +2617,12 @@ function getPageTitle(page) {
   if (page === 'checklist') return 'Checklist Maestro';
   if (page === 'notas') return 'Notas';
   if (page === 'soportes') return 'Soportes';
+  if (page === 'tablero') return 'Tablero de clientes';
+  if (page === 'tarjetas') return 'Tarjetas de trabajo';
+  if (page === 'gohotels') return 'GoHotels · Negocio Madre (Línea Hotelera)';
+  if (page === 'negocios') return 'NEGOCIOS · Fase 1 (1–200)';
+  if (page === 'vendedoras') return 'Vendedoras GoMart';
+  if (page === 'contratos') return 'Contratos GoMart';
   if (page === 'plan') return 'Plan';
   if (page === 'calendario') return 'Calendario';
   if (page === 'analisis') return 'Análisis';
@@ -2492,6 +2663,7 @@ function getAllTasks() {
 }
 
 function renderDashboard() {
+  ensureDefaults();
   const today = new Date(); today.setHours(0,0,0,0);
   const in7 = new Date(today); in7.setDate(in7.getDate() + 7);
   const in30 = new Date(today); in30.setDate(in30.getDate() + 30);
@@ -2530,6 +2702,11 @@ function renderDashboard() {
       <div class="dash-ver">Abrir embudo ›</div>
     </div>`;
   const cards = [
+    dashConsolidadoCard(),
+    dashNegociosCard(),
+    dashVendedorasCard(),
+    dashContratosCard(),
+    dashTarjetasCard(),
     tarjeta('hoy', '📅 Tareas de hoy', paraHoy.length, overdue.length + ' vencidas · ' + hechasHoy.length + ' cumplidas hoy', 'var(--blue-600)'),
     (() => { const rd = rtDelDia(hoyS), rh = rd.filter(r => rtHecha(r, hoyS)).length; return tarjeta('rut', '🔁 Rutinas de hoy', rd.length ? rh + '/' + rd.length : '—', rd.length ? (rh === rd.length ? '¡Todas marcadas!' : (rd.length - rh) + ' sin marcar') : (rtList().length ? 'Hoy no toca ninguna' : 'Crea tu primera rutina'), rd.length && rh === rd.length ? '#059669' : 'var(--blue-600)'); })(),
     tarjeta('pend', 'Tareas pendientes', all.filter(t=>!t.done).length, soon.length + ' por vencer esta semana', 'var(--orange)'),
@@ -2563,6 +2740,8 @@ function renderDashboard() {
   </div>`;
 
   html += `<div class="card" id="rt-dash" style="margin-top:14px">${rtDashInner()}</div>`;
+  html += dashTarjetasSectionHtml();
+  html += dashTop12NegociosSectionHtml();
   // Modules grid
   html += `<div class="section-header">
     <div class="section-title">Módulos del Ecosistema</div>
@@ -2669,6 +2848,7 @@ function dashAbrir(clave) {
   const all = getAllTasks();
   const porFecha = (x, y) => (x.date || '9999').localeCompare(y.date || '9999');
   let titulo = '', cuerpo = '';
+  if (clave === 'consolidado') { dashConsolidado(); return; }
   if (clave === 'rut') { calIrDia(embToday()); return; }
   if (clave === 'ali') { aliLista(); return; }
   if (clave === 'meta') { dashMeta(); return; }
@@ -2929,6 +3109,8 @@ function tkRefrescar(ctx) {
   if (tkRefresco[ctx]) tkRefresco[ctx]();
 }
 // Una fila de tarea con sus botones
+// Estado de la tarea: Open mientras está pendiente, Closed cuando se marca como hecha (el status del proyecto queda en el texto al pasar el ratón).
+function tkEstadoChip(t, m) { const s = t.done ? 'closed' : 'open'; return '<span class="sit sit-' + s + '" title="' + embAttr('Tarea ' + (t.done ? 'cerrada' : 'abierta') + ' · Status del proyecto: ' + SIT_T[sitDe(m)]) + '">' + SIT_T[s] + '</span>'; }
 function tkFila(ctx, t, n, hoy, o) {
   o = o || {};
   const venc = !t.done && t.date && fechaLocal(t.date) < hoy;
@@ -2939,7 +3121,7 @@ function tkFila(ctx, t, n, hoy, o) {
     <div class="dt-fila">
       <div class="dt-main"${nav}>
         <div class="ti-name">${t.tipo && CR_TIPOS[t.tipo] ? `<span class="tp-chip">${CR_TIPOS[t.tipo]}</span> ` : ''}${t.hora ? `<span class="tp-hora">${escHtml(t.hora)}</span> ` : ''}${t.name}</div>
-        <div class="ti-meta">${tkNumChip(t, ctx === 'ficha')}${o.sit ? sitChip(o.sit) + ' ' : ''}${o.sinOrigen ? (t.date ? (venc ? '<span style="color:var(--red);font-weight:700">' + formatDate(t.date) + ' (vencida)</span>' : formatDate(t.date)) : 'sin fecha') : meta}${o.prio && t.priority ? ' · <span class="task-priority p-' + t.priority + '">' + t.priority + '</span>' : ''}${o.sinOrigen && t.done && t.doneDate ? ' · ✅ ' + formatDate(t.doneDate) : ''}${o.sinOrigen ? repTag(t) : ''}</div>
+        <div class="ti-meta">${tkNumChip(t, ctx === 'ficha')}${o.sit ? tkEstadoChip(t, o.sit) + ' ' : ''}${o.sinOrigen ? (t.date ? (venc ? '<span style="color:var(--red);font-weight:700">' + formatDate(t.date) + ' (vencida)</span>' : formatDate(t.date)) : 'sin fecha') : meta}${o.prio && t.priority ? ' · <span class="task-priority p-' + t.priority + '">' + t.priority + '</span>' : ''}${o.sinOrigen && t.done && t.doneDate ? ' · ✅ ' + formatDate(t.doneDate) : ''}${o.sinOrigen ? repTag(t) : ''}</div>
       </div>
       <div class="dt-acts">
         <button type="button" class="dt-btn" title="${t.done ? 'Reabrir' : 'Marcar como cumplida'}" onclick="tkAccion('${ctx}','hecha',${n})">${t.done ? '↩' : '✓'}</button>
@@ -3490,13 +3672,20 @@ function openModuleModal(mod = null) {
   let selEmoji = mod ? iconoClave(mod.icon, mod.name) : ICON_KEYS[state.modules.length % ICON_KEYS.length];
   let selStatus = mod ? mod.status : 'planificacion';
   const selTipo = mod ? modTipo(mod) : 'ingreso';
+  const esBizHotel = /gohotel/i.test(state.company || '');
+  const selPlant = mod ? ((mod.panel && mod.panel.plantilla) || (mod.origenGoHotels ? 'hotel' : 'agencia')) : (esBizHotel ? 'hotel' : 'agencia');
 
   document.getElementById('modal-body').innerHTML = `
     <h3>${isEdit ? 'Editar proyecto' : 'Nuevo proyecto'}</h3>
     <div class="modal-field"><label>Nombre</label><input type="text" id="mf-name" value="${mod ? embAttr(mod.name) : ''}" placeholder="Nombre del proyecto"></div>
     ${isEdit && !AUTH_ON ? `<div class="modal-field"><label>Número del proyecto <span class="emb-hint">Ej: P-013. Si ya lo tiene otro proyecto, se intercambian.</span></label><input type="text" id="mf-cod" value="${embAttr(mod.cod || '')}" placeholder="P-001" maxlength="8" autocomplete="off"></div>` : ''}
-    <div class="modal-field"><label>Descripción corta</label><input type="text" id="mf-desc" value="${mod ? mod.desc : ''}" placeholder="Ej: Red Comercial & Retail"></div>
-    <div class="modal-field"><label>Objetivo (COP)</label><input type="text" id="mf-meta" value="${mod && mod.meta ? mod.meta.toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+    <div class="modal-field"><label>Descripción corta</label><input type="text" id="mf-desc" value="${mod ? mod.desc : ''}" placeholder="Ej: Hotel boutique 35 hab. / Red Comercial"></div>
+    ${!isEdit ? `<div class="modal-field"><label>Plantilla de áreas de trabajo</label><select id="mf-plantilla"><option value="hotel"${selPlant === 'hotel' ? ' selected' : ''}>🏨 Línea de Hoteles · GoHotels (8 áreas)</option><option value="agencia"${selPlant === 'agencia' ? ' selected' : ''}>🧩 Agencia / Comercial (18 áreas)</option></select></div>` : ''}
+    <div class="modal-field"><label>Objetivo / Precio (COP)</label><input type="text" id="mf-meta" value="${mod && mod.meta ? mod.meta.toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Recaudado directo (COP) <span class="emb-hint">se suma a Ingresos vinculados</span></label><input type="text" id="mf-recaudado" value="${mod && mod.recaudado ? Number(mod.recaudado).toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+      <div class="modal-field"><label>Fecha de vencimiento</label><input type="date" id="mf-vencimiento" value="${mod && mod.fechaVencimiento ? embAttr(mod.fechaVencimiento) : ''}"></div>
+    </div>
     <div class="modal-field"><label>Tipo de cifra</label><select id="mf-tipo" onchange="modTipoAyuda()">${Object.keys(MOD_TIPOS).map(k => `<option value="${k}" ${selTipo === k ? 'selected' : ''}>${MOD_TIPOS[k].n}</option>`).join('')}</select><div id="mf-tipo-ayuda" class="emb-hint" style="margin:6px 0 0">${MOD_TIPOS[selTipo].ayuda}</div></div>
     <div class="modal-field"><label>Phase</label><select id="mf-status">${STATUSES.map(s => `<option value="${s.key}" ${selStatus===s.key?'selected':''}>${s.label}</option>`).join('')}</select></div>
     <div class="modal-field"><label>Ícono</label><div class="emoji-grid" id="eg">${ICON_KEYS.map(e => `<button type="button" class="emoji-btn ${e===selEmoji?'selected':''}" data-k="${e}" onclick="selectEmoji('${e}')" title="${e}">${ico(e, 20)}</button>`).join('')}</div></div>
@@ -3521,6 +3710,10 @@ function saveModule(id) {
   const name = document.getElementById('mf-name').value.trim();
   if (!name) { showToast('Ingresa un nombre'); return; }
   const meta = parseCOP(document.getElementById('mf-meta').value);
+  const recaudadoEl = document.getElementById('mf-recaudado');
+  const recaudado = recaudadoEl ? parseCOP(recaudadoEl.value) : 0;
+  const vencEl = document.getElementById('mf-vencimiento');
+  const fechaVencimiento = vencEl ? vencEl.value : '';
   const desc = document.getElementById('mf-desc').value.trim();
   const status = document.getElementById('mf-status').value;
   const tipo = MOD_TIPOS[document.getElementById('mf-tipo').value] ? document.getElementById('mf-tipo').value : 'ingreso';
@@ -3538,9 +3731,18 @@ function saveModule(id) {
       }
       m.cod = nuevo;
     }
-    Object.assign(m, { name, desc, icon: window._selEmoji, status, meta, tipo });
+    Object.assign(m, { name, desc, icon: window._selEmoji, status, meta, tipo, recaudado, fechaVencimiento });
   } else {
-    state.modules.push({ id: 'mod_' + Date.now(), name, desc, icon: window._selEmoji, status, meta, tipo, tasks: [] });
+    const plantEl = document.getElementById('mf-plantilla');
+    const plant = plantEl ? plantEl.value : (/gohotel/i.test(state.company || '') ? 'hotel' : 'agencia');
+    const nuevo = { id: 'mod_' + Date.now(), name, desc, icon: window._selEmoji, status, meta, tipo, recaudado, fechaVencimiento, tasks: [] };
+    if (plant === 'hotel') {
+      nuevo.origenGoHotels = true;
+      nuevo.panel = { plantilla: 'hotel', areas: pnAreasHotelCrear() };
+    } else if (tipo !== 'capital') {
+      nuevo.panel = { plantilla: 'agencia', areas: PN_AREAS.map(c => ({ k: c.k, estado: 'pendiente', dep: c.dep.slice(), bit: [], enlaces: [], archivos: [], notas: '' })) };
+    }
+    state.modules.push(nuevo);
   }
   closeModal(); saveLocal(); renderSidebar(); goPage(currentPage);
 }
@@ -3553,6 +3755,879 @@ function deleteModule(id) {
 // ═══════════════════════════════════════════
 //  MODULE PAGE
 // ═══════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════
+//  PANEL DE TRABAJO: cada proyecto/cliente tiene áreas de trabajo (página web, redes, campañas…).
+//  Cada área muestra cómo va el trabajo: estado, avance (por tareas), registro de actividad, archivos, enlaces y notas.
+//  Las tareas del área son tareas normales del proyecto (con m.tasks[].area), así salen en el calendario y "Tareas de hoy".
+//  Los datos viven dentro del negocio (se sincronizan y entran en el backup); los archivos van a Supabase Storage.
+// ═══════════════════════════════════════════════════════════
+const PN_AREAS = [
+  { k: 'datos', n: 'Datos del cliente', i: '👥', dep: [], pasos: ['Registrar datos del negocio y contactos', 'Recibir logo, textos y fotos', 'Definir los servicios contratados'] },
+  { k: 'catalogo', n: 'Catálogo y precios', i: '🛍️', dep: ['datos'], pasos: ['Listar productos o servicios estrella', 'Definir precios, combos y márgenes', 'Recopilar fotos y descripciones aprobadas', 'Documentar objeciones y argumentos de venta'] },
+  { k: 'whatsapp_ventas', n: 'WhatsApp Ventas y cierre', i: '💬', dep: ['datos'], pasos: ['Configurar WhatsApp Business y catálogo', 'Crear enlace wa.me con mensaje de entrada', 'Definir guión de cierre y respuestas rápidas', 'Activar seguimiento a cotizaciones sin respuesta'] },
+  { k: 'web', n: 'Página web y aterrizaje', i: '🌐', dep: ['datos'], pasos: ['Recibir el contenido del cliente', 'Diseño de la página', 'Revisión del cliente', 'Ajustes', 'Publicación', 'Dominio apuntado'] },
+  { k: 'app', n: 'App móvil', i: '📱', dep: ['datos'], pasos: ['Definir funciones', 'Diseño de pantallas', 'Desarrollo', 'Pruebas', 'Publicación en tiendas'] },
+  { k: 'redes', n: 'Redes sociales', i: '📣', dep: ['datos'], pasos: ['Crear perfiles en redes', 'Diseñar publicaciones', 'Programar contenido', 'Revisar resultados'] },
+  { k: 'contenido', n: 'Creación de contenido', i: '🎬', dep: ['datos'], pasos: ['Plan de contenido', 'Fotos y videos', 'Edición', 'Aprobación del cliente'] },
+  { k: 'google_maps', n: 'Google Maps y reseñas', i: '📍', dep: ['datos'], pasos: ['Verificar o reclamar perfil en Google Maps', 'Completar horarios, categorías y servicios', 'Subir fotos del negocio y productos', 'Crear enlace corto para pedir reseñas'] },
+  { k: 'campanas', n: 'Campañas de marketing', i: '📢', dep: ['web', 'redes'], pasos: ['Definir objetivo y público', 'Crear las piezas', 'Lanzar la campaña', 'Medir resultados', 'Informe al cliente'] },
+  { k: 'ofertas', n: 'Ofertas', i: '🏷️', dep: [], pasos: ['Definir la oferta', 'Condiciones y vigencia', 'Publicar en GoMart', 'Medir resultados'] },
+  { k: 'bonos', n: 'Bonos promocionales', i: '🎟️', dep: ['ofertas'], pasos: ['Diseñar el bono', 'Reglas y vigencia', 'Emitir los bonos', 'Control de redenciones'] },
+  { k: 'vendedores', n: 'Red de vendedores y referidos', i: '🏃', dep: [], pasos: ['Definir esquema de comisiones o incentivo', 'Crear enlaces o códigos por vendedor', 'Entregar kit de ventas (catálogo, piezas, guión)', 'Llevar control de referidos y liquidación'] },
+  { k: 'eventos', n: 'Eventos', i: '📅', dep: [], pasos: ['Definir evento y fecha', 'Logística', 'Convocatoria', 'Realización', 'Resultados'] },
+  { k: 'patrocinadores', n: 'Patrocinadores comerciales', i: '🤝', dep: [], pasos: ['Identificar patrocinadores', 'Contactar', 'Enviar propuesta', 'Cierre y pago'] },
+  { k: 'revista', n: 'Revista digital e impresa', i: '📖', dep: ['datos'], pasos: ['Contenido para la revista', 'Diseño', 'Aprobación', 'Publicación o impresión'] },
+  { k: 'ferias', n: 'Ferias de descuento', i: '🎪', dep: [], pasos: ['Definir feria y fecha', 'Inscripción de negocios', 'Promoción', 'Realización', 'Resultados'] },
+  { k: 'resultados', n: 'Resultados y ventas (ROI)', i: '📈', dep: [], pasos: ['Definir meta mensual de leads y ventas', 'Registrar leads y cotizaciones del mes', 'Confirmar ventas cerradas con el cliente', 'Enviar reporte mensual de resultados'] },
+  { k: 'facturacion', n: 'Facturación y cobros', i: '🧾', dep: [], pasos: ['Definir valor y forma de pago', 'Emitir factura o cuenta de cobro', 'Confirmar el pago'] }
+];
+const PN_ESTADOS = { pendiente: 'Pendiente', en_curso: 'En curso', espera: 'Esperando al cliente', lista: 'Lista', bloqueada: 'Bloqueada' };
+const PN_REDES = ['YouTube', 'Facebook', 'TikTok', 'Instagram', 'WhatsApp'];
+const PN_MAX_BYTES = 50 * 1024 * 1024;
+const PN_INSUMOS = ['Logo en buena calidad', 'Textos / portafolio', 'Fotos y videos', 'Accesos / dominio'];
+const PN_FICHAS = {
+  datos: {
+    titulo: '📋 Ficha completa del cliente',
+    sub: 'Registra toda la información del negocio para arrancar y desbloquear las demás áreas de trabajo.',
+    secciones: [
+      { t: '🏢 Datos del negocio', f: [
+        { id: 'empresa', l: 'Nombre comercial / Empresa *', ph: 'Ej: Funeraria Recordar' },
+        { id: 'razon', l: 'Razón social', ph: 'Ej: Inversiones Recordar S.A.S.' },
+        { id: 'nit', l: 'NIT / RUT / Documento', ph: 'Ej: 900.123.456-7' },
+        { id: 'rubro', l: 'Sector o qué fabrica / vende', ph: 'Ej: Planes exequiales y previsión' },
+        { id: 'ciudad', l: 'Ciudad / País', ph: 'Ej: Bogotá, Colombia' },
+        { id: 'direccion', l: 'Dirección', ph: 'Dirección principal o sede' }
+      ]},
+      { t: '👤 Contacto principal', f: [
+        { id: 'contacto', l: 'Nombre del contacto *', ph: 'Quién toma decisiones o aprueba' },
+        { id: 'cargo', l: 'Cargo', ph: 'Ej: Gerente comercial' },
+        { id: 'telefono', l: 'WhatsApp / Teléfono', type: 'tel', act: 'wa', ph: 'Ej: 3001234567' },
+        { id: 'email', l: 'Correo electrónico', type: 'email', act: 'mail', ph: 'correo@empresa.com' }
+      ]},
+      { t: '👥 Contacto secundario / Facturación', f: [
+        { id: 'contacto2', l: 'Nombre secundario / Pagos', ph: 'Opcional' },
+        { id: 'tel2', l: 'Teléfono secundario', type: 'tel', act: 'wa', ph: 'Opcional' },
+        { id: 'email2', l: 'Correo de facturación', type: 'email', act: 'mail', ph: 'facturacion@empresa.com' }
+      ]},
+      { t: '🌐 Presencia digital y materiales', f: [
+        { id: 'web', l: 'Sitio web actual', type: 'url', act: 'link', ph: 'https://…' },
+        { id: 'drive', l: 'Carpeta Drive (logo, fotos, textos)', type: 'url', act: 'link', ph: 'https://drive.google.com/…' },
+        { id: 'instagram', l: 'Instagram', ph: '@usuario o enlace' },
+        { id: 'facebook', l: 'Facebook', ph: 'Nombre de página o enlace' },
+        { id: 'tiktok', l: 'TikTok / YouTube', ph: '@usuario o canal' },
+        { id: 'insumos', l: 'Materiales recibidos del cliente', type: 'checks', opts: PN_INSUMOS, full: true }
+      ]},
+      { t: '💼 Acuerdo comercial', f: [
+        { id: 'valor', l: 'Mensualidad / Valor acordado (COP)', type: 'cop', ph: '0' },
+        { id: 'inicio', l: 'Fecha de inicio', type: 'date' },
+        { id: 'corte', l: 'Día de cobro / frecuencia', ph: 'Ej: Mensual día 5' },
+        { id: 'responsable', l: 'Responsable interno', ph: 'Quién lleva la cuenta' },
+        { id: 'alcance', l: 'Servicios contratados y observaciones', type: 'textarea', full: true, ph: 'Alcance del servicio, horarios de atención, detalles clave…' }
+      ]}
+    ]
+  },
+  web: {
+    titulo: '🌐 Ficha técnica de Página web',
+    secciones: [{ f: [
+      { id: 'url', l: 'Dominio / URL final', type: 'url', act: 'link', ph: 'https://cliente.com' },
+      { id: 'proveedor', l: 'Proveedor dominio / hosting', ph: 'Ej: Hostinger, GoDaddy, Cloudflare' },
+      { id: 'preview', l: 'Enlace borrador / vista previa', type: 'url', act: 'link', ph: 'https://…' },
+      { id: 'objetivo', l: 'Objetivo y secciones clave', type: 'textarea', full: true, ph: 'Captar leads por WhatsApp, catálogo, formulario…' }
+    ]}]
+  },
+  app: {
+    titulo: '📱 Ficha técnica de App móvil',
+    secciones: [{ f: [
+      { id: 'nombre', l: 'Nombre de la App', ph: 'Nombre en tiendas' },
+      { id: 'plataformas', l: 'Plataformas', ph: 'Ej: Android, iOS, PWA' },
+      { id: 'enlace', l: 'Enlace tienda / APK / prueba', type: 'url', act: 'link', ph: 'https://…' },
+      { id: 'version', l: 'Versión y funcionalidades', type: 'textarea', full: true, ph: 'Módulos clave, acceso, notificaciones…' }
+    ]}]
+  },
+  redes: {
+    titulo: '📣 Canales de Redes sociales',
+    secciones: [{ f: [
+      { id: 'instagram', l: 'Instagram', ph: '@usuario o URL' },
+      { id: 'facebook', l: 'Facebook', ph: 'Página o URL' },
+      { id: 'tiktok', l: 'TikTok', ph: '@usuario o URL' },
+      { id: 'youtube', l: 'YouTube', ph: 'Canal o URL' },
+      { id: 'whatsapp', l: 'WhatsApp Business', type: 'tel', act: 'wa', ph: 'Número de atención' },
+      { id: 'frecuencia', l: 'Frecuencia de publicación', ph: 'Ej: 3 posts + 2 reels / semana' },
+      { id: 'estilo', l: 'Tono y lineamientos de marca', type: 'textarea', full: true, ph: 'Colores, estilo visual, palabras prohibidas…' }
+    ]}]
+  },
+  contenido: {
+    titulo: '🎬 Plan de Creación de contenido',
+    secciones: [{ f: [
+      { id: 'pilares', l: 'Pilares de contenido', ph: 'Ej: Educativo, testimonios, ofertas' },
+      { id: 'formato', l: 'Formatos principales', ph: 'Ej: Reels, carruseles, fotos' },
+      { id: 'drive', l: 'Carpeta Drive de piezas / brutos', type: 'url', act: 'link', ph: 'https://drive.google.com/…' },
+      { id: 'cantidad', l: 'Entregables por mes', ph: 'Ej: 12 piezas + 4 videos' }
+    ]}]
+  },
+  campanas: {
+    titulo: '📢 Ficha de Campañas de marketing',
+    secciones: [{ f: [
+      { id: 'plataforma', l: 'Plataforma de pauta', ph: 'Ej: Meta Ads, Google Ads, TikTok Ads' },
+      { id: 'presupuesto', l: 'Presupuesto mensual (COP)', type: 'cop', ph: '0' },
+      { id: 'objetivo', l: 'Objetivo de campaña', ph: 'Ej: Mensajes WhatsApp, registros, ventas' },
+      { id: 'enlace', l: 'Enlace a cuenta / reporte', type: 'url', act: 'link', ph: 'https://…' },
+      { id: 'publico', l: 'Segmentación y notas', type: 'textarea', full: true, ph: 'Ciudades, edades, intereses, resultados…' }
+    ]}]
+  },
+  ofertas: {
+    titulo: '🏷️ Ficha de Oferta',
+    secciones: [{ f: [
+      { id: 'titulo', l: 'Nombre de la oferta', ph: 'Ej: 20% dto plan familiar' },
+      { id: 'precio', l: 'Precio / Descuento', ph: 'Ej: $49.900 o 2x1' },
+      { id: 'vigencia', l: 'Vigente hasta', type: 'date' },
+      { id: 'enlace', l: 'Enlace de publicación', type: 'url', act: 'link', ph: 'https://…' },
+      { id: 'condiciones', l: 'Condiciones y vigencia', type: 'textarea', full: true, ph: 'Términos de la oferta…' }
+    ]}]
+  },
+  bonos: {
+    titulo: '🎟️ Ficha de Bonos promocionales',
+    secciones: [{ f: [
+      { id: 'nombre', l: 'Nombre del bono', ph: 'Ej: Bono bienvenida $30.000' },
+      { id: 'valor', l: 'Valor o beneficio', ph: 'Ej: $30.000 COP / 15% dto' },
+      { id: 'vigencia', l: 'Válido hasta', type: 'date' },
+      { id: 'reglas', l: 'Reglas de redención y control', type: 'textarea', full: true, ph: 'Dónde aplica, límite por cliente…' }
+    ]}]
+  },
+  eventos: {
+    titulo: '📅 Ficha del Evento',
+    secciones: [{ f: [
+      { id: 'nombre', l: 'Nombre del evento', ph: 'Nombre o tema' },
+      { id: 'fecha', l: 'Fecha del evento', type: 'date' },
+      { id: 'lugar', l: 'Lugar o enlace virtual', ph: 'Dirección o URL Zoom/Meet' },
+      { id: 'meta', l: 'Meta de asistentes y logística', type: 'textarea', full: true, ph: 'Convocatoria, responsables, materiales…' }
+    ]}]
+  },
+  patrocinadores: {
+    titulo: '🤝 Ficha de Patrocinadores',
+    secciones: [{ f: [
+      { id: 'meta', l: 'Meta de patrocinios (COP)', type: 'cop', ph: '0' },
+      { id: 'paquetes', l: 'Paquetes / Categorías', ph: 'Ej: Oro, Plata, Bronce' },
+      { id: 'enlace', l: 'Enlace propuesta comercial', type: 'url', act: 'link', ph: 'https://…' },
+      { id: 'notas', l: 'Prospectos clave y acuerdos', type: 'textarea', full: true, ph: 'Empresas contactadas y condiciones…' }
+    ]}]
+  },
+  revista: {
+    titulo: '📖 Ficha de Revista',
+    secciones: [{ f: [
+      { id: 'edicion', l: 'Edición / Número', ph: 'Ej: Edición #4 · Dic 2026' },
+      { id: 'cierre', l: 'Fecha de cierre editorial', type: 'date' },
+      { id: 'formato', l: 'Formato', ph: 'Digital, impresa o ambas' },
+      { id: 'enlace', l: 'Enlace diseño / PDF', type: 'url', act: 'link', ph: 'https://…' },
+      { id: 'notas', l: 'Notas editoriales y pauta', type: 'textarea', full: true, ph: 'Artículos, anunciantes, tiraje…' }
+    ]}]
+  },
+  ferias: {
+    titulo: '🛍️ Ficha de Feria de descuento',
+    secciones: [{ f: [
+      { id: 'nombre', l: 'Nombre de la feria', ph: 'Nombre de la jornada' },
+      { id: 'fecha', l: 'Fecha de realización', type: 'date' },
+      { id: 'lugar', l: 'Lugar / Ciudad', ph: 'Centro comercial, plaza o virtual' },
+      { id: 'meta', l: 'Meta de comercios inscritos', ph: 'Ej: 30 marcas participantes' },
+      { id: 'notas', l: 'Logística y condiciones', type: 'textarea', full: true, ph: 'Requisitos, stands, difusión…' }
+    ]}]
+  },
+  facturacion: {
+    titulo: '🧾 Ficha de Facturación y cobros',
+    secciones: [{ f: [
+      { id: 'valor', l: 'Valor a cobrar (COP)', type: 'cop', ph: '0' },
+      { id: 'periodicidad', l: 'Periodicidad', ph: 'Ej: Mensual, Pago único, Quincenal' },
+      { id: 'proximo', l: 'Próxima fecha de cobro', type: 'date' },
+      { id: 'metodo', l: 'Método / Cuenta de pago', ph: 'Ej: Bancolombia, Nequi, Transferencia' },
+      { id: 'enlace', l: 'Enlace factura / soporte Drive', type: 'url', act: 'link', ph: 'https://…' },
+      { id: 'notas', l: 'Notas de facturación', type: 'textarea', full: true, ph: 'Datos tributarios, retenciones, observaciones…' }
+    ]}]
+  },
+  catalogo: {
+    titulo: '🛍️ Catálogo, precios y oferta comercial',
+    sub: 'Ten claros los productos estrella, precios y argumentos para que todo tu equipo venda igual.',
+    secciones: [{ f: [
+      { id: 'estrella', l: 'Producto o servicio estrella', ph: 'El más rentable o más pedido' },
+      { id: 'rango', l: 'Rango de precios (COP)', ph: 'Ej: Desde $45.000 hasta $320.000' },
+      { id: 'combos', l: 'Combos o paquetes principales', ph: 'Ej: Plan familiar + traslado' },
+      { id: 'drive', l: 'Carpeta Drive / PDF de catálogo', type: 'url', act: 'link', ph: 'https://drive.google.com/…' },
+      { id: 'argumentos', l: 'Diferenciadores, garantías y manejo de objeciones', type: 'textarea', full: true, ph: 'Por qué compran aquí, objeciones comunes y cómo responderlas…' }
+    ]}]
+  },
+  whatsapp_ventas: {
+    titulo: '💬 Canal de cierre (WhatsApp Ventas)',
+    sub: 'Convierte los mensajes de redes y campañas en ventas cerradas.',
+    secciones: [{ f: [
+      { id: 'numero', l: 'WhatsApp de ventas', type: 'tel', act: 'wa', ph: 'Ej: 3001234567' },
+      { id: 'link', l: 'Enlace directo wa.me / campaña', type: 'url', act: 'link', ph: 'https://wa.me/57…' },
+      { id: 'responsable', l: 'Quién atiende y horario', ph: 'Ej: María · Lun-Sáb 8am-6pm' },
+      { id: 'meta_resp', l: 'Tiempo objetivo de respuesta', ph: 'Ej: Menos de 10 minutos' },
+      { id: 'guion', l: 'Guión de bienvenida, cierre y respuestas rápidas', type: 'textarea', full: true, ph: 'Mensaje de bienvenida, preguntas filtro, cierre y seguimiento…' }
+    ]}]
+  },
+  google_maps: {
+    titulo: '📍 Google Maps y reseñas (SEO local)',
+    secciones: [{ f: [
+      { id: 'perfil', l: 'Enlace a ficha en Google Maps', type: 'url', act: 'link', ph: 'https://maps.google.com/…' },
+      { id: 'resenas_link', l: 'Enlace directo para pedir reseñas', type: 'url', act: 'link', ph: 'https://g.page/r/…/review' },
+      { id: 'calificacion', l: 'Calificación actual y N° de reseñas', ph: 'Ej: 4.7 ★ · 42 reseñas' },
+      { id: 'palabras', l: 'Palabras clave locales y horarios', type: 'textarea', full: true, ph: 'Términos por los que buscan el negocio en su ciudad…' }
+    ]}]
+  },
+  vendedores: {
+    titulo: '🏃 Red de vendedores y referidos',
+    sub: 'Escala las ventas del cliente con promotores, aliados o referidos comisionables.',
+    secciones: [{ f: [
+      { id: 'esquema', l: 'Esquema de comisión o incentivo', ph: 'Ej: 10% primera venta / $25.000 por referido' },
+      { id: 'activos', l: 'Vendedores / promotores activos', ph: 'Cantidad o nombres clave' },
+      { id: 'kit', l: 'Enlace al kit de ventas (Drive)', type: 'url', act: 'link', ph: 'https://drive.google.com/…' },
+      { id: 'reglas', l: 'Reglas de atribución, códigos y pagos', type: 'textarea', full: true, ph: 'Cómo se registra el referido, cuándo se liquida la comisión…' }
+    ]}]
+  },
+  resultados: {
+    titulo: '📈 Resultados y ventas generadas (ROI)',
+    sub: 'Mide lo que le estás haciendo vender al cliente para demostrar valor y retenerlo.',
+    secciones: [{ f: [
+      { id: 'periodo', l: 'Mes / Periodo medido', ph: 'Ej: Diciembre 2026' },
+      { id: 'leads', l: 'Leads / mensajes recibidos', ph: 'Ej: 140' },
+      { id: 'cotizaciones', l: 'Cotizaciones o cierres en proceso', ph: 'Ej: 35' },
+      { id: 'ventas_n', l: 'Ventas cerradas atribuibles', ph: 'Ej: 18' },
+      { id: 'ventas_cop', l: 'Total vendido al cliente (COP)', type: 'cop', ph: '0' },
+      { id: 'reporte', l: 'Enlace a informe o tablero', type: 'url', act: 'link', ph: 'https://…' },
+      { id: 'conclusiones', l: 'Resumen ejecutivo y próximos pasos', type: 'textarea', full: true, ph: 'Qué funcionó mejor este mes y qué se ajusta el próximo…' }
+    ]}]
+  }
+};
+
+// ── Áreas de trabajo específicas para Línea de Hoteles (GoHotels · Negocio Madre) ──
+const PN_AREAS_HOTEL = [
+  { k: 'h_tesis', n: '1. Tesis de inversión y mercado', i: '🎯', fase: 'Fase 1 · Preparación', estIni: 'en_curso', dep: [],
+    pasos: ['Definir perfil de activo objetivo (urbano/vacacional, rango de habitaciones)', 'Analizar oferta, demanda y estacionalidad de la plaza', 'Levantar benchmark de 5–8 hoteles comparables (ADR y ocupación)', 'Definir criterios mínimos de entrada (deal breakers) y shortlist'] },
+  { k: 'h_capital', n: '2. Dinero requerido y estructura de capital', i: '💰', fase: 'Fase 1 · Preparación', estIni: 'en_curso', dep: ['h_tesis'],
+    pasos: ['Presupuesto total: compra + gastos cierre + CAPEX + OPEX 6 meses + imprevistos', 'Definir estructura de capital (propio, socios, banco/leasing, seller financing)', 'Preparar Pitch Deck / Memorando para socios e inversionistas', 'Gestionar preaprobación bancaria o leasing inmobiliario'] },
+  { k: 'h_valuacion', n: '3. Valuación, modelo financiero y métricas', i: '📊', fase: 'Fase 2 · Evaluación', estIni: 'pendiente', dep: ['h_tesis', 'h_capital'],
+    pasos: ['Auditar ingresos, costos y NOI/EBITDA histórico demostrable', 'Construir modelo financiero 5–10 años (Ocupación, ADR, RevPAR, GOPPAR)', 'Calcular punto de equilibrio, DSCR, TIR/ROI y payback', 'Correr análisis de sensibilidad y fijar precio máximo de oferta (Walk-Away)'] },
+  { k: 'h_dd_legal', n: '4. Debida diligencia legal, fiscal y permisos', i: '⚖️', fase: 'Fase 3 · Due Diligence', estIni: 'pendiente', dep: ['h_valuacion'],
+    pasos: ['Estudio de títulos a 20 años y certificado de tradición libre de gravámenes', 'Verificar uso de suelo hotelero, RNT, Bomberos, Sanidad/INVIMA y Sayco/Acinpro', 'Auditar pasivos laborales (sustitución patronal), litigios y contratos vigentes', 'Validar cumplimiento fiscal (DIAN, IVA, renta, ICA, predial)'] },
+  { k: 'h_dd_tecnica', n: '5. Debida diligencia física, técnica e infraestructura', i: '🏗️', fase: 'Fase 3 · Due Diligence', estIni: 'pendiente', dep: ['h_valuacion'],
+    pasos: ['Inspección estructural, cubiertas, humedades e impermeabilización', 'Revisar redes hidráulicas, eléctricas, planta de emergencia, A/C y calderas', 'Verificar red contra incendios, ascensores, Wi-Fi y accesibilidad', 'Cuantificar CAPEX (Urgente Día 1, Corto plazo, Diferible) e inventario FF&E'] },
+  { k: 'h_dd_operativa', n: '6. Debida diligencia operativa, comercial y tech', i: '🛎️', fase: 'Fase 3 · Due Diligence', estIni: 'pendiente', dep: ['h_valuacion'],
+    pasos: ['Analizar mezcla de canales (OTAs vs directa vs corporativos) y comisiones', 'Auditar reputación online en Google Maps, Booking y TripAdvisor', 'Revisar nómina, turnos, lavandería/A&B y controles de caja e inventario', 'Evaluar stack tecnológico actual (PMS, Channel Manager, motor de reservas)'] },
+  { k: 'h_negociacion', n: '7. Negociación, cierre y transición', i: '🤝', fase: 'Fase 3 · Cierre', estIni: 'pendiente', dep: ['h_dd_legal', 'h_dd_tecnica', 'h_dd_operativa'],
+    pasos: ['Presentar LOI con exclusividad (45–60 días) condicionada a debida diligencia', 'Negociar ajustes por hallazgos del due diligence y seller financing / escrow', 'Firmar Promesa / Contrato definitivo con inventario anexo', 'Ejecutar plan de empalme Día 1–90 (cuentas, RNT, OTAs, nómina, proveedores)'] },
+  { k: 'h_operacion', n: '8. Operación, mejora continua y captación digital', i: '🚀', fase: 'Fase 4 · Crecimiento', estIni: 'pendiente', dep: ['h_negociacion'],
+    pasos: ['Implementar SOPs de recepción, housekeeping, mantenimiento y control de costos', 'Activar tablero semanal de Revenue Management (Ocupación, ADR, RevPAR)', 'Optimizar ficha de Google Maps y estrategia de reseñas (meta 4.6★+)', 'Desplegar Web con motor directo, WhatsApp Ventas, campañas, convenios y fidelización'] }
+];
+
+const PN_FICHAS_HOTEL = {
+  h_tesis: {
+    titulo: '🎯 1. Tesis de inversión y análisis de mercado',
+    sub: 'Define el perfil del activo hotelero, la plaza objetivo y los criterios mínimos de entrada.',
+    secciones: [
+      { t: 'Perfil del activo y plaza', f: [
+        { id: 'tipo_hotel', l: 'Tipología de hotel', ph: 'Ej: Boutique urbano / Vacacional / Corporativo' },
+        { id: 'destino', l: 'Ciudad / Destino de interés', ph: 'Ej: Barranquilla / Cartagena / Santa Marta' },
+        { id: 'habitaciones', l: 'N° de habitaciones (llaves)', ph: 'Ej: 35 habitaciones' },
+        { id: 'estacionalidad', l: 'Temporadas altas / bajas y generadores de demanda', ph: 'Ej: Corporativo Lun-Jue + eventos y turismo' }
+      ]},
+      { t: 'Benchmark de mercado y criterios', f: [
+        { id: 'occ_plaza', l: 'Ocupación promedio de la plaza (%)', ph: 'Ej: 62%' },
+        { id: 'adr_plaza', l: 'ADR promedio del set competitivo (COP)', type: 'cop', ph: '0' },
+        { id: 'deal_breakers', l: 'Criterios mínimos / Deal breakers', type: 'textarea', full: true, ph: 'Ej: Uso de suelo 100% hotelero, punto de equilibrio < 50%, retorno mínimo 16% EA…' },
+        { id: 'competidores', l: 'Hoteles comparables analizados y hallazgos', type: 'textarea', full: true, ph: 'Lista de 5-8 comparables, tarifas, fortalezas y brechas…' }
+      ]}
+    ]
+  },
+  h_capital: {
+    titulo: '💰 2. Dinero requerido, presupuesto total y estructura de capital',
+    sub: 'Cuantifica la inversión total (Compra + CAPEX + OPEX + Imprevistos) y las fuentes de financiación.',
+    secciones: [
+      { t: 'Usos del capital (Presupuesto total)', f: [
+        { id: 'precio_compra', l: 'Precio estimado de compra (COP)', type: 'cop', ph: '0' },
+        { id: 'capex', l: 'CAPEX remodelación y dotación (COP)', type: 'cop', ph: '0' },
+        { id: 'opex_ini', l: 'OPEX inicial / capital de trabajo 6 meses (COP)', type: 'cop', ph: '0' },
+        { id: 'cierre_imp', l: 'Gastos de cierre, escrituración e imprevistos (COP)', type: 'cop', ph: '0' }
+      ]},
+      { t: 'Fuentes de financiación (Capital Stack)', f: [
+        { id: 'cap_propio', l: 'Capital propio (COP)', type: 'cop', ph: '0' },
+        { id: 'socios', l: 'Socios / Inversionistas (COP)', type: 'cop', ph: '0' },
+        { id: 'deuda', l: 'Crédito bancario / Leasing (COP)', type: 'cop', ph: '0' },
+        { id: 'seller_fin', l: 'Financiación del vendedor / Seller Financing (COP)', type: 'cop', ph: '0' },
+        { id: 'reglas_socios', l: 'Reglas de participación, retorno preferente y salida', type: 'textarea', full: true, ph: 'Distribución de utilidades, gobernanza PropCo / OpCo, enlace a Pitch Deck…' }
+      ]}
+    ]
+  },
+  h_valuacion: {
+    titulo: '📊 3. Valuación, modelo financiero y métricas clave',
+    sub: 'Mide la rentabilidad real del hotel antes de ofertar.',
+    secciones: [
+      { t: 'Métricas operativas y unit economics', f: [
+        { id: 'llaves', l: 'Habitaciones operativas', ph: 'Ej: 35' },
+        { id: 'occ_obj', l: 'Ocupación proyectada (%)', ph: 'Ej: 65%' },
+        { id: 'adr_obj', l: 'ADR objetivo (COP)', type: 'cop', ph: '0' },
+        { id: 'revpar_obj', l: 'RevPAR objetivo (COP)', type: 'cop', ph: '0' },
+        { id: 'pe_occ', l: 'Punto de equilibrio (% ocupación)', ph: 'Ej: 44%' },
+        { id: 'noi_anual', l: 'NOI / EBITDA anual proyectado (COP)', type: 'cop', ph: '0' }
+      ]},
+      { t: 'Valuación y retorno', f: [
+        { id: 'walk_away', l: 'Precio máximo de oferta / Walk-Away (COP)', type: 'cop', ph: '0' },
+        { id: 'roi_tir', l: 'ROI / TIR esperada (%) y Payback (años)', ph: 'Ej: 19% EA · 5.2 años' },
+        { id: 'modelo_url', l: 'Enlace al Modelo Financiero (Sheets/Drive)', type: 'url', act: 'link', ph: 'https://…' },
+        { id: 'sensibilidad', l: 'Notas de sensibilidad y riesgo financiero', type: 'textarea', full: true, ph: 'Impacto si ocupación baja 10 pts o tasas suben…' }
+      ]}
+    ]
+  },
+  h_dd_legal: {
+    titulo: '⚖️ 4. Debida diligencia legal, fiscal y de permisos',
+    sub: 'Asegura que el activo y su operación estén libres de pasivos ocultos y cuenten con licencias.',
+    secciones: [{ f: [
+      { id: 'matricula', l: 'Matrícula inmobiliaria / NIT sociedad', ph: 'Ej: 040-123456 / NIT 900…' },
+      { id: 'uso_suelo', l: 'Estado de Uso de Suelo hotelero', ph: 'Verificado / Pendiente / Restricción' },
+      { id: 'rnt', l: 'RNT (N° y estado de renovación)', ph: 'Ej: RNT 45120 · Vigente' },
+      { id: 'permisos', l: 'Bomberos, Sanidad/INVIMA y Sayco/Acinpro', ph: 'Ej: Bomberos al día, Sayco pendiente' },
+      { id: 'carpeta_legal', l: 'Carpeta Drive de títulos y documentos legales', type: 'url', act: 'link', ph: 'https://drive.google.com/…' },
+      { id: 'pasivos', l: 'Hallazgos laborales, fiscales, litigios y contingencias', type: 'textarea', full: true, ph: 'Sustitución patronal, deudas DIAN/predial, cláusulas de contratos…' }
+    ]}]
+  },
+  h_dd_tecnica: {
+    titulo: '🏗️ 5. Debida diligencia física, técnica e infraestructura',
+    sub: 'Cuantifica el estado físico del edificio y el CAPEX real necesario.',
+    secciones: [{ f: [
+      { id: 'area_m2', l: 'Área lote / construida (m²)', ph: 'Ej: 1.850 m²' },
+      { id: 'estructura', l: 'Estado estructura, cubiertas y humedades', ph: 'Bueno / Requiere impermeabilización' },
+      { id: 'sistemas', l: 'Redes eléctricas, hidráulicas, A/C y agua caliente', ph: 'Ej: Chiller requiere mantenimiento mayor' },
+      { id: 'capex_urg', l: 'CAPEX urgente Día 1 (COP)', type: 'cop', ph: '0' },
+      { id: 'capex_corto', l: 'CAPEX corto plazo / rebranding (COP)', type: 'cop', ph: '0' },
+      { id: 'hallazgos_tec', l: 'Informe de inspección e inventario FF&E', type: 'textarea', full: true, ph: 'Colchones, lencería, ascensores, red contra incendios, Wi-Fi…' }
+    ]}]
+  },
+  h_dd_operativa: {
+    titulo: '🛎️ 6. Debida diligencia operativa, comercial y tecnológica',
+    sub: 'Diagnostica cómo vende y opera hoy el hotel para detectar fugas y oportunidades rápidas.',
+    secciones: [{ f: [
+      { id: 'mix_canales', l: 'Mezcla de canales (% OTAs vs Directa vs Corp.)', ph: 'Ej: 75% Booking / 15% Directa / 10% Empresas' },
+      { id: 'reputacion', l: 'Calificación actual Google / Booking', ph: 'Ej: 4.1 ★ Google · 7.9 Booking' },
+      { id: 'stack_tech', l: 'PMS, Channel Manager y Motor actual', ph: 'Ej: Cloudbeds / SiteMinder / Manual' },
+      { id: 'nomina', l: 'N° empleados y nómina mensual (COP)', ph: 'Ej: 14 personas · $28.000.000' },
+      { id: 'oportunidades', l: 'Diagnóstico de fugas, costos y quick wins', type: 'textarea', full: true, ph: 'Comisiones evitables, quejas repetitivas en reseñas, contratos A&B/lavandería…' }
+    ]}]
+  },
+  h_negociacion: {
+    titulo: '🤝 7. Negociación, estructuración, cierre y transición',
+    sub: 'Formaliza la oferta, protege el cierre y planifica los primeros 90 días.',
+    secciones: [{ f: [
+      { id: 'estructura_jur', l: 'Estructura de la operación', ph: 'Compra de activo / Compra acciones / Arriendo con opción' },
+      { id: 'loi_fecha', l: 'Fecha LOI y fin de exclusividad', type: 'date' },
+      { id: 'precio_final', l: 'Precio final negociado (COP)', type: 'cop', ph: '0' },
+      { id: 'escrow', l: 'Escrow / Retención por contingencias (COP)', type: 'cop', ph: '0' },
+      { id: 'fecha_cierre', l: 'Fecha estimada de cierre y entrega', type: 'date' },
+      { id: 'plan_90', l: 'Plan de transición Día 1 – Día 90 y ajustes negociados', type: 'textarea', full: true, ph: 'Traspaso RNT, cuentas OTAs, cambio de bancos, comunicación al equipo…' }
+    ]}]
+  },
+  h_operacion: {
+    titulo: '🚀 8. Operación, mejora continua y captación comercial',
+    sub: 'Estandariza el servicio, optimiza tarifas y escala las reservas directas.',
+    secciones: [{ f: [
+      { id: 'gmaps', l: 'Ficha Google Maps optimizada', type: 'url', act: 'link', ph: 'https://maps.google.com/…' },
+      { id: 'wa_reservas', l: 'WhatsApp Ventas / Reservas directas', type: 'tel', act: 'wa', ph: 'Ej: 3001234567' },
+      { id: 'web_motor', l: 'Sitio web y motor de reservas', type: 'url', act: 'link', ph: 'https://…' },
+      { id: 'meta_directa', l: 'Meta % Reserva directa vs OTAs', ph: 'Ej: Subir de 15% a 40% en 6 meses' },
+      { id: 'meta_resenas', l: 'Meta calificación reseñas', ph: 'Ej: 4.7 ★ en Google y 8.8 en Booking' },
+      { id: 'plan_comercial', l: 'Plan de Revenue, convenios corporativos, campañas y fidelización', type: 'textarea', full: true, ph: 'Tarifas dinámicas, paquetes corporativos, Google/Meta Ads, club GoHotels…' }
+    ]}]
+  }
+};
+
+function pnAllCats() { return PN_AREAS.concat(PN_AREAS_HOTEL); }
+function pnFichaSpec(k) { return PN_FICHAS[k] || PN_FICHAS_HOTEL[k] || null; }
+function pnAreasHotelCrear(conPasos) {
+  return PN_AREAS_HOTEL.map(c => ({
+    k: c.k,
+    estado: c.estIni || 'pendiente',
+    dep: c.dep.slice(),
+    bit: [],
+    enlaces: [],
+    archivos: [],
+    notas: ''
+  }));
+}
+function pnAplicarHotel(mid) {
+  const m = modPorId(mid); if (!m) return;
+  if (!m.panel || !Array.isArray(m.panel.areas)) m.panel = { plantilla: 'hotel', areas: [] };
+  const tieneOtras = m.panel.areas.some(a => !PN_AREAS_HOTEL.some(h => h.k === a.k) && ((a.archivos || []).length || (a.bit || []).length > 0 || a.ficha));
+  if (tieneOtras && !confirm('Este proyecto tiene áreas de otra plantilla con datos. ¿Cambiar a las 8 áreas de Línea de Hoteles (se conservan tareas y datos previos si coinciden)?')) return;
+  const por = {}; m.panel.areas.forEach(a => { por[a.k] = a; });
+  m.panel.plantilla = 'hotel';
+  m.panel.areas = PN_AREAS_HOTEL.map(c => por[c.k] || { k: c.k, estado: c.estIni || 'pendiente', dep: c.dep.slice(), bit: [], enlaces: [], archivos: [], notas: '' });
+  m.origenGoHotels = true;
+  closeModal(); pnGuardar(mid);
+  showToast('🏨 8 áreas de Línea de Hoteles activadas');
+}
+let pnAbierta = {}, pnUrlCache = {};
+function pnDe(m) {
+  if (!m || !m.panel || !Array.isArray(m.panel.areas)) return null;
+  if (!m.panel.v2areas && m.panel.plantilla !== 'hotel' && m.panel.areas.length >= 13) {
+    const por = {}; m.panel.areas.forEach(a => { por[a.k] = a; });
+    const extras = m.panel.areas.filter(a => !PN_AREAS.some(x => x.k === a.k));
+    m.panel.areas = PN_AREAS.map(c => por[c.k] || { k: c.k, estado: 'pendiente', dep: c.dep.slice(), bit: [], enlaces: [], archivos: [], notas: '' }).concat(extras);
+    m.panel.v2areas = true;
+  }
+  return m.panel;
+}
+function pnArea(m, k) { const p = pnDe(m); return p ? p.areas.find(a => a.k === k) : null; }
+function pnCat(a) { return pnAllCats().find(x => x.k === a.k) || { k: a.k, n: a.n || a.k, i: a.i || '📌', dep: [], pasos: [] }; }
+function pnTareas(m, k) { return (m.tasks || []).filter(t => t.area === k); }
+function pnFichaPrellenar(m, a) {
+  const f = (a && a.ficha && typeof a.ficha === 'object') ? { ...a.ficha } : {};
+  const p = embDeProyecto(m.id)[0] || null;
+  if (a.k === 'datos') {
+    const ct = ctList().find(c => (c.proyectos || []).indexOf(m.id) >= 0) || null;
+    if (!f.empresa) f.empresa = (p && p.nombre) || m.name || '';
+    if (!f.rubro) f.rubro = (p && p.rubro) || m.desc || '';
+    if (!f.contacto) f.contacto = (p && p.contacto) || (ct && ct.nombre) || '';
+    if (!f.cargo && ct && ct.cargo) f.cargo = ct.cargo;
+    if (!f.telefono) f.telefono = (p && p.telefono) || (ct && ct.telefono) || '';
+    if (!f.email) f.email = (p && p.email) || (ct && ct.email) || '';
+    if (!f.ciudad) f.ciudad = (p && p.ciudad) || (ct && ct.ciudad) || '';
+    if (!f.responsable && p && p.responsable) f.responsable = p.responsable;
+    if (!f.valor) f.valor = (p && (Number(p.mensualidad) || Number(p.valorProyecto))) || Number(m.meta) || '';
+    if (!f.alcance && p) {
+      const sv = (p.servicios || []).length ? 'Servicios: ' + p.servicios.join(', ') : '';
+      f.alcance = [sv, p.notas || ''].filter(Boolean).join('\n');
+    }
+  } else if (a.k === 'facturacion' && !f.valor) {
+    f.valor = (p && (Number(p.mensualidad) || Number(p.valorProyecto))) || Number(m.meta) || '';
+  } else if (a.k === 'whatsapp_ventas' && !f.numero) {
+    const da = pnArea(m, 'datos');
+    f.numero = (da && da.ficha && da.ficha.telefono) || (p && p.telefono) || '';
+  }
+  return f;
+}
+function pnAvance(m, a) {
+  if (a.estado === 'lista') return 100;
+  const t = pnTareas(m, a.k);
+  if (t.length) return Math.round(t.filter(x => x.done).length / t.length * 100);
+  const spec = pnFichaSpec(a.k), f = a.ficha || {};
+  if (spec) {
+    const campos = spec.secciones.flatMap(s => s.f);
+    const llenos = campos.filter(c => c.type === 'checks' ? Array.isArray(f[c.id]) && f[c.id].length : !!String(f[c.id] || '').trim()).length;
+    if (llenos) return Math.min(90, Math.round(llenos / campos.length * 100));
+  }
+  return 0;
+}
+function pnBloqueo(m, a) { if (a.estado === 'lista') return []; return (a.dep || []).map(k => pnArea(m, k)).filter(x => x && x.estado !== 'lista').map(x => pnCat(x).n); }
+function pnEstadoVis(m, a) {
+  if (pnBloqueo(m, a).length) return 'bloqueada';
+  if (a.estado === 'pendiente' && pnTareas(m, a.k).some(t => t.done)) return 'en_curso';
+  return a.estado || 'pendiente';
+}
+function pnLog(a, texto) { if (!Array.isArray(a.bit)) a.bit = []; a.bit.unshift({ id: embId('l'), f: new Date().toISOString(), t: texto }); if (a.bit.length > 120) a.bit.length = 120; }
+function pnPct(m) { const p = pnDe(m); if (!p || !p.areas.length) return 0; return Math.round(p.areas.reduce((s, a) => s + pnAvance(m, a), 0) / p.areas.length); }
+function pnFechaHora(iso) { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('es-CO', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
+function pnBytes(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+function pnRefrescar(mid, irArriba) {
+  const pc = document.getElementById('page-content');
+  const y = irArriba ? 0 : window.scrollY, sy = irArriba ? 0 : (pc ? pc.scrollTop : 0);
+  if (currentPage === 'mod_' + mid) renderModule(mid); else if (currentPage === 'tablero') renderTablero();
+  window.scrollTo(0, y); if (pc) pc.scrollTop = sy;
+}
+function pnHtml(m) {
+  const mid = embAttr(m.id), p = pnDe(m), otros = Object.keys((profilesData && profilesData.profiles) || {}).length > 1;
+  const origen = (m.origenNombre ? `<span class="pn-tag">📥 Viene de ${escHtml(m.origenNombre)}</span>` : '') + (m.pasoA ? `<span class="pn-tag">➡️ Pasó a ${escHtml(m.pasoA.nombre)}</span>` : '');
+  const btns = `<button type="button" class="edit-btn" onclick="pnElegir('${mid}')">⚙️ Áreas</button>${(!p || p.plantilla !== 'hotel') ? `<button type="button" class="edit-btn" onclick="pnAplicarHotel('${mid}')">🏨 8 áreas Hotel</button>` : ''}${otros ? `<button type="button" class="edit-btn" onclick="pasarAbrir('mod:${mid}')">➡️ Pasar a otro negocio</button>` : ''}`;
+  if (!p || !p.areas.length) return `<div class="card pn-card" id="pn-${mid}"><div class="so-cab"><div><div class="card-title" style="margin:0">🧩 Panel de trabajo</div><div class="so-sub">Activa las áreas de trabajo (Línea de Hoteles de 8 áreas o Agencia/Comercial) y lleva el avance por cada una.</div></div><div class="so-btns"><button type="button" class="edit-btn" onclick="pnAplicarHotel('${mid}')">🏨 Activar 8 áreas Hotel</button><button type="button" class="btn-add" onclick="pnElegir('${mid}')">Activar áreas</button></div></div>${origen}</div>`;
+  const abierta = p.areas.find(a => a.k === pnAbierta[m.id]);
+  if (abierta) {
+    return `<div class="card pn-card" id="pn-${mid}">${pnDetalle(m, abierta, true)}</div>`;
+  }
+  const tiles = p.areas.map(a => {
+    const c = pnCat(a), e = pnEstadoVis(m, a), av = pnAvance(m, a);
+    return `<button type="button" class="pn-tile" onclick="pnAbrir('${mid}','${embAttr(a.k)}')"><span class="pn-ic">${c.i}</span><span class="pn-tn"><b>${escHtml(c.n)}</b><span class="pn-bar"><i style="width:${av}%"></i></span><small>${av}%</small></span><span class="pn-chip pn-s-${e}">${PN_ESTADOS[e]}</span></button>`;
+  }).join('');
+  const rec = p.areas.flatMap(a => (a.bit || []).map(b => ({ ...b, an: pnCat(a).n }))).sort((x, y) => String(y.f).localeCompare(String(x.f))).slice(0, 4);
+  return `<div class="card pn-card" id="pn-${mid}"><div class="so-cab"><div><div class="card-title" style="margin:0">🧩 Panel de trabajo <span class="plan-n">${p.areas.length} áreas · ${pnPct(m)}%</span></div><div class="so-sub">Toca una tarjeta para abrirla y trabajar: formularios, tareas, archivos, enlaces y actividad.</div></div><div class="so-btns">${btns}</div></div>${origen ? `<div class="pn-tags">${origen}</div>` : ''}
+    <div class="pn-grid">${tiles}</div>
+    ${rec.length ? `<div class="pn-rec"><b>Actividad reciente</b>${rec.map(b => `<div><span>${pnFechaHora(b.f)}</span> · <em>${escHtml(b.an)}</em> · ${escHtml(b.t)}</div>`).join('')}</div>` : ''}</div>`;
+}
+function pnAccionCampo(f, val) {
+  const s = String(val || '').trim(); if (!s) return '';
+  if (f.act === 'wa') { const u = embWa(s); return u ? `<a class="pn-qlink" href="${embAttr(u)}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>` : ''; }
+  if (f.act === 'mail') return /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(s) ? `<a class="pn-qlink" href="mailto:${embAttr(s)}">✉️ Correo</a>` : '';
+  if (f.act === 'link') { const u = embUrlSegura(/^https?:\/\//i.test(s) ? s : 'https://' + s); return u ? `<a class="pn-qlink" href="${embAttr(u)}" target="_blank" rel="noopener noreferrer">🔗 Abrir</a>` : ''; }
+  return '';
+}
+function pnFichaHtml(m, a) {
+  const spec = pnFichaSpec(a.k), mid = embAttr(m.id), k = embAttr(a.k);
+  if (!spec) return '';
+  const datos = pnFichaPrellenar(m, a), esDatos = a.k === 'datos';
+  const renderCampo = f => {
+    const val = datos[f.id], eid = 'pnf-' + embAttr(f.id);
+    if (f.type === 'checks') {
+      const sel = new Set(Array.isArray(val) ? val : []);
+      return `<div class="pn-fld full"><label>${escHtml(f.l)}</label><div class="pn-chks">${f.opts.map(op => `<label class="pn-chk"><input type="checkbox" class="pnf-ck" data-f="${embAttr(f.id)}" value="${embAttr(op)}"${sel.has(op) ? ' checked' : ''}><span>${escHtml(op)}</span></label>`).join('')}</div></div>`;
+    }
+    if (f.type === 'textarea') {
+      return `<div class="pn-fld full"><label for="${eid}">${escHtml(f.l)}</label><textarea id="${eid}" rows="3" maxlength="4000" placeholder="${embAttr(f.ph || '')}">${escHtml(val || '')}</textarea></div>`;
+    }
+    const vAttr = f.type === 'cop' ? (Number(val) ? Number(val).toLocaleString('es-CO') : '') : String(val || '');
+    const inpType = (f.type === 'date' || f.type === 'email' || f.type === 'tel' || f.type === 'url') ? f.type : 'text';
+    const extra = f.type === 'cop' ? ' inputmode="numeric" oninput="formatCOPInput(this)"' : '';
+    return `<div class="pn-fld${f.full ? ' full' : ''}"><label for="${eid}"><span>${escHtml(f.l)}</span>${pnAccionCampo(f, val)}</label><input type="${inpType}" id="${eid}" value="${embAttr(vAttr)}" placeholder="${embAttr(f.ph || '')}"${extra}></div>`;
+  };
+  const cuerpo = spec.secciones.map(s => `${s.t ? `<div class="pn-fsec">${escHtml(s.t)}</div>` : ''}<div class="pn-fgrid">${s.f.map(renderCampo).join('')}</div>`).join('');
+  return `<div class="pn-ficha" id="pnf-wrap" data-mid="${mid}" data-k="${k}">
+    <div style="margin-bottom:10px"><div style="font-size:15px;font-weight:800">${escHtml(spec.titulo)}</div>${spec.sub ? `<div class="so-sub">${escHtml(spec.sub)}</div>` : ''}</div>
+    ${cuerpo}
+    <div class="pn-fbar">
+      <div class="pn-fopts">${esDatos ? `<label><input type="checkbox" id="pnf-sync-ct" checked> Guardar también en Contactos</label>` : ''}</div>
+      <div class="pn-fbtns">
+        <button type="button" class="btn-add" onclick="pnFichaGuardar('${mid}','${k}',false)">💾 Guardar ficha</button>
+        ${a.estado !== 'lista' ? `<button type="button" class="btn-confirm" onclick="pnFichaGuardar('${mid}','${k}',true)">✅ ${esDatos ? 'Guardar y desbloquear áreas' : 'Guardar y marcar Lista'}</button>` : ''}
+      </div>
+    </div>
+  </div>`;
+}
+function pnFichaLeerDOM(k) {
+  const spec = pnFichaSpec(k), data = {};
+  if (!spec) return data;
+  spec.secciones.forEach(s => s.f.forEach(f => {
+    if (f.type === 'checks') {
+      data[f.id] = [...document.querySelectorAll('.pnf-ck[data-f="' + f.id + '"]:checked')].map(x => x.value);
+      return;
+    }
+    const el = document.getElementById('pnf-' + f.id);
+    if (el) data[f.id] = f.type === 'cop' ? parseCOP(el.value) : el.value.trim();
+  }));
+  return data;
+}
+function pnFichaGuardar(mid, k, marcarLista) {
+  const m = modPorId(mid), a = m && pnArea(m, k), spec = pnFichaSpec(k);
+  if (!m || !a || !spec) return;
+  const data = pnFichaLeerDOM(k);
+  if (k === 'datos' && marcarLista && !data.empresa && !data.contacto) {
+    showToast('⚠️ Escribe al menos el nombre del negocio o contacto');
+    const first = document.getElementById('pnf-empresa'); if (first) first.focus();
+    return;
+  }
+  a.ficha = data;
+  if (k === 'datos') {
+    if (!m.desc && data.rubro) m.desc = data.rubro;
+    const p = embDeProyecto(m.id)[0];
+    if (p) {
+      if (data.rubro) p.rubro = data.rubro;
+      if (data.contacto) p.contacto = data.contacto;
+      if (data.telefono) p.telefono = data.telefono;
+      if (data.email) p.email = data.email;
+      if (data.ciudad) p.ciudad = data.ciudad;
+      if (data.responsable) p.responsable = data.responsable;
+    }
+    const syncCt = document.getElementById('pnf-sync-ct');
+    if (syncCt && syncCt.checked && (data.contacto || data.empresa)) {
+      const nomCt = data.contacto || data.empresa;
+      const ex = ctList().find(c => (c.proyectos || []).indexOf(m.id) >= 0 && (
+        (data.contacto && c.nombre.toLowerCase() === data.contacto.toLowerCase()) ||
+        (data.email && c.email && c.email.toLowerCase() === data.email.toLowerCase())
+      ));
+      const payloadCt = {
+        nombre: nomCt,
+        tipo: m.status === 'marcha' ? 'cliente' : 'prospecto',
+        empresa: data.empresa || m.name || '',
+        cargo: data.cargo || '',
+        telefono: data.telefono || '',
+        email: data.email || '',
+        ciudad: data.ciudad || ''
+      };
+      if (ex) Object.assign(ex, payloadCt);
+      else ctCrear(Object.assign(payloadCt, { notas: '', proyectos: [m.id] }));
+    }
+  }
+  if (marcarLista) {
+    a.estado = 'lista';
+    pnLog(a, 'Ficha guardada y área marcada como Lista');
+  } else {
+    if ((a.estado || 'pendiente') === 'pendiente') a.estado = 'en_curso';
+    pnLog(a, 'Ficha actualizada');
+  }
+  pnGuardar(mid);
+  showToast(marcarLista ? '✅ Ficha guardada y área Lista' : '💾 Ficha del área guardada');
+}
+function pnDesbloquear(mid, k) {
+  const m = modPorId(mid), a = m && pnArea(m, k); if (!a) return;
+  a.dep = []; pnLog(a, 'Área desbloqueada manualmente'); pnGuardar(mid);
+  showToast('🔓 Área lista para trabajar');
+}
+function pnDetalle(m, a, solo) {
+  const mid = embAttr(m.id), k = embAttr(a.k), c = pnCat(a), tareas = pnTareas(m, a.k).slice().sort((x, y) => (x.done - y.done) || String(x.date || '9999').localeCompare(String(y.date || '9999')));
+  const bloq = pnBloqueo(m, a), deps = (a.dep || []).map(d => pnArea(m, d)).filter(Boolean);
+  const est = ['pendiente', 'en_curso', 'espera', 'lista'].map(e => `<option value="${e}"${a.estado === e ? ' selected' : ''}>${PN_ESTADOS[e]}</option>`).join('');
+  const tl = tareas.length ? tareas.map(t => `<div class="pn-t${t.done ? ' hecha' : ''}"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="pnTareaMarcar('${mid}','${embAttr(t.id)}')"><span class="pn-tx">${escHtml(t.name)}</span>${t.date ? `<small>${formatDate(t.date)}</small>` : ''}<button type="button" class="pn-x" title="Quitar la tarea" onclick="pnTareaQuitar('${mid}','${embAttr(t.id)}')">×</button></div>`).join('')
+    : '<div class="so-sub" style="padding:6px 0">Sin tareas todavía.</div>';
+  const sug = !tareas.length && c.pasos.length ? `<button type="button" class="edit-btn" onclick="pnPasos('${mid}','${k}')">➕ Agregar los ${c.pasos.length} pasos sugeridos</button>` : '';
+  const bit = (a.bit || []).slice(0, 8).map(b => `<div class="pn-b"><span>${pnFechaHora(b.f)}</span> ${escHtml(b.t)}</div>`).join('') || '<div class="so-sub">Aún no hay actividad.</div>';
+  const arch = (a.archivos || []).map(f => {
+    const esImg = /^image\//.test(f.tipo || ''), rid = embAttr(f.ruta);
+    return `<div class="pn-f">${esImg ? `<img data-ruta="${rid}" alt="${embAttr(f.nombre)}" onclick="pnAbrirArchivo('${rid}')">` : `<button type="button" class="pn-fdoc" onclick="pnAbrirArchivo('${rid}')">${/^video\//.test(f.tipo || '') ? '🎞️' : '📄'}</button>`}<span title="${embAttr(f.nombre)}">${escHtml(f.nombre)}</span><small>${pnBytes(f.bytes || 0)}</small><button type="button" class="pn-x" title="Borrar el archivo" onclick="pnArchivoBorrar('${mid}','${k}','${embAttr(f.id)}')">×</button></div>`;
+  }).join('');
+  const enl = (a.enlaces || []).map(e => `<div class="pn-e"><a href="${embAttr(e.url)}" target="_blank" rel="noopener noreferrer">🔗 ${escHtml(e.t || e.url)}</a><button type="button" class="pn-x" onclick="pnEnlaceQuitar('${mid}','${k}','${embAttr(e.id)}')">×</button></div>`).join('');
+  const chips = a.k === 'redes' ? `<div class="pn-chips">${PN_REDES.map(r => `<button type="button" class="pn-chip2" onclick="document.getElementById('pn-et').value='${r}';document.getElementById('pn-eu').focus()">${r}</button>`).join('')}</div>` : '';
+  return `<div class="pn-det${solo ? ' pn-solo' : ''}"><div class="pn-dh">${solo ? `<button type="button" class="pn-back" onclick="pnAbrir('${mid}','')">← Volver a las áreas</button>` : ''}<div class="pn-dt">${c.i} ${escHtml(c.n)}</div>
+      <label class="pn-sel">Estado <select onchange="pnEstado('${mid}','${k}',this.value)">${est}</select></label>
+      <button type="button" class="edit-btn" onclick="pnDepsForm('${mid}','${k}')">🔒 Depende de${deps.length ? ' (' + deps.length + ')' : ''}</button>
+      ${solo ? '' : `<button type="button" class="pn-x" title="Cerrar el área" onclick="pnAbrir('${mid}','')">✕</button>`}</div>
+    ${bloq.length ? `<div class="pn-aviso" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px"><span>🔒 Sugerencia de orden: primero completa ${bloq.map(n => '<b>' + escHtml(n) + '</b>').join(', ')} (igual ya puedes trabajar aquí).</span><button type="button" class="edit-btn" onclick="pnDesbloquear('${mid}','${k}')">🔓 Quitar bloqueo</button></div>` : ''}
+    ${pnFichaHtml(m, a)}
+    <div class="pn-cols"><div><div class="pn-h">Tareas del área</div>${tl}
+        <div class="pn-form"><input type="text" id="pn-tn" placeholder="Nueva tarea del área…" maxlength="160" onkeydown="if(event.key==='Enter')pnTareaAgregar('${mid}','${k}')"><input type="date" id="pn-td"><button type="button" class="btn-add" onclick="pnTareaAgregar('${mid}','${k}')">+ Tarea</button></div>${sug}</div>
+      <div><div class="pn-h">Registro de actividad</div>${bit}
+        <div class="pn-form"><input type="text" id="pn-bn" placeholder="Anota qué se hizo o se habló…" maxlength="300" onkeydown="if(event.key==='Enter')pnAnotar('${mid}','${k}')"><button type="button" class="btn-add" onclick="pnAnotar('${mid}','${k}')">Anotar</button></div></div></div>
+    <div class="pn-h">Archivos, fotos y videos <span class="plan-n">${(a.archivos || []).length}</span></div>
+    <div class="pn-files">${arch}<label class="pn-up">⬆️ Subir<input type="file" multiple accept="image/*,video/mp4,video/webm,video/quicktime,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv" style="display:none" onchange="pnSubir('${mid}','${k}',this)"></label></div>
+    <div class="so-sub">Hasta 50 MB por archivo. Las fotos se reducen solas para ahorrar espacio. Para videos largos guarda el enlace (YouTube o Drive).</div>
+    <div class="pn-h">Enlaces y notas</div>${enl}${chips}
+    <div class="pn-form"><input type="text" id="pn-et" placeholder="Nombre (ej: Instagram)" maxlength="60"><input type="text" id="pn-eu" placeholder="https://…" maxlength="400" onkeydown="if(event.key==='Enter')pnEnlaceAgregar('${mid}','${k}')"><button type="button" class="btn-add" onclick="pnEnlaceAgregar('${mid}','${k}')">+ Enlace</button></div>
+    <textarea class="pn-notas" rows="3" maxlength="6000" placeholder="Notas del área (usuario, correo de la cuenta, decisiones… no guardes contraseñas)" onchange="pnNotas('${mid}','${k}',this.value)">${escHtml(a.notas || '')}</textarea></div>`;
+}
+function pnAbrir(mid, k) { pnAbierta[mid] = (pnAbierta[mid] === k) ? '' : k; pnRefrescar(mid, true); }
+function pnGuardar(mid) {
+  const w = document.getElementById('pnf-wrap');
+  if (w && w.dataset.mid === mid && pnFichaSpec(w.dataset.k)) {
+    const m = modPorId(mid), ar = m && pnArea(m, w.dataset.k);
+    if (ar) ar.ficha = pnFichaLeerDOM(w.dataset.k);
+  }
+  saveLocal(); renderSidebar(); pnRefrescar(mid);
+}
+function pnEstado(mid, k, v) {
+  const m = modPorId(mid), a = m && pnArea(m, k); if (!a || !PN_ESTADOS[v] || v === 'bloqueada') return;
+  pnLog(a, 'Estado: ' + PN_ESTADOS[a.estado || 'pendiente'] + ' → ' + PN_ESTADOS[v]); a.estado = v; pnGuardar(mid);
+}
+function pnTareaAgregar(mid, k) {
+  const m = modPorId(mid), n = document.getElementById('pn-tn'); if (!m || !n) return;
+  const name = n.value.trim(); if (!name) { showToast('Escribe la tarea'); return; }
+  m.tasks.push({ id: 't_' + Date.now() + Math.random().toString(36).slice(2, 5), name, date: (document.getElementById('pn-td') || {}).value || '', priority: 'media', done: false, doneDate: null, area: k });
+  const a = pnArea(m, k); if (a) pnLog(a, 'Nueva tarea: ' + name); pnGuardar(mid);
+}
+function pnPasos(mid, k) {
+  const m = modPorId(mid), a = m && pnArea(m, k); if (!a) return;
+  pnCat(a).pasos.forEach((n, i) => m.tasks.push({ id: 't_' + Date.now() + i + Math.random().toString(36).slice(2, 5), name: n, date: '', priority: 'media', done: false, doneDate: null, area: k }));
+  pnLog(a, 'Se agregaron los pasos sugeridos'); pnGuardar(mid);
+}
+function pnTareaMarcar(mid, tid) {
+  const m = modPorId(mid), t = m && m.tasks.find(x => x.id === tid); if (!t) return;
+  t.done = !t.done; t.doneDate = t.done ? embToday() : null;
+  const a = pnArea(m, t.area); if (a) { pnLog(a, (t.done ? '✔ Hecha: ' : '↩ Reabierta: ') + t.name); const tt = pnTareas(m, a.k); if (t.done && tt.every(x => x.done) && a.estado !== 'lista') { pnLog(a, 'Todas las tareas del área están hechas'); } }
+  pnGuardar(mid);
+}
+function pnTareaQuitar(mid, tid) {
+  const m = modPorId(mid), t = m && m.tasks.find(x => x.id === tid); if (!t || !confirm('¿Quitar la tarea "' + t.name + '"?')) return;
+  m.tasks = m.tasks.filter(x => x.id !== tid); const a = pnArea(m, t.area); if (a) pnLog(a, 'Tarea quitada: ' + t.name); pnGuardar(mid);
+}
+function pnAnotar(mid, k) {
+  const m = modPorId(mid), a = m && pnArea(m, k), n = document.getElementById('pn-bn'); if (!a || !n) return;
+  const t = n.value.trim(); if (!t) return; pnLog(a, t); pnGuardar(mid);
+}
+function pnNotas(mid, k, v) { const m = modPorId(mid), a = m && pnArea(m, k); if (!a) return; a.notas = String(v).slice(0, 6000); saveLocal(); }
+function pnEnlaceAgregar(mid, k) {
+  const m = modPorId(mid), a = m && pnArea(m, k); if (!a) return;
+  let u = (document.getElementById('pn-eu').value || '').trim(), t = (document.getElementById('pn-et').value || '').trim();
+  if (!u) { showToast('Pega el enlace'); return; }
+  if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+  try { new URL(u); } catch (e) { showToast('⚠️ Ese enlace no es válido'); return; }
+  if (!Array.isArray(a.enlaces)) a.enlaces = [];
+  a.enlaces.push({ id: embId('e'), t: t || u.replace(/^https?:\/\//i, '').slice(0, 60), url: u }); pnLog(a, 'Enlace agregado: ' + (t || u)); pnGuardar(mid);
+}
+function pnEnlaceQuitar(mid, k, eid) { const m = modPorId(mid), a = m && pnArea(m, k); if (!a) return; a.enlaces = (a.enlaces || []).filter(x => x.id !== eid); pnGuardar(mid); }
+// ── Áreas activas y dependencias ──
+function pnElegir(mid) {
+  const m = modPorId(mid); if (!m) return;
+  const p = pnDe(m);
+  const esHotel = (p && p.plantilla === 'hotel') || (p && p.areas.some(a => PN_AREAS_HOTEL.some(h => h.k === a.k))) || /gohotel/i.test(state.company || '');
+  const baseCats = esHotel ? PN_AREAS_HOTEL : PN_AREAS;
+  const act = new Set((p ? p.areas : []).map(a => a.k));
+  const cust = (p ? p.areas : []).filter(a => !baseCats.some(x => x.k === a.k));
+  const fila = (k, i, n) => `<label class="rt-fila"><input type="checkbox" class="pn-ck" value="${embAttr(k)}"${act.has(k) ? ' checked' : ''}><span>${i} ${escHtml(n)}</span></label>`;
+  setModal(`<h3>Áreas de trabajo de ${escHtml(m.name)}</h3>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+      <p class="so-sub" style="margin:0">${esHotel ? 'Plantilla 🏨 Línea de Hoteles (8 áreas)' : 'Plantilla 🧩 Agencia / Comercial'}</p>
+      <button type="button" class="edit-btn" onclick="pnAplicarHotel('${embAttr(mid)}')">🏨 Usar las 8 áreas Línea de Hoteles</button>
+    </div>
+    ${baseCats.map(a => fila(a.k, a.i, a.n)).join('')}${cust.map(a => fila(a.k, a.i || '📌', pnCat(a).n || a.k)).join('')}
+    <div class="modal-field" style="margin-top:10px"><label>Crear un área propia (opcional)</label><input type="text" id="pn-nueva" maxlength="50" placeholder="Ej: Alimentos y Bebidas"></div>
+    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Cancelar</button><button class="btn-confirm" onclick="pnElegirGuardar('${embAttr(mid)}')">Guardar</button></div>`, 540);
+  modalFijo(true);
+}
+function pnElegirGuardar(mid) {
+  const m = modPorId(mid); if (!m) return;
+  const sel = [...document.querySelectorAll('#modal-body .pn-ck:checked')].map(x => x.value);
+  const nueva = (document.getElementById('pn-nueva').value || '').trim();
+  if (!m.panel || !Array.isArray(m.panel.areas)) m.panel = { areas: [] };
+  const por = {}; m.panel.areas.forEach(a => { por[a.k] = a; });
+  const quitar = m.panel.areas.filter(a => sel.indexOf(a.k) < 0 && ((a.archivos || []).length || (a.bit || []).length > 1));
+  if (quitar.length && !confirm('Vas a quitar ' + quitar.length + ' área(s) con registro o archivos (' + quitar.map(a => pnCat(a).n).join(', ') + '). Las tareas se conservan, pero el registro y las referencias a archivos se pierden. ¿Continuar?')) return;
+  const nuevas = [];
+  const esHotel = m.panel.plantilla === 'hotel' || sel.some(k => PN_AREAS_HOTEL.some(h => h.k === k));
+  const cats = pnAllCats().concat(m.panel.areas.filter(a => !pnAllCats().some(x => x.k === a.k)));
+  cats.forEach(c => {
+    if (sel.indexOf(c.k) < 0) return;
+    nuevas.push(por[c.k] || { k: c.k, estado: c.estIni || 'pendiente', dep: (c.dep || []).slice(), bit: [], enlaces: [], archivos: [], notas: '' });
+  });
+  if (nueva) { const k = 'x_' + Math.random().toString(36).slice(2, 7); nuevas.push({ k, n: nueva, i: '📌', estado: 'pendiente', dep: [], bit: [], enlaces: [], archivos: [], notas: '' }); }
+  if (esHotel) m.panel.plantilla = 'hotel';
+  m.panel.areas = nuevas;
+  closeModal(); pnGuardar(mid);
+}
+function pnDepsForm(mid, k) {
+  const m = modPorId(mid), a = m && pnArea(m, k); if (!a) return;
+  const otras = m.panel.areas.filter(x => x.k !== k);
+  if (!otras.length) { showToast('Activa más áreas para poder relacionarlas'); return; }
+  setModal(`<h3>${escHtml(pnCat(a).n)} depende de…</h3><p class="so-sub" style="margin:0 0 8px">Mientras estas áreas no estén listas, esta aparece bloqueada.</p>
+    ${otras.map(o => `<label class="rt-fila"><input type="checkbox" class="pn-ck" value="${embAttr(o.k)}"${(a.dep || []).indexOf(o.k) >= 0 ? ' checked' : ''}><span>${pnCat(o).i} ${escHtml(pnCat(o).n)}</span></label>`).join('')}
+    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Cancelar</button><button class="btn-confirm" onclick="pnDepsGuardar('${embAttr(mid)}','${embAttr(k)}')">Guardar</button></div>`, 480);
+  modalFijo(true);
+}
+function pnDepsGuardar(mid, k) {
+  const m = modPorId(mid), a = m && pnArea(m, k); if (!a) return;
+  a.dep = [...document.querySelectorAll('#modal-body .pn-ck:checked')].map(x => x.value);
+  closeModal(); pnGuardar(mid);
+}
+// ── Archivos en Supabase Storage (bucket atocha-archivos) ──
+function pnRuta(m, k, nombre) {
+  const seg = s => String(s).replace(/[^\w.\-]+/g, '_').slice(0, 80) || 'x';
+  const base = [AUTH_ON && authSession ? authSession.user.id : '', seg(state.clientId), seg(m.id), seg(k)].filter(Boolean);
+  return base.join('/') + '/' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + '-' + seg(nombre);
+}
+async function pnComprimir(f) {
+  if (!/^image\/(jpeg|png|webp)$/.test(f.type) || f.size < 400 * 1024) return f;
+  try {
+    const bm = await createImageBitmap(f), mx = 1600, r = Math.min(1, mx / Math.max(bm.width, bm.height));
+    const cv = document.createElement('canvas'); cv.width = Math.round(bm.width * r); cv.height = Math.round(bm.height * r);
+    const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(bm, 0, 0, cv.width, cv.height);
+    const b = await new Promise(ok => cv.toBlob(ok, 'image/jpeg', 0.82));
+    if (b && b.size < f.size) return new File([b], f.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' });
+  } catch (e) { /* si no se puede reducir, se sube tal cual */ }
+  return f;
+}
+async function pnSubir(mid, k, inp) {
+  const m = modPorId(mid), a = m && pnArea(m, k), fs = [...(inp.files || [])]; inp.value = ''; if (!a || !fs.length) return;
+  if (!sbOk()) { showToast('⚠️ Sin conexión con la nube: no se pueden subir archivos'); return; }
+  let n = 0;
+  for (const f0 of fs) {
+    if (f0.size > PN_MAX_BYTES) { showToast('⚠️ "' + f0.name + '" pesa más de 50 MB. Guarda el enlace en su lugar.'); continue; }
+    showToast('⬆️ Subiendo ' + f0.name + '…');
+    const f = await pnComprimir(f0), ruta = pnRuta(m, k, f.name);
+    try {
+      const res = await sbFetch('/storage/v1/object/atocha-archivos/' + ruta, { method: 'POST', headers: { 'Content-Type': f.type || 'application/octet-stream', 'x-upsert': 'false' }, body: f });
+      if (!res.ok) {
+        const tx = await res.text().catch(() => '');
+        showToast(/bucket/i.test(tx) || res.status === 404 ? '⚠️ Falta activar los archivos en Supabase (ejecuta el SQL de archivos)' : '❌ No se pudo subir "' + f0.name + '" (código ' + res.status + ')'); continue;
+      }
+      if (!Array.isArray(a.archivos)) a.archivos = [];
+      a.archivos.push({ id: embId('f'), ruta, nombre: f.name, tipo: f.type || '', bytes: f.size, f: new Date().toISOString() });
+      pnLog(a, '📎 Archivo subido: ' + f.name); n++;
+      sbFetch('/rest/v1/atocha_archivos', { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ negocio: state.clientId, cliente_id: m.id, area: k, ruta, nombre: f.name, tipo: f.type || '', bytes: f.size }) }).catch(() => { });
+    } catch (e) { showToast('❌ No se pudo subir "' + f0.name + '". Revisa tu conexión.'); }
+  }
+  if (n) { showToast('✅ ' + n + (n === 1 ? ' archivo subido' : ' archivos subidos')); pnGuardar(mid); }
+}
+async function pnUrl(ruta) {
+  const c = pnUrlCache[ruta]; if (c && c.exp > Date.now()) return c.url;
+  const res = await sbFetch('/storage/v1/object/sign/atocha-archivos/' + ruta, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ expiresIn: 3600 }) });
+  if (!res.ok) throw new Error('firma ' + res.status);
+  const j = await res.json(), s = String(j.signedURL || j.signedUrl || '').replace(/^\/storage\/v1/, '');
+  const url = sbCfg().url + '/storage/v1' + s; pnUrlCache[ruta] = { url, exp: Date.now() + 3300000 }; return url;
+}
+async function pnAbrirArchivo(ruta) {
+  const w = window.open('', '_blank');
+  try { const u = await pnUrl(ruta); if (w) w.location = u; else window.open(u, '_blank'); } catch (e) { if (w) w.close(); showToast('❌ No se pudo abrir el archivo'); }
+}
+function pnMiniaturas() {
+  document.querySelectorAll('img[data-ruta]').forEach(im => {
+    if (im.getAttribute('src')) return;
+    pnUrl(im.getAttribute('data-ruta')).then(u => { im.src = u; }).catch(() => { im.alt = '📷'; });
+  });
+}
+async function pnArchivoBorrar(mid, k, fid) {
+  const m = modPorId(mid), a = m && pnArea(m, k), f = a && (a.archivos || []).find(x => x.id === fid); if (!f) return;
+  if (!confirm('¿Borrar "' + f.nombre + '"? Se elimina también de Supabase.')) return;
+  try {
+    const r = await sbFetch('/storage/v1/object/atocha-archivos/' + f.ruta, { method: 'DELETE' });
+    if (!r.ok && r.status !== 404) { showToast('❌ No se pudo borrar (código ' + r.status + ')'); return; }
+    sbFetch('/rest/v1/atocha_archivos?ruta=eq.' + encodeURIComponent(f.ruta), { method: 'DELETE' }).catch(() => { });
+  } catch (e) { showToast('❌ No se pudo borrar. Revisa tu conexión.'); return; }
+  a.archivos = a.archivos.filter(x => x.id !== fid); delete pnUrlCache[f.ruta]; pnLog(a, '🗑 Archivo borrado: ' + f.nombre); pnGuardar(mid);
+}
+// ── Tablero: todos los clientes en filas, las áreas en columnas ──
+function renderTablero() {
+  const mods = (state.modules || []).filter(m => pnDe(m) && m.panel.areas.length);
+  const cols = [];
+  mods.forEach(m => m.panel.areas.forEach(a => { if (!cols.some(c => c.k === a.k)) cols.push({ k: a.k, c: pnCat(a) }); }));
+  const allC = pnAllCats();
+  cols.sort((x, y) => { const ix = allC.findIndex(a => a.k === x.k), iy = allC.findIndex(a => a.k === y.k); return (ix < 0 ? 999 : ix) - (iy < 0 ? 999 : iy); });
+  if (!mods.length) { document.getElementById('page-content').innerHTML = '<div class="card"><div class="card-title">🧩 Tablero de clientes</div><p class="so-sub">Aquí verás todos tus clientes con sus áreas de trabajo y cómo va cada una. Abre un proyecto y pulsa <b>Activar áreas</b> para empezar.</p></div>'; return; }
+  const filas = mods.slice().sort((a, b) => pnPct(a) - pnPct(b)).map(m => `<tr><th><button type="button" class="pn-lnk" onclick="goPage('mod_${embAttr(m.id)}')">${escHtml(modTxt(m))}</button></th>${cols.map(c => {
+    const a = pnArea(m, c.k); if (!a) return '<td class="pn-na">—</td>';
+    const e = pnEstadoVis(m, a); return `<td><button type="button" class="pn-cel pn-s-${e}" title="${embAttr(c.c.n + ': ' + PN_ESTADOS[e])}" onclick="pnAbierta['${embAttr(m.id)}']='${embAttr(c.k)}';goPage('mod_${embAttr(m.id)}')">${pnAvance(m, a)}%</button></td>`;
+  }).join('')}<td class="pn-tot"><b>${pnPct(m)}%</b></td></tr>`).join('');
+  document.getElementById('page-content').innerHTML = `<div class="card"><div class="so-cab"><div><div class="card-title" style="margin:0">🧩 Tablero de clientes <span class="plan-n">${mods.length}</span></div><div class="so-sub">Cada fila es un cliente y cada columna un área. El color es el estado y el número, el avance. Toca una casilla para abrir esa área.</div></div></div>
+    <div class="pn-leyenda">${['pendiente', 'en_curso', 'espera', 'lista', 'bloqueada'].map(e => `<span class="pn-chip pn-s-${e}">${PN_ESTADOS[e]}</span>`).join('')}</div>
+    <div class="pn-scroll"><table class="pn-tabla"><thead><tr><th>Cliente</th>${cols.map(c => `<th title="${embAttr(c.c.n)}">${c.c.i}<span>${escHtml(c.c.n)}</span></th>`).join('')}<th>Total</th></tr></thead><tbody>${filas}</tbody></table></div></div>`;
+}
+// ── Pasar un cliente a otro negocio (por ejemplo del embudo de GoMart APP a Oficina Digital GoMart) ──
+function pasarOrigen(o) {
+  const t = o.slice(0, o.indexOf(':')), id = o.slice(o.indexOf(':') + 1);
+  if (t === 'emb') { const p = embList().find(x => x.id === id); return p && { t, id, nombre: p.nombre, desc: p.rubro || '', mens: Number(p.mensualidad) || 0, val: Number(p.valorProyecto) || 0, p }; }
+  const m = modPorId(id); return m && { t, id, nombre: m.name, desc: m.desc || '', mens: m.tipo === 'mensual' ? (Number(m.meta) || 0) : 0, val: m.tipo === 'mensual' ? 0 : (Number(m.meta) || 0), m };
+}
+function pasarAbrir(o) {
+  const og = pasarOrigen(o); if (!og) return;
+  const dest = Object.keys(profilesData.profiles).filter(id => id !== profilesData.activeId);
+  if (!dest.length) { showToast('Necesitas otro negocio para pasar el cliente'); return; }
+  const pref = dest.find(id => /oficina/i.test(profilesData.profiles[id].company || '')) || dest[0];
+  const act = new Set(og.m && pnDe(og.m) ? og.m.panel.areas.map(a => a.k) : ['datos']);
+  setModal(`<h3>➡️ Pasar "${escHtml(og.nombre)}" a otro negocio</h3>
+    <div class="modal-field"><label>Negocio de destino</label><select id="ps-d">${dest.map(id => `<option value="${embAttr(id)}"${id === pref ? ' selected' : ''}>${escHtml(profilesData.profiles[id].company || id)}</option>`).join('')}</select></div>
+    <div class="modal-field"><label>Nombre del cliente en el destino</label><input type="text" id="ps-n" maxlength="120" value="${embAttr(og.nombre)}"></div>
+    <label style="font-size:13px;font-weight:600">Áreas contratadas</label>
+    ${PN_AREAS.map(a => `<label class="rt-fila"><input type="checkbox" class="ps-ck" value="${a.k}"${act.has(a.k) ? ' checked' : ''}><span>${a.i} ${a.n}</span></label>`).join('')}
+    <p class="so-sub">Se copian los datos del cliente, la mensualidad y el historial. En el destino se crea un proyecto nuevo con su panel de trabajo. Después pulsa <b>Subir</b> en ambos negocios.</p>
+    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Cancelar</button><button class="btn-confirm" onclick="pasarHacer('${embAttr(o)}')">Pasar</button></div>`, 520);
+  modalFijo(true);
+}
+function pasarHacer(o) {
+  const og = pasarOrigen(o); if (!og) return;
+  const did = document.getElementById('ps-d').value, dest = profilesData.profiles[did]; if (!dest) return;
+  const nombre = (document.getElementById('ps-n').value || '').trim() || og.nombre;
+  const sel = [...document.querySelectorAll('#modal-body .ps-ck:checked')].map(x => x.value);
+  const key = state.clientId + ':' + o;
+  const ya = (dest.modules || []).find(x => x.origen === key);
+  if (ya) { showToast('Ya está en ' + (dest.company || 'ese negocio') + ' como "' + ya.name + '"'); return; }
+  const hoy = new Date().toISOString(), antes = state;
+  const areas = PN_AREAS.filter(c => sel.indexOf(c.k) >= 0).map(c => ({ k: c.k, estado: 'pendiente', dep: c.dep.slice(), bit: [], enlaces: [], archivos: [], notas: '' }));
+  if (og.m && pnDe(og.m)) og.m.panel.areas.forEach(a => { const n = areas.find(x => x.k === a.k); if (n) { n.estado = a.estado || 'pendiente'; n.notas = a.notas || ''; n.enlaces = JSON.parse(JSON.stringify(a.enlaces || [])); n.dep = (a.dep || []).slice(); n.bit = JSON.parse(JSON.stringify(a.bit || [])); } });
+  let datos = areas.find(a => a.k === 'datos');
+  if (!datos && og.p) { datos = { k: 'datos', estado: 'pendiente', dep: [], bit: [], enlaces: [], archivos: [], notas: '' }; areas.unshift(datos); }
+  if (og.p && datos) {
+    const p = og.p, l = [];
+    [['Rubro', p.rubro], ['Persona de contacto', p.contacto], ['WhatsApp o teléfono', p.telefono], ['Correo', p.email], ['Ciudad o país', p.ciudad], ['Responsable', p.responsable], ['Servicios', (p.servicios || []).join(', ')]].forEach(x => { if (x[1]) l.push(x[0] + ': ' + x[1]); });
+    datos.notas = (datos.notas ? datos.notas + '\n' : '') + l.join('\n');
+    (p.bitacora || []).slice().reverse().forEach(b => datos.bit.push({ id: embId('l'), f: b.fecha, t: 'Embudo: ' + b.texto }));
+  }
+  if (datos) datos.bit.unshift({ id: embId('l'), f: hoy, t: 'Pasó desde ' + (state.company || 'otro negocio') + (og.p ? ' (embudo)' : '') });
+  const nm = { id: 'mod_' + Date.now(), name: nombre, desc: og.desc, icon: (og.m && og.m.icon) || ICON_KEYS[(dest.modules || []).length % ICON_KEYS.length], status: 'marcha', meta: og.mens || og.val || 0, tipo: og.mens ? 'mensual' : (og.m && og.m.tipo) || 'ingreso', tasks: [], panel: { areas }, origen: key, origenNombre: state.company || '' };
+  if (og.m) (nm.tasks = JSON.parse(JSON.stringify((og.m.tasks || []).filter(t => !t.done)))).forEach(t => { t.id = 't_' + Date.now() + Math.random().toString(36).slice(2, 6); delete t.num; });
+  state = dest; try { ensureDefaults(); dest.modules.push(nm); dest.cambiosSinSubir = true; tkAsignarNumeros(); } finally { state = antes; }
+  const marca = { negocio: did, nombre: dest.company || '', mid: nm.id, f: hoy };
+  if (og.p) { og.p.pasoA = marca; embLog(og.p, 'Pasó a ' + (dest.company || 'otro negocio')); } else og.m.pasoA = marca;
+  saveLocal(); renderSidebar(); if (currentPage === 'embudo') renderEmbudo(); else goPage(currentPage);
+  setModal(`<h3>✅ Listo</h3><p>"${escHtml(nombre)}" quedó en <b>${escHtml(dest.company || 'el otro negocio')}</b> con ${areas.length} área${areas.length === 1 ? '' : 's'} de trabajo.</p><p class="so-sub">Recuerda pulsar <b>Subir</b> en este negocio y en el otro para guardarlos en la nube.</p>
+    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Quedarme aquí</button><button class="btn-confirm" onclick="pasarIr('${embAttr(did)}','${embAttr(nm.id)}')">Ir al cliente →</button></div>`, 460);
+}
+function pasarIr(did, mid) {
+  closeModal(); if (!profilesData.profiles[did]) return;
+  saveLocal(true); profilesData.activeId = did; state = profilesData.profiles[did]; ensureDefaults();
+  localStorage.setItem('atocha_profiles_v1' + lsSufijo(), JSON.stringify(profilesData));
+  if (state.dark) document.body.classList.add('dark'); else document.body.classList.remove('dark');
+  renderSidebar(); renderProfileSwitcher(); pnAbierta[mid] = ''; goPage('mod_' + mid);
+}
 function renderModule(id) {
   const m = state.modules.find(x => x.id === id);
   if (!m) { document.getElementById('page-content').innerHTML = '<p>Proyecto no encontrado.</p>'; return; }
@@ -3560,7 +4635,7 @@ function renderModule(id) {
   const done = m.tasks.filter(t => t.done).length;
   const pct = m.tasks.length ? Math.round(done / m.tasks.length * 100) : 0;
 
-  const html = `
+  const cab = `
   <div class="project-header">
     <div class="ph-top">
       <div class="ph-icon">${modIco(m, 26)}</div>
@@ -3587,6 +4662,9 @@ function renderModule(id) {
     </div>
   </div>
 
+  `;
+  const secPanel = pnHtml(m);
+  const secTareas = `
   <div class="card">
     <div class="card-title">Tareas del proyecto ${sitChip(m)}</div>
     <div class="mod-action-bar">
@@ -3609,7 +4687,46 @@ function renderModule(id) {
     </div>
   </div>`;
 
-  document.getElementById('page-content').innerHTML = html + ctProyHtml(m) + soProyHtml(m) + dcProyHtml(m) + modEmbudoProyHtml(m) + modEmbudoHtml(m);
+  modPintar(m, cab, secPanel, secTareas);
+  setTimeout(pnMiniaturas, 0);
+}
+
+// ═══ Dashboard de tarjetas dentro de cada proyecto ═══
+let modSec = {};
+function modIr(id, sec) {
+  modSec[id] = sec;
+  if (sec !== 'panel') pnAbierta[id] = '';
+  renderModule(id);
+  window.scrollTo(0, 0);
+}
+function modPintar(m, cab, secPanel, secTareas) {
+  const id = embAttr(m.id), sec = modSec[m.id] || '', c = document.getElementById('page-content');
+  if (sec) {
+    const cuerpo = { tareas: secTareas, panel: secPanel, embudo: modEmbudoProyHtml(m) + modEmbudoHtml(m), contactos: ctProyHtml(m), soportes: soProyHtml(m), docs: dcProyHtml(m) }[sec] || '';
+    c.innerHTML = cab + `<div style="margin:0 0 14px"><button type="button" class="edit-btn" onclick="modIr('${id}','')">← Volver al proyecto</button></div>` + cuerpo;
+    return;
+  }
+  const hoy = embToday(), t = m.tasks || [], pend = t.filter(x => !x.done);
+  const venc = pend.filter(x => x.date && x.date < hoy).length;
+  const pct = t.length ? Math.round((t.length - pend.length) / t.length * 100) : 0;
+  const pn = pnDe(m), ps = embDeProyecto(m.id), g = embPorProyecto().find(x => x.id === m.id);
+  const nCon = ctList().filter(x => (x.proyectos || []).indexOf(m.id) >= 0).length;
+  const nSop = soList().filter(x => x.moduleId === m.id).length, nDoc = dcList(m).length;
+  const ir = s => `modIr('${id}','${s}')`;
+  const card = (ic, tit, val, sub, acc, col) => `<div class="stat-card dash-click" role="button" tabindex="0" onclick="${acc}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${acc}}">
+    <div class="stat-label">${ico(ic, 15)}<span>${tit}</span></div>
+    <div class="stat-value" style="${col ? 'color:' + col : ''}">${val}</div>
+    <div class="stat-sub">${sub}</div>
+    <div class="dash-ver">Ver detalle ›</div></div>`;
+  c.innerHTML = cab + '<div class="dash-stats">' + [
+    card('list', 'Tareas', pend.length, venc + ' vencidas · ' + pct + '% cumplido', ir('tareas'), venc ? 'var(--red)' : 'var(--blue-600)'),
+    card('target', 'Panel de trabajo', pn ? pn.areas.length + (pn.areas.length === 1 ? ' área' : ' áreas') : 'Sin activar', pn ? pnPct(m) + '% de avance' : 'Actívalo aquí', ir('panel'), 'var(--blue-600)'),
+    card('funnel', 'Embudo', ps.length, ps.filter(p => p.etapa === 'activo').length + ' activos · ' + fmtCOP(g ? g.total : 0) + '/mes', ir('embudo'), ''),
+    card('users', 'Contactos', nCon, nCon === 1 ? 'persona ligada' : 'personas ligadas', ir('contactos'), ''),
+    card('clip', 'Soportes', nSop, 'documentos con número', ir('soportes'), ''),
+    card('note', 'Documentación', nDoc, 'textos del proyecto', ir('docs'), ''),
+    card('cloud', 'Compartir', cpActivo(m.id) ? 'Activo' : 'Apagado', 'enlace de invitado', `cpAbrir('${id}')`, cpActivo(m.id) ? 'var(--green)' : '')
+  ].join('') + '</div>';
 }
 
 function renderTaskList(tasks, modId) {
@@ -4169,8 +5286,11 @@ function embCard(p, idx) {
     ${p.etapa === 'perdido' && p.motivoPerdido ? `<div class="emb-rubro"><b>Motivo:</b> ${escHtml(p.motivoPerdido)}</div>` : ''}
     <div class="emb-btns">
       ${next ? `<button class="emb-move" onclick="embMove('${id}','${next.id}')">Pasar a ${next.name} →</button>` : ''}
+      ${p.etapa !== 'perdido' ? `<button type="button" class="emb-move sec" onclick="embIrAPanel('${id}','datos')" title="Abrir formulario de Datos del cliente">👥 Datos</button><button type="button" class="emb-move sec" onclick="embIrAPanel('${id}','')" title="Abrir el Panel de trabajo de este cliente">🧩 Panel</button>` : ''}
       ${puedePerder ? `<button class="emb-move sec" onclick="embOpen('${id}','perdido')">Marcar perdido</button>` : ''}
       ${p.etapa === 'perdido' ? `<button class="emb-move" onclick="embMove('${id}','prospecto')">Reabrir como Prospecto</button>` : ''}
+      ${p.etapa === 'activo' && !p.pasoA && Object.keys(profilesData.profiles || {}).length > 1 ? `<button class="emb-move" onclick="pasarAbrir('emb:${id}')">➡️ Pasar a otro negocio</button>` : ''}
+      ${p.pasoA ? `<span class="emb-tag" title="Este cliente ya se pasó">✅ Pasó a ${escHtml(p.pasoA.nombre)}</span>` : ''}
     </div>
   </div>`;
 }
@@ -4252,13 +5372,66 @@ function embTeclas(e) {
 }
 document.addEventListener('keydown', embTeclas);
 
+function embSincronizarPanel(p, activarCliente) {
+  if (!p) return null;
+  let m = p.moduleId ? modPorId(p.moduleId) : null;
+  const esActivo = !!(activarCliente || p.etapa === 'activo');
+  let creado = false;
+  if (!m) {
+    m = {
+      id: 'mod_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+      name: p.nombre || 'Cliente sin nombre',
+      desc: p.rubro || '',
+      icon: ICON_KEYS[(state.modules || []).length % ICON_KEYS.length] || 'building',
+      status: esActivo ? 'marcha' : 'planificacion',
+      sit: 'open',
+      prog: 'inprogress',
+      meta: Number(p.mensualidad) || Number(p.valorProyecto) || 0,
+      tipo: Number(p.mensualidad) ? 'mensual' : 'ingreso',
+      tasks: []
+    };
+    state.modules.push(m);
+    p.moduleId = m.id;
+    creado = true;
+  } else if (esActivo) {
+    m.status = 'marcha';
+    if (!m.sit || m.sit === 'closed') m.sit = 'open';
+  }
+  if (!m.panel || !Array.isArray(m.panel.areas) || !m.panel.areas.length) {
+    m.panel = { areas: PN_AREAS.map(c => ({ k: c.k, estado: 'pendiente', dep: c.dep.slice(), bit: [], enlaces: [], archivos: [], notas: '' })) };
+  }
+  let datos = pnArea(m, 'datos');
+  if (!datos) {
+    datos = { k: 'datos', estado: 'pendiente', dep: [], bit: [], enlaces: [], archivos: [], notas: '' };
+    m.panel.areas.unshift(datos);
+  }
+  datos.ficha = pnFichaPrellenar(m, datos);
+  if (creado || esActivo) {
+    const msg = esActivo ? 'Cliente activo: listo en Panel de trabajo desde el Embudo' : 'Panel de trabajo abierto desde Prospecto';
+    if (!(datos.bit || []).some(b => b.t === msg)) pnLog(datos, msg);
+  }
+  return m;
+}
+function embIrAPanel(pid, areaKey) {
+  const p = embList().find(x => x.id === pid);
+  if (!p) return;
+  const m = embSincronizarPanel(p, p.etapa === 'activo');
+  if (!m) return;
+  saveLocal(); renderSidebar(); closeModal();
+  pnAbierta[m.id] = areaKey || '';
+  goPage('mod_' + m.id);
+  if (modSec[m.id] !== 'panel') { modSec[m.id] = 'panel'; renderModule(m.id); }
+  window.scrollTo(0, 0);
+}
 function embMove(id, etapa) {
   const p = embList().find(x => x.id === id);
   if (!p) return;
   embLog(p, 'Etapa: ' + embNombreEtapaP(p) + ' → ' + embNombreEtapa(etapa));
   p.etapa = etapa;
   embSincEtapaP(p);
-  saveLocal(); renderEmbudo();
+  if (etapa === 'activo') embSincronizarPanel(p, true);
+  saveLocal(); renderSidebar(); renderEmbudo();
+  if (etapa === 'activo') showToast('✅ Cliente activo: pasado al Panel de trabajo');
 }
 
 function embImportModules() {
@@ -4386,6 +5559,7 @@ function embOpen(id, etapaForzada) {
     <div class="modal-field"><label>Notas</label><textarea id="emb-notas" rows="3">${escHtml(p ? p.notas : '')}</textarea></div>
     <div class="modal-actions">
       <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      ${p && p.etapa !== 'perdido' ? `<button class="btn-cancel" type="button" onclick="embIrAPanel('${embAttr(p.id)}','')" title="Abrir el Panel de trabajo de este cliente">🧩 Panel de trabajo</button><button class="btn-add" type="button" onclick="embIrAPanel('${embAttr(p.id)}','datos')" title="Abrir formulario de Datos del cliente">👥 Datos del cliente</button>` : ''}
       ${p ? `<button class="btn-cancel" type="button" onclick="impEmpresa('${embAttr(p.id)}')" title="Imprimir o guardar en PDF la ficha de esta empresa">🖨 Imprimir ficha</button>` : ''}
       <button class="btn-confirm" onclick="embSave()">Guardar</button>
     </div>
@@ -4460,18 +5634,22 @@ function embSave() {
     Object.assign(cur, data);
     if (!cur.moduleId) delete cur.moduleId;
     embSincEtapaP(cur);
+    if (cur.etapa === 'activo' || cur.moduleId) embSincronizarPanel(cur, cur.etapa === 'activo');
   } else {
     nuevoId = 'p_' + Date.now();
-    list.push(Object.assign({ id: nuevoId, desde: new Date().toISOString(), actividades: [], bitacora: [], enlaces: [] }, data));
-    if (!list[list.length - 1].moduleId) delete list[list.length - 1].moduleId;
-    embSincEtapaP(list[list.length - 1]);
+    const nuevoP = Object.assign({ id: nuevoId, desde: new Date().toISOString(), actividades: [], bitacora: [], enlaces: [] }, data);
+    list.push(nuevoP);
+    if (!nuevoP.moduleId) delete nuevoP.moduleId;
+    embSincEtapaP(nuevoP);
+    if (nuevoP.etapa === 'activo' || nuevoP.moduleId) embSincronizarPanel(nuevoP, nuevoP.etapa === 'activo');
   }
-  saveLocal(); renderEmbudo();
+  saveLocal(); renderSidebar(); renderEmbudo();
   if (nuevoId) {            // un prospecto nuevo se vuelve a abrir para cargarle actividades
     embOpen(nuevoId);
     showToast('✅ Prospecto creado: ya puedes agregar actividades');
     return;
   }
+  if (cur && cur.etapa === 'activo') showToast('✅ Cliente activo: actualizado en Panel de trabajo');
   document.getElementById('modal').style.display = 'none';
   embEditId = null;
 }
@@ -6224,6 +7402,7 @@ async function syncDown() {
       const syncCfg = state.sync;
       const cid = state.clientId;
       state = { ...remote, sync: syncCfg, clientId: cid };
+      ensureDefaults();
       state.lastSync = new Date().toISOString();
       state.cambiosSinSubir = false;
       saveLocal(true); renderSidebar(); goPage(currentPage);
@@ -6394,6 +7573,7 @@ function importBackup(e) {
       if (d && d.atochaTodos && d.profiles) { importarTodos(d); return; }
       snapGuardar('Antes de importar', true);
       state = d;
+      ensureDefaults();
       saveLocal(); renderSidebar(); goPage('dashboard');
       showToast('✅ Backup importado');
     } catch { showToast('❌ Archivo inválido'); }
@@ -7028,6 +8208,10 @@ function buscarRender() {
   add('Aliados', aliList().filter(a => has(a.nombre, a.contacto, a.notas, a.email)).map(a => it(a.nombre, (ALI_TIPOS[a.tipo] || {}).n || '', `aliOpen('${embAttr(a.id)}')`)));
   add('Notas', (state.notes || []).filter(n => has(n.title, n.body)).map(n => it(n.title || 'Sin título', String(n.body || '').slice(0, 80), `goPage('notas')`)));
   add('Ingresos', ingList().filter(i => has(i.concepto)).map(i => it(i.concepto, formatDate(i.fecha) + ' · ' + fmtCOP(i.monto), `dashAbrir('ing')`)));
+  add('Tarjetas de trabajo', ttList().filter(t => has(t.nombre, t.desc, t.responsable, t.notas)).map(t => it(t.nombre, (TT_ESTADOS[t.estado] ? TT_ESTADOS[t.estado].n : '') + (t.responsable ? ' · ' + t.responsable : ''), `ttAbrir('${embAttr(t.id)}')`)));
+  add('Negocios (1–200)', negList().filter(n => has('#' + n.num, String(n.num), n.nombre, n.rubro, n.contacto, n.ciudad, n.vendedora)).map(n => it('#' + String(n.num).padStart(3, '0') + ' · ' + (n.nombre || 'Sin nombre'), (NEG_ESTADOS[n.estado] ? NEG_ESTADOS[n.estado].n : '') + (n.rubro ? ' · ' + n.rubro : ''), `negAbrir(${n.num})`)));
+  add('Vendedoras GoMart', vgList().filter(v => has(v.nombre, v.zona, v.telefono, v.email)).map(v => it(v.nombre, (VG_ESTADOS[v.estado] ? VG_ESTADOS[v.estado].n : '') + (v.zona ? ' · ' + v.zona : ''), `goPage('vendedoras');vgAbrir('${embAttr(v.id)}')`)));
+  add('Contratos GoMart', cgList().filter(c => has(c.cod, c.cliente, c.titulo, c.vendedora)).map(c => it((c.cod ? c.cod + ' · ' : '') + (c.cliente || 'Contrato'), (c.titulo || '') + (c.vencimiento ? ' · Vence ' + formatDate(c.vencimiento) : ''), `goPage('contratos');cgForm('${embAttr(c.id)}')`)));
   const total = grupos.reduce((t, g) => t + g.items.length, 0);
   if (!total) { box.innerHTML = '<div class="bus-vacio">Sin resultados para "' + escHtml(inp.value.trim()) + '".</div>'; return; }
   box.innerHTML = grupos.map(g => `<div class="bus-g">${g.titulo} <span>${g.items.length}</span></div>` +
@@ -7238,7 +8422,9 @@ function embMoverP(id, dir) {
   if (i < 0 || j < 0 || j >= cols.length) return;
   embLog(p, 'Etapa: ' + cols[i].name + ' → ' + cols[j].name);
   if (propias) { p.etapaP = cols[j].id; p.etapa = cols[j].base; } else p.etapa = cols[j].id;
+  if (p.etapa === 'activo') embSincronizarPanel(p, true);
   saveLocal(); renderSidebar(); renderModule(p.moduleId);
+  if (p.etapa === 'activo') showToast('✅ Cliente activo: listo en Panel de trabajo');
 }
 let _ee = null;
 function embEditarEtapas(modId) {
@@ -8272,6 +9458,1264 @@ function parteCambiar(tipo, ref) {
   parteAbrir(tipo || _parte.tipo, ref || _parte.ref);
 }
 function parteImprimir() { parteGuardar(); impLanzar(parteHtml(_parte.tipo, _parte.ref)); }
+
+// ═══════════════════════════════════════════════════════════════════════════
+//  EXTENSIONES ATOCHA: Consolidado Proyectos, Tarjetas de Trabajo,
+//  NEGOCIOS (1-200 + Top 12), Vendedoras GoMart y Contratos GoMart
+// ═══════════════════════════════════════════════════════════════════════════
+
+const TT_DEFAULTS = [
+  { id: 'tt_smart_supply', nombre: 'SMART SUPPLY', icono: 'truck', estado: 'activo', desc: 'Abastecimiento y suministro inteligente' },
+  { id: 'tt_gomart_app', nombre: 'GOMART APP-DESARROLLO TECNOLOGICO', icono: 'phone', estado: 'desarrollo', desc: 'Desarrollo tecnológico y plataforma GoMart App' },
+  { id: 'tt_wcf', nombre: 'WCF', icono: 'globe', estado: 'activo', desc: 'Operación y gestión WCF' },
+  { id: 'tt_gohotels', nombre: 'GOHOTELS', icono: 'hotel', estado: 'activo', desc: 'Plataforma y red hotelera GoHotels' },
+  { id: 'tt_mesolandia', nombre: 'CENTRO PRODUCCION MESOLANDIA', icono: 'factory', estado: 'activo', desc: 'Centro de producción Mesolandia' },
+  { id: 'tt_token_mart', nombre: 'TOKEN-MART', icono: 'coin', estado: 'desarrollo', desc: 'Ecosistema Token-Mart' },
+  { id: 'tt_oficina_digital', nombre: 'OFICINA DIGITAL -YA CERRADA', icono: 'building', estado: 'cerrada', desc: 'Unidad cerrada · histórico y archivo' },
+  { id: 'tt_revista_gomart', nombre: 'REVISTA GOMART', icono: 'note', estado: 'activo', desc: 'Revista digital e impresa GoMart' }
+];
+const TT_ESTADOS = {
+  activo: { n: 'Activa', cls: 'tt-st-activo' },
+  desarrollo: { n: 'En desarrollo', cls: 'tt-st-desarrollo' },
+  planificacion: { n: 'Planificación', cls: 'tt-st-planificacion' },
+  pausada: { n: 'Pausada', cls: 'tt-st-pausada' },
+  cerrada: { n: 'Ya cerrada', cls: 'tt-st-cerrada' }
+};
+const NEG_ESTADOS = {
+  sin_iniciar: { n: 'Sin iniciar', cls: 'neg-st-sin_iniciar' },
+  prospecto: { n: 'Prospecto', cls: 'neg-st-prospecto' },
+  gestion: { n: 'En gestión', cls: 'neg-st-gestion' },
+  activo: { n: 'Activo', cls: 'neg-st-activo' },
+  pausado: { n: 'Pausado', cls: 'neg-st-pausado' }
+};
+const VG_ESTADOS = {
+  activa: { n: 'Activa', cls: 'vg-st-activa' },
+  prueba: { n: 'En prueba', cls: 'vg-st-prueba' },
+  pausada: { n: 'Pausada', cls: 'vg-st-pausada' },
+  retirada: { n: 'Retirada', cls: 'vg-st-retirada' }
+};
+const CG_ESTADOS = {
+  borrador: { n: 'Borrador', cls: 'cg-st-borrador' },
+  vigente: { n: 'Vigente', cls: 'cg-st-vigente' },
+  por_vencer: { n: 'Por vencer', cls: 'cg-st-por_vencer' },
+  vencido: { n: 'Vencido', cls: 'cg-st-vencido' },
+  renovado: { n: 'Renovado', cls: 'cg-st-renovado' },
+  cancelado: { n: 'Cancelado', cls: 'cg-st-cancelado' }
+};
+
+function ensureExtensionDefaults() {
+  if (!state) return;
+  if (!Array.isArray(state.tarjetasTrabajo)) {
+    state.tarjetasTrabajo = state.tarjetasTrabajoInit ? [] : TT_DEFAULTS.map(d => ({
+      id: d.id, nombre: d.nombre, icono: d.icono, estado: d.estado, desc: d.desc,
+      responsable: '', precio: 0, recaudado: 0, vencimiento: '', profileId: '', notas: '',
+      tareas: [], bitacora: [], enlaces: []
+    }));
+    state.tarjetasTrabajoInit = true;
+  } else {
+    state.tarjetasTrabajoInit = true;
+    state.tarjetasTrabajo.forEach(c => {
+      if (!Array.isArray(c.tareas)) c.tareas = [];
+      if (!Array.isArray(c.bitacora)) c.bitacora = [];
+      if (!Array.isArray(c.enlaces)) c.enlaces = [];
+    });
+  }
+  if (!Array.isArray(state.negocios200)) state.negocios200 = [];
+  const porNum = {};
+  state.negocios200.forEach(n => {
+    const k = Number(n && n.num);
+    if (k >= 1 && k <= 200 && !porNum[k]) {
+      if (!Array.isArray(n.tareas)) n.tareas = [];
+      if (!Array.isArray(n.gestiones)) n.gestiones = [];
+      if (!n.fase) n.fase = 'Primera fase';
+      if (!NEG_ESTADOS[n.estado]) n.estado = 'sin_iniciar';
+      porNum[k] = n;
+    }
+  });
+  const lista200 = [];
+  for (let i = 1; i <= 200; i++) {
+    lista200.push(porNum[i] || {
+      id: 'neg_' + i, num: i, fase: 'Primera fase', nombre: '', rubro: '', ciudad: '',
+      contacto: '', telefono: '', email: '', estado: 'sin_iniciar', importante: false,
+      precio: 0, recaudado: 0, vencimiento: '', vendedora: '', avance: 0, notas: '',
+      tareas: [], gestiones: []
+    });
+  }
+  state.negocios200 = lista200;
+  if (!Array.isArray(state.vendedorasGomart)) state.vendedorasGomart = [];
+  state.vendedorasGomart.forEach(v => { if (!Array.isArray(v.ventas)) v.ventas = []; });
+  if (!Array.isArray(state.contratosGomart)) state.contratosGomart = [];
+}
+
+function extCsvCel(v) {
+  let s = String(v == null ? '' : v);
+  if (/^[=@]|^[+\-](?!\d)/.test(s)) s = "'" + s;
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+function extDescargarCsv(nombreArchivo, cab, filas) {
+  const csv = '\uFEFF' + [cab].concat(filas).map(f => f.map(extCsvCel).join(';')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = nombreArchivo;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  showToast('📥 Descargado: ' + nombreArchivo);
+}
+
+// ── 1. CONSOLIDADO DE PROYECTOS (Primera tarjeta del Dashboard) ──
+function modVencimientoEfectivo(m) {
+  if (!m) return '';
+  if (/^\d{4}-\d{2}-\d{2}$/.test(m.fechaVencimiento || '')) return m.fechaVencimiento;
+  const fac = m.panel && Array.isArray(m.panel.areas) ? m.panel.areas.find(a => a.k === 'facturacion') : null;
+  if (fac && fac.ficha && /^\d{4}-\d{2}-\d{2}$/.test(fac.ficha.proximo || '')) return fac.ficha.proximo;
+  const fechas = (m.tasks || []).filter(t => !t.done && /^\d{4}-\d{2}-\d{2}$/.test(t.date || '')).map(t => t.date).sort();
+  return fechas[0] || '';
+}
+function modRecaudadoTotal(m, ingresos) {
+  const ing = Array.isArray(ingresos) ? ingresos : ingList();
+  const dir = Number(m && m.recaudado) || 0;
+  const vinc = ing.filter(i => i.pid === m.id).reduce((s, i) => s + (Number(i.monto) || 0), 0);
+  return dir + vinc;
+}
+function consolidadoResumen(st) {
+  const s = st || state || {};
+  const mods = Array.isArray(s.modules) ? s.modules : [];
+  const ings = Array.isArray(s.ingresos) ? s.ingresos : [];
+  const hoy = embToday();
+  const f30 = fechaMasDias(30);
+  let precioTotal = 0, recaudadoMods = 0, vencidos = 0, proximos = 0, conFecha = 0;
+  const fechas = [];
+  mods.forEach(m => {
+    precioTotal += Number(m.meta) || 0;
+    recaudadoMods += Number(m.recaudado) || 0;
+    const fv = modVencimientoEfectivo(m);
+    if (fv) {
+      conFecha++;
+      fechas.push(fv);
+      if (fv < hoy) vencidos++;
+      else if (fv <= f30) proximos++;
+    }
+  });
+  const recaudadoIng = ings.reduce((t, i) => t + (Number(i.monto) || 0), 0);
+  const recaudadoTotal = recaudadoMods + recaudadoIng;
+  fechas.sort();
+  const proximaFecha = fechas.find(f => f >= hoy) || fechas[0] || '';
+  return {
+    proyectosTotal: mods.length,
+    proyectosActivos: mods.filter(m => sitActivo(m)).length,
+    precioTotal,
+    recaudadoTotal,
+    pendiente: Math.max(0, precioTotal - recaudadoTotal),
+    vencidos,
+    proximos,
+    conFecha,
+    proximaFecha
+  };
+}
+function dashConsolidadoCard() {
+  const r = consolidadoResumen(state);
+  const vencTxt = r.vencidos > 0
+    ? `${r.vencidos} venc.`
+    : (r.proximos > 0 ? `${r.proximos} próx.` : `${r.conFecha} fechas`);
+  const vencColor = r.vencidos > 0 ? 'var(--red)' : (r.proximos > 0 ? 'var(--orange)' : 'var(--gray-900)');
+  const proxSub = r.proximaFecha ? 'Próx: ' + formatDate(r.proximaFecha) : 'Sin fechas';
+  return `<div class="stat-card dash-click dash-consol-card" role="button" tabindex="0" onclick="dashAbrir('consolidado')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();dashAbrir('consolidado')}">
+    <div class="stat-label">${ico('chart', 15)}<span>Consolidado Proyectos</span></div>
+    <div class="dash-consol-grid">
+      <div class="dash-consol-item"><span>Proyectos</span><b>${r.proyectosTotal}</b><small>${r.proyectosActivos} activos</small></div>
+      <div class="dash-consol-item"><span>Precio</span><b style="color:var(--blue-600)">${fmtCOP(r.precioTotal)}</b><small>${r.proyectosTotal ? 'total proyectos' : 'sin proyectos'}</small></div>
+      <div class="dash-consol-item"><span>Recaudado</span><b style="color:var(--green)">${fmtCOP(r.recaudadoTotal)}</b><small>${r.precioTotal ? Math.round(r.recaudadoTotal / r.precioTotal * 100) + '% recaudo' : 'ingresos'}</small></div>
+      <div class="dash-consol-item"><span>Vencimientos</span><b style="color:${vencColor}">${vencTxt}</b><small>${escHtml(proxSub)}</small></div>
+    </div>
+    <div class="dash-ver">Ver consolidado ›</div>
+  </div>`;
+}
+let consolidadoScope = 'actual';
+function dashConsolidado(scope) {
+  if (scope) consolidadoScope = scope;
+  const ids = Object.keys((profilesData && profilesData.profiles) || {});
+  const hayVarios = ids.length > 1;
+  const esTodos = consolidadoScope === 'todos' && hayVarios;
+  const hoy = embToday(), f30 = fechaMasDias(30);
+  const filas = [];
+  let totProy = 0, totPrecio = 0, totRec = 0, totVenc = 0, totProx = 0;
+  const fuentes = esTodos ? ids.map(id => ({ id, st: profilesData.profiles[id] })) : [{ id: profilesData.activeId || 'actual', st: state }];
+  fuentes.forEach(({ id, st }) => {
+    if (!st) return;
+    const rs = consolidadoResumen(st);
+    totProy += rs.proyectosTotal; totPrecio += rs.precioTotal; totRec += rs.recaudadoTotal; totVenc += rs.vencidos; totProx += rs.proximos;
+    const mods = Array.isArray(st.modules) ? st.modules : [];
+    const ings = Array.isArray(st.ingresos) ? st.ingresos : [];
+    mods.forEach(m => {
+      const precio = Number(m.meta) || 0;
+      const rec = modRecaudadoTotal(m, ings);
+      const fv = modVencimientoEfectivo(m);
+      const estF = !fv ? 'sin' : (fv < hoy ? 'venc' : (fv <= f30 ? 'prox' : 'ok'));
+      filas.push({ pid: id, biz: st.company || 'Negocio', m, precio, rec, pend: Math.max(0, precio - rec), fv, estF });
+    });
+  });
+  const pct = totPrecio ? Math.round(totRec / totPrecio * 100) : 0;
+  const badgeF = r => !r.fv ? '<span class="so-mut">Sin fecha</span>'
+    : `<span style="font-weight:700;color:${r.estF === 'venc' ? 'var(--red)' : r.estF === 'prox' ? 'var(--orange)' : 'var(--gray-700)'}">${formatDate(r.fv)}${r.estF === 'venc' ? ' (vencido)' : r.estF === 'prox' ? ' (próx.)' : ''}</span>`;
+  setModal(`<h3>📊 Consolidado de Proyectos</h3>
+    ${hayVarios ? `<div class="pt-tabs">
+      <button type="button" class="pt-tab${!esTodos ? ' act' : ''}" onclick="dashConsolidado('actual')">Este negocio (${escHtml(state.company || 'Actual')})</button>
+      <button type="button" class="pt-tab${esTodos ? ' act' : ''}" onclick="dashConsolidado('todos')">Todos los negocios (${ids.length})</button>
+    </div>` : ''}
+    <div class="dash-resumen dash-resumen4">
+      <div><span>Proyectos</span><b>${totProy}</b></div>
+      <div><span>Precio total</span><b style="color:var(--blue-600)">${fmtCOP(totPrecio)}</b></div>
+      <div><span>Recaudado (${pct}%)</span><b style="color:var(--green)">${fmtCOP(totRec)}</b></div>
+      <div><span>Vencimientos</span><b style="color:${totVenc ? 'var(--red)' : 'var(--orange)'}">${totVenc} venc. · ${totProx} próx.</b></div>
+    </div>
+    <div class="dash-prog"><div style="width:${Math.min(100, pct)}%;background:var(--green)"></div></div>
+    <div class="dash-prog-txt">Saldo pendiente por recaudar: <b>${fmtCOP(Math.max(0, totPrecio - totRec))}</b></div>
+    ${filas.length ? `<div class="so-scroll" style="margin-top:10px"><table class="so-tabla ls-tabla">
+      <thead><tr>${esTodos ? '<th>Negocio</th>' : ''}<th>Proyecto</th><th class="n">Precio</th><th class="n">Recaudado</th><th class="n">Saldo</th><th>Vencimiento</th><th></th></tr></thead>
+      <tbody>${filas.map(r => `<tr>
+        ${esTodos ? `<td><button type="button" class="pn-lnk" onclick="closeModal();switchProfile('${embAttr(r.pid)}')">${escHtml(r.biz)}</button></td>` : ''}
+        <td class="ls-nom" title="${embAttr(r.m.name)}"><button type="button" class="pn-lnk" onclick="closeModal();${esTodos && r.pid !== profilesData.activeId ? `switchProfile('${embAttr(r.pid)}');goPage('mod_${embAttr(r.m.id)}')` : `goPage('mod_${embAttr(r.m.id)}')`}">${modChip(r.m)}${escHtml(r.m.name)}</button></td>
+        <td class="n"><b>${fmtCOP(r.precio)}</b></td>
+        <td class="n" style="color:var(--green)"><b>${fmtCOP(r.rec)}</b></td>
+        <td class="n">${fmtCOP(r.pend)}</td>
+        <td>${badgeF(r)}</td>
+        <td class="so-ac">${!esTodos || r.pid === profilesData.activeId ? `<button type="button" class="dt-btn" title="Editar precio, recaudo y fecha" onclick="consolidadoEditMod('${embAttr(r.m.id)}')">✏️</button>` : ''}</td>
+      </tr>`).join('')}</tbody>
+    </table></div>` : '<div class="empty-panel">No hay proyectos registrados todavía.</div>'}
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cerrar</button>
+      <button class="btn-confirm" onclick="closeModal();openAddModule()">+ Nuevo proyecto</button>
+    </div>`, 820);
+}
+function consolidadoEditMod(mid) {
+  const m = modPorId(mid); if (!m) return;
+  setModal(`<h3>✏️ Editar cifras · ${escHtml(modTxt(m))}</h3>
+    <div class="modal-field"><label>Precio / Objetivo (COP)</label><input type="text" id="cm-meta" value="${m.meta ? Number(m.meta).toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+    <div class="modal-field"><label>Recaudado directo (COP) <span class="emb-hint">se suma a Ingresos vinculados (${fmtCOP(ingList().filter(i => i.pid === m.id).reduce((s, i) => s + (Number(i.monto) || 0), 0))})</span></label><input type="text" id="cm-rec" value="${m.recaudado ? Number(m.recaudado).toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+    <div class="modal-field"><label>Fecha de vencimiento</label><input type="date" id="cm-fv" value="${embAttr(m.fechaVencimiento || '')}"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="dashConsolidado()">Volver</button>
+      <button class="btn-confirm" onclick="consolidadoGuardarMod('${embAttr(mid)}')">Guardar</button>
+    </div>`, 460);
+  modalFijo(true);
+}
+function consolidadoGuardarMod(mid) {
+  const m = modPorId(mid); if (!m) return;
+  m.meta = parseCOP(document.getElementById('cm-meta').value);
+  m.recaudado = parseCOP(document.getElementById('cm-rec').value);
+  m.fechaVencimiento = document.getElementById('cm-fv').value;
+  saveLocal(); renderSidebar();
+  if (currentPage === 'dashboard') renderDashboard();
+  showToast('💾 Proyecto actualizado');
+  dashConsolidado();
+}
+
+// ── 2. TARJETAS DE TRABAJO DE LOS DIFERENTES NEGOCIOS ──
+function ttList() { ensureDefaults(); return state.tarjetasTrabajo; }
+function ttPerfilVinculado(c) {
+  const ps = (profilesData && profilesData.profiles) || {};
+  if (c.profileId && ps[c.profileId]) return { id: c.profileId, p: ps[c.profileId] };
+  const norm = s => normTxt(s).replace(/[^a-z0-9]/g, '');
+  const cn = norm(c.nombre);
+  if (!cn) return null;
+  for (const id of Object.keys(ps)) {
+    const pn = norm(ps[id].company || '');
+    if (pn && (pn === cn || pn.indexOf(cn) >= 0 || cn.indexOf(pn) >= 0)) return { id, p: ps[id] };
+  }
+  return null;
+}
+function ttCardHtml(c) {
+  const st = TT_ESTADOS[c.estado] || TT_ESTADOS.activo;
+  const pend = (c.tareas || []).filter(t => !t.hecha).length;
+  const hechas = (c.tareas || []).filter(t => t.hecha).length;
+  const vinc = ttPerfilVinculado(c);
+  const esCerrada = c.estado === 'cerrada';
+  const hoy = embToday();
+  const venc = c.vencimiento && c.vencimiento < hoy && !esCerrada;
+  return `<div class="tt-card${esCerrada ? ' tt-cerrada' : ''}" onclick="ttAbrir('${embAttr(c.id)}')">
+    <div class="tt-top">
+      <div class="tt-ic">${ico(c.icono || 'briefcase', 20)}</div>
+      <div class="tt-head">
+        <div class="tt-nom">${escHtml(c.nombre)}</div>
+        <div class="tt-desc">${escHtml(c.desc || c.responsable || 'Tarjeta de trabajo')}</div>
+      </div>
+      <span class="tt-pill ${st.cls}">${escHtml(st.n)}</span>
+    </div>
+    <div class="tt-nums">
+      <div><span>Precio</span><b>${fmtCOP(c.precio || 0)}</b></div>
+      <div><span>Recaudado</span><b style="color:var(--green)">${fmtCOP(c.recaudado || 0)}</b></div>
+      <div><span>Vence</span><b style="${venc ? 'color:var(--red)' : ''}">${c.vencimiento ? formatDate(c.vencimiento) : '—'}</b></div>
+    </div>
+    <div class="tt-foot">
+      <span>${c.responsable ? '👤 ' + escHtml(c.responsable) + ' · ' : ''}${pend} pend. / ${hechas} hechas</span>
+      ${vinc ? `<span class="tt-link-badge" onclick="event.stopPropagation();switchProfile('${embAttr(vinc.id)}')" title="Cambiar a este negocio en Atocha">🔗 ${escHtml(vinc.p.company || 'Abrir negocio')}</span>` : '<span>Abrir tarjeta ›</span>'}
+    </div>
+  </div>`;
+}
+function dashTarjetasCard() {
+  const l = ttList();
+  const act = l.filter(x => x.estado !== 'cerrada' && x.estado !== 'pausada').length;
+  const cer = l.filter(x => x.estado === 'cerrada').length;
+  const pend = l.reduce((s, x) => s + (x.tareas || []).filter(t => !t.hecha).length, 0);
+  return `<div class="stat-card dash-click" role="button" tabindex="0" onclick="goPage('tarjetas')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goPage('tarjetas')}">
+    <div class="stat-label">${ico('briefcase', 15)}<span>Tarjetas de trabajo</span></div>
+    <div class="stat-value" style="color:var(--blue-600)">${l.length}</div>
+    <div class="stat-sub">${act} activas · ${cer} cerrada${cer === 1 ? '' : 's'} · ${pend} tareas</div>
+    <div class="dash-ver">Abrir tarjetas ›</div>
+  </div>`;
+}
+function dashTarjetasSectionHtml() {
+  const l = ttList();
+  return `<div class="section-header" style="margin-top:20px">
+    <div class="section-title">Tarjetas de trabajo · Negocios (${l.length})</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="edit-btn" onclick="goPage('tarjetas')">Ver todas</button>
+      <button type="button" class="add-module-btn" onclick="ttForm('')">+ Nueva tarjeta</button>
+    </div>
+  </div>
+  <div class="tt-grid">${l.map(ttCardHtml).join('')}</div>`;
+}
+let ttFiltro = '';
+function renderTarjetasTrabajo() {
+  const l = ttList();
+  const filt = ttFiltro ? l.filter(c => c.estado === ttFiltro) : l;
+  const totPrecio = l.reduce((s, c) => s + (Number(c.precio) || 0), 0);
+  const totRec = l.reduce((s, c) => s + (Number(c.recaudado) || 0), 0);
+  const totPend = l.reduce((s, c) => s + (c.tareas || []).filter(t => !t.hecha).length, 0);
+  document.getElementById('page-content').innerHTML = `
+    <div class="card so-card">
+      <div class="so-cab">
+        <div>
+          <div class="card-title" style="margin:0">💼 Tarjetas de trabajo de los negocios <span class="plan-n">${l.length}</span></div>
+          <div class="so-sub">Gestión operativa de cada unidad de negocio: tareas, precios, recaudo, fechas de vencimiento, enlaces y bitácora.</div>
+        </div>
+        <div class="so-btns">
+          <button type="button" class="btn-add" onclick="ttForm('')">+ Nueva tarjeta</button>
+        </div>
+      </div>
+      <div class="dash-resumen dash-resumen4">
+        <div><span>Total negocios</span><b>${l.length}</b></div>
+        <div><span>Precio acumulado</span><b style="color:var(--blue-600)">${fmtCOP(totPrecio)}</b></div>
+        <div><span>Recaudado</span><b style="color:var(--green)">${fmtCOP(totRec)}</b></div>
+        <div><span>Tareas pendientes</span><b style="color:var(--orange)">${totPend}</b></div>
+      </div>
+      <div class="filter-bar">
+        <button type="button" class="filter-btn ${ttFiltro === '' ? 'active' : ''}" onclick="ttFiltro='';renderTarjetasTrabajo()">Todas (${l.length})</button>
+        ${Object.keys(TT_ESTADOS).map(k => {
+          const n = l.filter(c => c.estado === k).length;
+          return `<button type="button" class="filter-btn ${ttFiltro === k ? 'active' : ''}" onclick="ttFiltro='${k}';renderTarjetasTrabajo()">${TT_ESTADOS[k].n} (${n})</button>`;
+        }).join('')}
+      </div>
+    </div>
+    <div class="tt-grid">${filt.length ? filt.map(ttCardHtml).join('') : '<div class="empty-panel" style="grid-column:1/-1">No hay tarjetas en este estado.</div>'}</div>`;
+}
+function ttAbrir(id) {
+  const c = ttList().find(x => x.id === id); if (!c) return;
+  const st = TT_ESTADOS[c.estado] || TT_ESTADOS.activo;
+  const vinc = ttPerfilVinculado(c);
+  const tid = embAttr(c.id);
+  const tareas = (c.tareas || []).slice().sort((a, b) => (a.hecha - b.hecha) || String(a.fecha || '9999').localeCompare(String(b.fecha || '9999')));
+  const hoy = embToday();
+  setModal(`<div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:10px">
+      <div class="tt-ic">${ico(c.icono || 'briefcase', 22)}</div>
+      <div style="flex:1;min-width:0">
+        <h3 style="margin:0 0 4px">${escHtml(c.nombre)}</h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="tt-pill ${st.cls}">${escHtml(st.n)}</span>
+          ${c.responsable ? `<span class="pn-tag">👤 ${escHtml(c.responsable)}</span>` : ''}
+          ${vinc ? `<button type="button" class="edit-btn" style="padding:3px 10px;font-size:12px" onclick="closeModal();switchProfile('${embAttr(vinc.id)}')">🔗 Abrir perfil: ${escHtml(vinc.p.company || 'Negocio')}</button>` : ''}
+        </div>
+      </div>
+      <button type="button" class="edit-btn" onclick="ttForm('${tid}')">✏️ Editar</button>
+    </div>
+    ${c.desc ? `<p class="so-sub" style="margin-bottom:12px">${escHtml(c.desc)}</p>` : ''}
+    <div class="dash-resumen dash-resumen4">
+      <div><span>Precio / Meta</span><b style="color:var(--blue-600)">${fmtCOP(c.precio || 0)}</b></div>
+      <div><span>Recaudado</span><b style="color:var(--green)">${fmtCOP(c.recaudado || 0)}</b></div>
+      <div><span>Pendiente</span><b>${fmtCOP(Math.max(0, (Number(c.precio) || 0) - (Number(c.recaudado) || 0)))}</b></div>
+      <div><span>Vencimiento</span><b style="${c.vencimiento && c.vencimiento < hoy && c.estado !== 'cerrada' ? 'color:var(--red)' : ''}">${c.vencimiento ? formatDate(c.vencimiento) : 'Sin fecha'}</b></div>
+    </div>
+    <div class="pn-cols">
+      <div>
+        <div class="pn-h">Tareas de trabajo (${tareas.filter(t => !t.hecha).length} pend.)</div>
+        ${tareas.length ? tareas.map(t => `<div class="pn-t${t.hecha ? ' hecha' : ''}">
+          <input type="checkbox" ${t.hecha ? 'checked' : ''} onchange="ttTareaToggle('${tid}','${embAttr(t.id)}')">
+          <span class="pn-tx">${escHtml(t.texto)}</span>
+          ${t.fecha ? `<small style="${!t.hecha && t.fecha < hoy ? 'color:var(--red);font-weight:700' : ''}">${formatDate(t.fecha)}</small>` : ''}
+          <button type="button" class="pn-x" onclick="ttTareaDel('${tid}','${embAttr(t.id)}')">×</button>
+        </div>`).join('') : '<div class="so-sub" style="padding:6px 0">Sin tareas todavía.</div>'}
+        <div class="pn-form">
+          <input type="text" id="tt-tn" placeholder="Nueva tarea…" maxlength="160" onkeydown="if(event.key==='Enter')ttTareaAdd('${tid}')">
+          <input type="date" id="tt-td">
+          <button type="button" class="btn-add" onclick="ttTareaAdd('${tid}')">+ Tarea</button>
+        </div>
+      </div>
+      <div>
+        <div class="pn-h">Bitácora de trabajo (${(c.bitacora || []).length})</div>
+        <div style="max-height:190px;overflow:auto">
+          ${(c.bitacora || []).length ? c.bitacora.slice(0, 15).map(b => `<div class="pn-b"><span>${pnFechaHora(b.f)}</span> ${escHtml(b.t)}</div>`).join('') : '<div class="so-sub">Sin novedades todavía.</div>'}
+        </div>
+        <div class="pn-form">
+          <input type="text" id="tt-bn" placeholder="Anotar avance o gestión…" maxlength="300" onkeydown="if(event.key==='Enter')ttBitAdd('${tid}')">
+          <button type="button" class="btn-add" onclick="ttBitAdd('${tid}')">Anotar</button>
+        </div>
+      </div>
+    </div>
+    <div class="pn-h">Enlaces (${(c.enlaces || []).length})</div>
+    ${(c.enlaces || []).map(e => {
+      const u = embUrlSegura(e.url);
+      return `<div class="pn-e">${u ? `<a href="${embAttr(u)}" target="_blank" rel="noopener noreferrer">🔗 ${escHtml(e.t || u)}</a>` : `<span>${escHtml(e.t || e.url)}</span>`}<button type="button" class="pn-x" onclick="ttEnlDel('${tid}','${embAttr(e.id)}')">×</button></div>`;
+    }).join('')}
+    <div class="pn-form">
+      <input type="text" id="tt-et" placeholder="Nombre del enlace" maxlength="60">
+      <input type="text" id="tt-eu" placeholder="https://…" maxlength="400" onkeydown="if(event.key==='Enter')ttEnlAdd('${tid}')">
+      <button type="button" class="btn-add" onclick="ttEnlAdd('${tid}')">+ Enlace</button>
+    </div>
+    <div class="pn-h">Notas generales</div>
+    <textarea class="pn-notas" rows="3" maxlength="5000" placeholder="Notas, acuerdos, pendientes clave…" onchange="ttNotasGuardar('${tid}',this.value)">${escHtml(c.notas || '')}</textarea>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cerrar</button>
+    </div>`, 760);
+  modalFijo(true);
+}
+function ttForm(id) {
+  const c = id ? ttList().find(x => x.id === id) : null;
+  const ps = (profilesData && profilesData.profiles) || {};
+  const profOpts = Object.keys(ps).map(pid => `<option value="${embAttr(pid)}"${c && c.profileId === pid ? ' selected' : ''}>${escHtml(ps[pid].company || pid)}</option>`).join('');
+  const icSel = (c && c.icono) || 'briefcase';
+  setModal(`<h3>${c ? 'Editar tarjeta de trabajo' : 'Nueva tarjeta de trabajo'}</h3>
+    <div class="modal-field"><label>Nombre del negocio</label><input type="text" id="ttf-nom" value="${embAttr(c ? c.nombre : '')}" placeholder="Ej: SMART SUPPLY" autocomplete="off"></div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Estado</label><select id="ttf-est">${Object.keys(TT_ESTADOS).map(k => `<option value="${k}"${(c ? c.estado : 'activo') === k ? ' selected' : ''}>${TT_ESTADOS[k].n}</option>`).join('')}</select></div>
+      <div class="modal-field"><label>Responsable</label><input type="text" id="ttf-resp" value="${embAttr(c ? c.responsable || '' : '')}" placeholder="Nombre del responsable"></div>
+    </div>
+    <div class="modal-field"><label>Descripción</label><input type="text" id="ttf-desc" value="${embAttr(c ? c.desc || '' : '')}" placeholder="Resumen operativo"></div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Precio / Meta (COP)</label><input type="text" id="ttf-pre" value="${c && c.precio ? Number(c.precio).toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+      <div class="modal-field"><label>Recaudado (COP)</label><input type="text" id="ttf-rec" value="${c && c.recaudado ? Number(c.recaudado).toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+    </div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Fecha de vencimiento</label><input type="date" id="ttf-ven" value="${embAttr(c ? c.vencimiento || '' : '')}"></div>
+      <div class="modal-field"><label>Vincular a perfil Atocha (opcional)</label><select id="ttf-prof"><option value="">Detectar automáticamente / ninguno</option>${profOpts}</select></div>
+    </div>
+    <div class="modal-field"><label>Ícono</label><select id="ttf-ico">${ICON_KEYS.map(k => `<option value="${k}"${icSel === k ? ' selected' : ''}>${k}</option>`).join('')}</select></div>
+    ${c ? `<button type="button" onclick="ttEliminar('${embAttr(c.id)}')" style="width:100%;padding:10px;background:#FEE2E2;color:var(--red);border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;margin-top:4px;">🗑 Eliminar tarjeta</button>` : ''}
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="${c ? `ttAbrir('${embAttr(c.id)}')` : 'closeModal()'}">Cancelar</button>
+      <button class="btn-confirm" onclick="ttGuardar('${embAttr(c ? c.id : '')}')">Guardar</button>
+    </div>`, 560);
+  modalFijo(true);
+}
+function ttGuardar(id) {
+  const nombre = document.getElementById('ttf-nom').value.trim();
+  if (!nombre) { showToast('⚠️ Escribe el nombre de la tarjeta'); return; }
+  const data = {
+    nombre,
+    estado: TT_ESTADOS[document.getElementById('ttf-est').value] ? document.getElementById('ttf-est').value : 'activo',
+    responsable: document.getElementById('ttf-resp').value.trim(),
+    desc: document.getElementById('ttf-desc').value.trim(),
+    precio: parseCOP(document.getElementById('ttf-pre').value),
+    recaudado: parseCOP(document.getElementById('ttf-rec').value),
+    vencimiento: document.getElementById('ttf-ven').value,
+    profileId: document.getElementById('ttf-prof').value,
+    icono: document.getElementById('ttf-ico').value || 'briefcase'
+  };
+  let targetId = id;
+  if (id) {
+    const c = ttList().find(x => x.id === id);
+    if (c) Object.assign(c, data);
+  } else {
+    targetId = 'tt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+    ttList().push(Object.assign({ id: targetId, notas: '', tareas: [], bitacora: [], enlaces: [] }, data));
+  }
+  saveLocal();
+  if (currentPage === 'dashboard') renderDashboard(); else if (currentPage === 'tarjetas') renderTarjetasTrabajo();
+  showToast('💾 Tarjeta guardada');
+  ttAbrir(targetId);
+}
+function ttEliminar(id) {
+  if (!confirm('¿Eliminar esta tarjeta de trabajo?')) return;
+  state.tarjetasTrabajo = ttList().filter(x => x.id !== id);
+  closeModal(); saveLocal();
+  if (currentPage === 'dashboard') renderDashboard(); else if (currentPage === 'tarjetas') renderTarjetasTrabajo();
+  showToast('🗑 Tarjeta eliminada');
+}
+function ttTareaAdd(id) {
+  const c = ttList().find(x => x.id === id), inp = document.getElementById('tt-tn'); if (!c || !inp) return;
+  const texto = inp.value.trim(); if (!texto) { showToast('Escribe la tarea'); return; }
+  const fecha = (document.getElementById('tt-td') || {}).value || '';
+  c.tareas.push({ id: embId('tt'), texto, fecha, hecha: false });
+  c.bitacora.unshift({ id: embId('b'), f: new Date().toISOString(), t: 'Nueva tarea: ' + texto });
+  saveLocal(); if (currentPage === 'dashboard') renderDashboard(); else if (currentPage === 'tarjetas') renderTarjetasTrabajo();
+  ttAbrir(id);
+}
+function ttTareaToggle(id, tid) {
+  const c = ttList().find(x => x.id === id), t = c && c.tareas.find(x => x.id === tid); if (!t) return;
+  t.hecha = !t.hecha;
+  c.bitacora.unshift({ id: embId('b'), f: new Date().toISOString(), t: (t.hecha ? '✔ Cumplida: ' : '↩ Reabierta: ') + t.texto });
+  saveLocal(); if (currentPage === 'dashboard') renderDashboard(); else if (currentPage === 'tarjetas') renderTarjetasTrabajo();
+  ttAbrir(id);
+}
+function ttTareaDel(id, tid) {
+  const c = ttList().find(x => x.id === id); if (!c) return;
+  c.tareas = c.tareas.filter(x => x.id !== tid);
+  saveLocal(); if (currentPage === 'dashboard') renderDashboard(); else if (currentPage === 'tarjetas') renderTarjetasTrabajo();
+  ttAbrir(id);
+}
+function ttBitAdd(id) {
+  const c = ttList().find(x => x.id === id), inp = document.getElementById('tt-bn'); if (!c || !inp) return;
+  const t = inp.value.trim(); if (!t) return;
+  c.bitacora.unshift({ id: embId('b'), f: new Date().toISOString(), t });
+  if (c.bitacora.length > 100) c.bitacora.length = 100;
+  saveLocal(); ttAbrir(id);
+}
+function ttEnlAdd(id) {
+  const c = ttList().find(x => x.id === id); if (!c) return;
+  let u = (document.getElementById('tt-eu').value || '').trim();
+  const t = (document.getElementById('tt-et').value || '').trim();
+  if (!u) { showToast('Pega el enlace'); return; }
+  if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+  const ok = embUrlSegura(u); if (!ok) { showToast('⚠️ Enlace inválido'); return; }
+  c.enlaces.push({ id: embId('e'), t: t || ok.replace(/^https?:\/\//i, '').slice(0, 60), url: ok });
+  saveLocal(); ttAbrir(id);
+}
+function ttEnlDel(id, eid) {
+  const c = ttList().find(x => x.id === id); if (!c) return;
+  c.enlaces = c.enlaces.filter(x => x.id !== eid);
+  saveLocal(); ttAbrir(id);
+}
+function ttNotasGuardar(id, v) {
+  const c = ttList().find(x => x.id === id); if (!c) return;
+  c.notas = String(v || '').slice(0, 5000);
+  saveLocal();
+}
+
+// ── 3. NEGOCIOS: LISTA 1 AL 200 (PRIMERA FASE) + DASHBOARD TOP 12 ──
+function negList() { ensureDefaults(); return state.negocios200; }
+function negScore(n) {
+  let sc = n.importante ? 100000 : 0;
+  sc += { activo: 5000, gestion: 4000, prospecto: 2500, pausado: 500, sin_iniciar: 0 }[n.estado] || 0;
+  sc += (n.gestiones ? n.gestiones.length * 120 : 0) + (n.tareas ? n.tareas.length * 40 : 0);
+  if (Number(n.recaudado) > 0) sc += 800;
+  if (Number(n.precio) > 0) sc += 400;
+  if ((n.nombre || '').trim()) sc += 300;
+  return sc;
+}
+function negTop12() {
+  return negList().slice().sort((a, b) => (negScore(b) - negScore(a)) || (a.num - b.num)).slice(0, 12);
+}
+function negCardTopHtml(n) {
+  const st = NEG_ESTADOS[n.estado] || NEG_ESTADOS.sin_iniciar;
+  const numS = '#' + String(n.num).padStart(3, '0');
+  const nom = (n.nombre || '').trim();
+  const gest = (n.gestiones || []).length + (n.tareas || []).length;
+  return `<div class="neg-top-card${n.importante ? ' imp' : ''}" onclick="negAbrir(${n.num})">
+    <div class="neg-top-h">
+      <span class="neg-num">${numS}</span>
+      <span class="neg-top-nom${nom ? '' : ' vacio'}" title="${embAttr(nom || 'Negocio ' + n.num)}">${escHtml(nom || 'Negocio ' + numS)}</span>
+      <button type="button" class="neg-star${n.importante ? ' on' : ''}" title="${n.importante ? 'Quitar de Top 12' : 'Fijar en Top 12'}" onclick="event.stopPropagation();negToggleImp(${n.num})">${n.importante ? '★' : '☆'}</button>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">
+      <span class="neg-st ${st.cls}">${st.n}</span>
+      <span style="font-size:11px;color:var(--gray-400)">${n.rubro ? escHtml(n.rubro) : 'Primera fase'}</span>
+    </div>
+    <div class="tt-nums">
+      <div><span>Precio</span><b>${fmtCOP(n.precio || 0)}</b></div>
+      <div><span>Recaudado</span><b style="color:var(--green)">${fmtCOP(n.recaudado || 0)}</b></div>
+      <div><span>Gestiones</span><b>${gest}</b></div>
+    </div>
+    <div class="tt-foot">
+      <span>${n.vendedora ? '👤 ' + escHtml(n.vendedora) : (n.contacto ? '📞 ' + escHtml(n.contacto) : 'Toca para gestionar')}</span>
+      <span>${n.vencimiento ? '📅 ' + formatDate(n.vencimiento) : 'Abrir ›'}</span>
+    </div>
+  </div>`;
+}
+function dashNegociosCard() {
+  const l = negList();
+  const nombrados = l.filter(n => (n.nombre || '').trim()).length;
+  const gestionados = l.filter(n => n.estado === 'gestion' || n.estado === 'activo' || (n.gestiones || []).length > 0).length;
+  const rec = l.reduce((s, n) => s + (Number(n.recaudado) || 0), 0);
+  return `<div class="stat-card dash-click" role="button" tabindex="0" onclick="goPage('negocios')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goPage('negocios')}">
+    <div class="stat-label">${ico('store', 15)}<span>NEGOCIOS</span></div>
+    <div class="stat-value" style="color:var(--blue-600)">1–200</div>
+    <div class="stat-sub">${nombrados} con nombre · ${gestionados} gestionados · Top 12${rec ? ' · ' + fmtCOP(rec) : ''}</div>
+    <div class="dash-ver">Abrir 1–200 y Top 12 ›</div>
+  </div>`;
+}
+function dashTop12NegociosSectionHtml() {
+  const top = negTop12();
+  return `<div class="section-header" style="margin-top:8px">
+    <div class="section-title">Top 12 Negocios · Más importantes o gestionados</div>
+    <button type="button" class="edit-btn" onclick="goPage('negocios')">Ver lista completa 1–200 →</button>
+  </div>
+  <div class="neg-top12-grid">${top.map(negCardTopHtml).join('')}</div>`;
+}
+let negF = { q: '', est: '' };
+function negFiltrados() {
+  const q = normTxt(negF.q);
+  return negList().filter(n => {
+    if (negF.est === 'con_nombre' && !(n.nombre || '').trim()) return false;
+    else if (negF.est === 'sin_nombre' && (n.nombre || '').trim()) return false;
+    else if (negF.est === 'imp' && !n.importante) return false;
+    else if (negF.est === 'venc' && !n.vencimiento) return false;
+    else if (negF.est && ['con_nombre', 'sin_nombre', 'imp', 'venc'].indexOf(negF.est) < 0 && n.estado !== negF.est) return false;
+    if (q) {
+      const txt = normTxt([n.num, '#' + n.num, String(n.num).padStart(3, '0'), n.nombre, n.rubro, n.contacto, n.ciudad, n.vendedora, (NEG_ESTADOS[n.estado] || {}).n].join(' '));
+      if (txt.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+}
+function negPintarLista() {
+  const el = document.getElementById('neg-lista-wrap'); if (!el) return;
+  const filas = negFiltrados();
+  if (!filas.length) { el.innerHTML = '<div class="empty-panel">Ningún negocio coincide con el filtro.</div>'; return; }
+  el.innerHTML = `<div class="so-scroll"><table class="so-tabla ls-tabla">
+    <thead><tr><th>N°</th><th>★</th><th>Nombre del negocio</th><th>Estado</th><th>Contacto / Ciudad</th><th>Vendedora</th><th class="n">Precio</th><th class="n">Recaudado</th><th>Vencimiento</th><th class="n">Gest.</th></tr></thead>
+    <tbody>${filas.map(n => {
+      const st = NEG_ESTADOS[n.estado] || NEG_ESTADOS.sin_iniciar;
+      const nom = (n.nombre || '').trim();
+      const gest = (n.gestiones || []).length + (n.tareas || []).length;
+      return `<tr class="neg-row-click" onclick="negAbrir(${n.num})">
+        <td><span class="neg-num">#${String(n.num).padStart(3, '0')}</span></td>
+        <td><button type="button" class="neg-star${n.importante ? ' on' : ''}" onclick="event.stopPropagation();negToggleImp(${n.num})" title="Importante Top 12">${n.importante ? '★' : '☆'}</button></td>
+        <td class="ls-nom">${nom ? `<b>${escHtml(nom)}</b>` : `<span class="so-mut">Negocio #${String(n.num).padStart(3, '0')} (clic para nombrar)</span>`}${n.rubro ? `<div style="font-size:11px;color:var(--gray-400)">${escHtml(n.rubro)}</div>` : ''}</td>
+        <td><span class="neg-st ${st.cls}">${st.n}</span></td>
+        <td>${escHtml([n.contacto, n.ciudad].filter(Boolean).join(' · ') || '—')}</td>
+        <td>${escHtml(n.vendedora || '—')}</td>
+        <td class="n">${fmtCOP(n.precio || 0)}</td>
+        <td class="n" style="color:var(--green)"><b>${fmtCOP(n.recaudado || 0)}</b></td>
+        <td>${n.vencimiento ? formatDate(n.vencimiento) : '—'}</td>
+        <td class="n">${gest}</td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table></div><div class="so-total">Mostrando ${filas.length} de 200 negocios · Primera fase</div>`;
+}
+function renderNegociosPage() {
+  const l = negList(), top = negTop12();
+  const nombrados = l.filter(n => (n.nombre || '').trim()).length;
+  const activos = l.filter(n => n.estado === 'activo' || n.estado === 'gestion').length;
+  const totPre = l.reduce((s, n) => s + (Number(n.precio) || 0), 0);
+  const totRec = l.reduce((s, n) => s + (Number(n.recaudado) || 0), 0);
+  document.getElementById('page-content').innerHTML = `
+    <div class="card so-card">
+      <div class="so-cab">
+        <div>
+          <div class="card-title" style="margin:0">🏪 NEGOCIOS · Primera Fase (1 al 200)</div>
+          <div class="so-sub">Dashboard de los 12 negocios más importantes o gestionados y listado numerado del 1 al 200. Haz clic en cualquiera para abrir su tarjeta.</div>
+        </div>
+        <div class="so-btns">
+          <button type="button" class="edit-btn" onclick="negImportarAbrir()">📋 Cargar nombres en bloque</button>
+          <button type="button" class="edit-btn" onclick="negExportarCsv()">📥 Exportar CSV</button>
+        </div>
+      </div>
+      <div class="dash-resumen dash-resumen4">
+        <div><span>Total Fase 1</span><b>200 negocios</b></div>
+        <div><span>Con nombre / Activos</span><b>${nombrados} / ${activos}</b></div>
+        <div><span>Precio total</span><b style="color:var(--blue-600)">${fmtCOP(totPre)}</b></div>
+        <div><span>Recaudado</span><b style="color:var(--green)">${fmtCOP(totRec)}</b></div>
+      </div>
+    </div>
+    <div class="section-header" style="margin-top:8px">
+      <div class="section-title">⭐ Dashboard · 12 Negocios más importantes o gestionados</div>
+    </div>
+    <div class="neg-top12-grid">${top.map(negCardTopHtml).join('')}</div>
+    <div class="card so-card">
+      <div class="so-cab" style="margin-bottom:10px">
+        <div><div class="card-title" style="margin:0">Listado numerado 1 al 200 · Primera fase</div></div>
+      </div>
+      <div class="so-filtros">
+        <input type="text" id="neg-q" placeholder="Buscar por número (1-200), nombre, rubro, ciudad o vendedora…" value="${embAttr(negF.q)}" oninput="negF.q=this.value;negPintarLista()">
+        <select onchange="negF.est=this.value;negPintarLista()">
+          <option value="">Todos (1–200)</option>
+          <option value="con_nombre"${negF.est === 'con_nombre' ? ' selected' : ''}>Con nombre registrado</option>
+          <option value="sin_nombre"${negF.est === 'sin_nombre' ? ' selected' : ''}>Sin nombre aún</option>
+          <option value="imp"${negF.est === 'imp' ? ' selected' : ''}>⭐ Marcados importantes</option>
+          <option value="venc"${negF.est === 'venc' ? ' selected' : ''}>Con fecha de vencimiento</option>
+          ${Object.keys(NEG_ESTADOS).map(k => `<option value="${k}"${negF.est === k ? ' selected' : ''}>${NEG_ESTADOS[k].n}</option>`).join('')}
+        </select>
+      </div>
+      <div id="neg-lista-wrap"></div>
+    </div>`;
+  negPintarLista();
+}
+function negToggleImp(num) {
+  const n = negList().find(x => x.num === Number(num)); if (!n) return;
+  n.importante = !n.importante;
+  saveLocal();
+  if (currentPage === 'negocios') renderNegociosPage();
+  else if (currentPage === 'dashboard') renderDashboard();
+  showToast(n.importante ? '⭐ Marcado en Top 12' : 'Quitado de favoritos');
+}
+function negAbrir(num) {
+  const n = negList().find(x => x.num === Number(num)); if (!n) return;
+  const numS = '#' + String(n.num).padStart(3, '0');
+  const vendOpts = vgList().map(v => `<option value="${embAttr(v.nombre)}">`).join('');
+  const wa = embWa(n.telefono);
+  const tareas = (n.tareas || []).slice().sort((a, b) => a.hecha - b.hecha);
+  setModal(`<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0">
+        <span class="neg-num" style="font-size:13px;padding:4px 10px">${numS}</span>
+        <h3 style="margin:0;overflow-wrap:anywhere">${escHtml((n.nombre || '').trim() || 'Negocio ' + numS)}</h3>
+      </div>
+      <label style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;cursor:pointer">
+        <input type="checkbox" id="nf-imp"${n.importante ? ' checked' : ''}> ⭐ Top 12
+      </label>
+    </div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Nombre del negocio</label><input type="text" id="nf-nom" value="${embAttr(n.nombre || '')}" placeholder="Nombre comercial del negocio" autocomplete="off"></div>
+      <div class="modal-field"><label>Estado</label><select id="nf-est">${Object.keys(NEG_ESTADOS).map(k => `<option value="${k}"${n.estado === k ? ' selected' : ''}>${NEG_ESTADOS[k].n}</option>`).join('')}</select></div>
+    </div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Categoría / Rubro</label><input type="text" id="nf-rubro" value="${embAttr(n.rubro || '')}" placeholder="Ej: Restaurante, Tienda, Hotel"></div>
+      <div class="modal-field"><label>Ciudad / Zona</label><input type="text" id="nf-ciu" value="${embAttr(n.ciudad || '')}" placeholder="Ej: Bogotá"></div>
+    </div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Contacto</label><input type="text" id="nf-con" value="${embAttr(n.contacto || '')}" placeholder="Persona de contacto"></div>
+      <div class="modal-field"><label>Teléfono / WhatsApp ${wa ? `<a class="pn-qlink" href="${embAttr(wa)}" target="_blank" rel="noopener noreferrer">💬 Abrir</a>` : ''}</label><input type="text" id="nf-tel" value="${embAttr(n.telefono || '')}" placeholder="3001234567"></div>
+    </div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Correo</label><input type="email" id="nf-mail" value="${embAttr(n.email || '')}" placeholder="correo@negocio.com"></div>
+      <div class="modal-field"><label>Vendedora asignada</label><input type="text" id="nf-vend" list="nf-vends" value="${embAttr(n.vendedora || '')}" placeholder="Nombre de vendedora"><datalist id="nf-vends">${vendOpts}</datalist></div>
+    </div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Precio / Valor (COP)</label><input type="text" id="nf-pre" value="${n.precio ? Number(n.precio).toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+      <div class="modal-field"><label>Recaudado (COP)</label><input type="text" id="nf-rec" value="${n.recaudado ? Number(n.recaudado).toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+    </div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Fecha de vencimiento</label><input type="date" id="nf-ven" value="${embAttr(n.vencimiento || '')}"></div>
+      <div class="modal-field"><label>Notas rápidas</label><input type="text" id="nf-not" value="${embAttr(n.notas || '')}" placeholder="Observaciones clave"></div>
+    </div>
+    <div class="modal-actions" style="margin-top:6px;margin-bottom:12px">
+      <button class="btn-cancel" onclick="closeModal()">Cerrar</button>
+      <button class="btn-confirm" onclick="negGuardar(${n.num},true)">Guardar datos</button>
+    </div>
+    <div class="pn-cols" style="border-top:1px solid var(--gray-200);padding-top:12px">
+      <div>
+        <div class="pn-h">Tareas del negocio (${tareas.filter(t => !t.hecha).length} pend.)</div>
+        ${tareas.length ? tareas.map(t => `<div class="pn-t${t.hecha ? ' hecha' : ''}">
+          <input type="checkbox" ${t.hecha ? 'checked' : ''} onchange="negTareaToggle(${n.num},'${embAttr(t.id)}')">
+          <span class="pn-tx">${escHtml(t.texto)}</span>
+          <button type="button" class="pn-x" onclick="negTareaDel(${n.num},'${embAttr(t.id)}')">×</button>
+        </div>`).join('') : '<div class="so-sub">Sin tareas todavía.</div>'}
+        <div class="pn-form">
+          <input type="text" id="neg-tn" placeholder="Nueva tarea…" maxlength="160" onkeydown="if(event.key==='Enter'){event.preventDefault();negTareaAdd(${n.num});}">
+          <button type="button" class="btn-add" onclick="negTareaAdd(${n.num})">+ Tarea</button>
+        </div>
+      </div>
+      <div>
+        <div class="pn-h">Historial de gestiones (${(n.gestiones || []).length})</div>
+        <div style="max-height:150px;overflow:auto">
+          ${(n.gestiones || []).length ? n.gestiones.slice(0, 12).map(g => `<div class="pn-b"><span>${pnFechaHora(g.f)}</span> ${escHtml(g.t)}</div>`).join('') : '<div class="so-sub">Sin gestiones registradas.</div>'}
+        </div>
+        <div class="pn-form">
+          <input type="text" id="neg-gn" placeholder="Registrar llamada, visita o gestión…" maxlength="250" onkeydown="if(event.key==='Enter'){event.preventDefault();negGestAdd(${n.num});}">
+          <button type="button" class="btn-add" onclick="negGestAdd(${n.num})">Anotar</button>
+        </div>
+      </div>
+    </div>`, 760);
+  modalFijo(true);
+}
+function negGuardar(num, cerrarAlFinal) {
+  const n = negList().find(x => x.num === Number(num)); if (!n) return;
+  n.nombre = document.getElementById('nf-nom').value.trim();
+  n.estado = NEG_ESTADOS[document.getElementById('nf-est').value] ? document.getElementById('nf-est').value : 'sin_iniciar';
+  n.rubro = document.getElementById('nf-rubro').value.trim();
+  n.ciudad = document.getElementById('nf-ciu').value.trim();
+  n.contacto = document.getElementById('nf-con').value.trim();
+  n.telefono = document.getElementById('nf-tel').value.trim();
+  n.email = document.getElementById('nf-mail').value.trim();
+  n.vendedora = document.getElementById('nf-vend').value.trim();
+  n.precio = parseCOP(document.getElementById('nf-pre').value);
+  n.recaudado = parseCOP(document.getElementById('nf-rec').value);
+  n.vencimiento = document.getElementById('nf-ven').value;
+  n.notas = document.getElementById('nf-not').value.trim();
+  n.importante = !!document.getElementById('nf-imp').checked;
+  saveLocal();
+  if (currentPage === 'negocios') renderNegociosPage(); else if (currentPage === 'dashboard') renderDashboard();
+  showToast('💾 Negocio #' + String(num).padStart(3, '0') + ' guardado');
+  if (cerrarAlFinal) closeModal();
+}
+function negTareaAdd(num) {
+  const n = negList().find(x => x.num === Number(num)), inp = document.getElementById('neg-tn'); if (!n || !inp) return;
+  const texto = inp.value.trim(); if (!texto) return;
+  n.tareas.push({ id: embId('nt'), texto, hecha: false });
+  n.gestiones.unshift({ id: embId('ng'), f: new Date().toISOString(), t: 'Tarea: ' + texto });
+  if (n.estado === 'sin_iniciar') n.estado = 'gestion';
+  saveLocal(); if (currentPage === 'negocios') renderNegociosPage(); else if (currentPage === 'dashboard') renderDashboard();
+  negAbrir(num);
+}
+function negTareaToggle(num, tid) {
+  const n = negList().find(x => x.num === Number(num)), t = n && n.tareas.find(x => x.id === tid); if (!t) return;
+  t.hecha = !t.hecha;
+  n.gestiones.unshift({ id: embId('ng'), f: new Date().toISOString(), t: (t.hecha ? '✔ Hecha: ' : '↩ Reabierta: ') + t.texto });
+  saveLocal(); if (currentPage === 'negocios') renderNegociosPage(); else if (currentPage === 'dashboard') renderDashboard();
+  negAbrir(num);
+}
+function negTareaDel(num, tid) {
+  const n = negList().find(x => x.num === Number(num)); if (!n) return;
+  n.tareas = n.tareas.filter(x => x.id !== tid);
+  saveLocal(); negAbrir(num);
+}
+function negGestAdd(num) {
+  const n = negList().find(x => x.num === Number(num)), inp = document.getElementById('neg-gn'); if (!n || !inp) return;
+  const t = inp.value.trim(); if (!t) return;
+  n.gestiones.unshift({ id: embId('ng'), f: new Date().toISOString(), t });
+  if (n.estado === 'sin_iniciar') n.estado = 'gestion';
+  saveLocal(); if (currentPage === 'negocios') renderNegociosPage(); else if (currentPage === 'dashboard') renderDashboard();
+  negAbrir(num);
+}
+function negImportarAbrir() {
+  setModal(`<h3>📋 Cargar nombres en bloque (1–200)</h3>
+    <p class="so-sub" style="margin-bottom:10px">Pega un nombre de negocio por línea (o formato <code>1. Nombre</code>). Se guardarán del número inicial hacia adelante sin borrar tareas ni montos existentes.</p>
+    <div class="modal-field"><label>Empezar desde el número (1–200)</label><input type="number" id="ni-desde" min="1" max="200" value="1"></div>
+    <div class="modal-field"><label>Lista de nombres (uno por línea)</label><textarea id="ni-lista" rows="9" placeholder="Restaurante El Sabor&#10;Hotel Centro&#10;Ferretería Norte"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-confirm" onclick="negImportarGuardar()">Aplicar nombres</button>
+    </div>`, 560);
+  modalFijo(true);
+}
+function negImportarGuardar() {
+  const desde = Math.max(1, Math.min(200, parseInt(document.getElementById('ni-desde').value, 10) || 1));
+  const lineas = document.getElementById('ni-lista').value.split(/\r?\n/).map(s => s.replace(/^\s*\d{1,3}[\.\)\-:\s]+/, '').trim()).filter(Boolean);
+  if (!lineas.length) { showToast('⚠️ Escribe al menos un nombre'); return; }
+  const l = negList();
+  let n = 0;
+  lineas.forEach((nom, idx) => {
+    const num = desde + idx;
+    if (num > 200) return;
+    const item = l.find(x => x.num === num);
+    if (item) { item.nombre = nom; n++; }
+  });
+  saveLocal(); closeModal(); renderNegociosPage();
+  showToast('✅ ' + n + ' nombres actualizados en Primera Fase');
+}
+function negExportarCsv() {
+  const filas = negList().map(n => [
+    '#' + String(n.num).padStart(3, '0'), n.fase || 'Primera fase', n.nombre || '', (NEG_ESTADOS[n.estado] || {}).n || '',
+    n.importante ? 'Sí' : 'No', n.rubro || '', n.ciudad || '', n.contacto || '', n.telefono || '', n.vendedora || '',
+    n.precio || 0, n.recaudado || 0, n.vencimiento || '', (n.gestiones || []).length
+  ]);
+  extDescargarCsv(`negocios_fase1_1_200_${embToday()}.csv`, ['N°', 'Fase', 'Nombre', 'Estado', 'Top 12', 'Rubro', 'Ciudad', 'Contacto', 'Teléfono', 'Vendedora', 'Precio', 'Recaudado', 'Vencimiento', 'Gestiones'], filas);
+}
+
+// ── 4. GESTIÓN DE VENDEDORAS DE GOMART ──
+function vgList() { ensureDefaults(); return state.vendedorasGomart; }
+function vgTotales(v) {
+  const ventas = Array.isArray(v.ventas) ? v.ventas : [];
+  const logMonto = ventas.reduce((s, x) => s + (Number(x.monto) || 0), 0);
+  const logRec = ventas.reduce((s, x) => s + (Number(x.recaudado) || 0), 0);
+  const ventasTotal = Math.max(Number(v.ventasBase) || 0, 0) + logMonto;
+  const recaudadoTotal = Math.max(Number(v.recaudadoBase) || 0, 0) + logRec;
+  const pct = Number(v.comisionPct) || 0;
+  const comision = Math.round(recaudadoTotal * pct / 100);
+  return { ventasTotal, recaudadoTotal, comision, cantidad: ventas.length };
+}
+function dashVendedorasCard() {
+  const l = vgList();
+  const act = l.filter(v => v.estado === 'activa').length;
+  const totV = l.reduce((s, v) => s + vgTotales(v).ventasTotal, 0);
+  const totC = l.reduce((s, v) => s + vgTotales(v).comision, 0);
+  return `<div class="stat-card dash-click" role="button" tabindex="0" onclick="goPage('vendedoras')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goPage('vendedoras')}">
+    <div class="stat-label">${ico('users', 15)}<span>Vendedoras GoMart</span></div>
+    <div class="stat-value" style="color:var(--blue-600)">${act}<span style="font-size:14px;color:var(--gray-400);font-weight:600"> / ${l.length}</span></div>
+    <div class="stat-sub">Ventas: ${fmtCOP(totV)} · Com.: ${fmtCOP(totC)}</div>
+    <div class="dash-ver">Gestionar vendedoras ›</div>
+  </div>`;
+}
+let vgFiltro = '';
+function renderVendedorasPage() {
+  const l = vgList();
+  const filt = vgFiltro ? l.filter(v => v.estado === vgFiltro) : l;
+  const act = l.filter(v => v.estado === 'activa').length;
+  const totMeta = l.reduce((s, v) => s + (Number(v.meta) || 0), 0);
+  const totVentas = l.reduce((s, v) => s + vgTotales(v).ventasTotal, 0);
+  const totRec = l.reduce((s, v) => s + vgTotales(v).recaudadoTotal, 0);
+  const totCom = l.reduce((s, v) => s + vgTotales(v).comision, 0);
+  document.getElementById('page-content').innerHTML = `
+    <div class="card so-card">
+      <div class="so-cab">
+        <div>
+          <div class="card-title" style="margin:0">👩‍💼 Gestión de Vendedoras GoMart <span class="plan-n">${l.length}</span></div>
+          <div class="so-sub">Control de equipo comercial: metas mensuales, ventas cerradas, recaudo, comisiones y negocios asignados.</div>
+        </div>
+        <div class="so-btns">
+          <button type="button" class="edit-btn" onclick="vgExportarCsv()">📥 Exportar CSV</button>
+          <button type="button" class="btn-add" onclick="vgForm('')">+ Nueva vendedora</button>
+        </div>
+      </div>
+      <div class="dash-resumen dash-resumen4">
+        <div><span>Activas / Total</span><b>${act} / ${l.length}</b></div>
+        <div><span>Meta grupal</span><b>${fmtCOP(totMeta)}</b></div>
+        <div><span>Ventas / Recaudado</span><b style="color:var(--green)">${fmtCOP(totVentas)} / ${fmtCOP(totRec)}</b></div>
+        <div><span>Comisiones calc.</span><b style="color:var(--blue-600)">${fmtCOP(totCom)}</b></div>
+      </div>
+      <div class="filter-bar">
+        <button type="button" class="filter-btn ${vgFiltro === '' ? 'active' : ''}" onclick="vgFiltro='';renderVendedorasPage()">Todas (${l.length})</button>
+        ${Object.keys(VG_ESTADOS).map(k => `<button type="button" class="filter-btn ${vgFiltro === k ? 'active' : ''}" onclick="vgFiltro='${k}';renderVendedorasPage()">${VG_ESTADOS[k].n} (${l.filter(v => v.estado === k).length})</button>`).join('')}
+      </div>
+    </div>
+    <div class="vg-grid">
+      ${filt.length ? filt.map(v => {
+        const st = VG_ESTADOS[v.estado] || VG_ESTADOS.activa;
+        const t = vgTotales(v), meta = Number(v.meta) || 0, av = meta ? Math.min(100, Math.round(t.ventasTotal / meta * 100)) : 0;
+        const wa = embWa(v.telefono);
+        const asigNeg = negList().filter(n => normTxt(n.vendedora) && normTxt(n.vendedora) === normTxt(v.nombre)).length;
+        return `<div class="vg-card">
+          <div class="tt-top">
+            <div class="tt-ic">${ico('users', 20)}</div>
+            <div class="tt-head">
+              <div class="tt-nom">${escHtml(v.nombre)}</div>
+              <div class="tt-desc">${escHtml([v.zona, v.documento].filter(Boolean).join(' · ') || 'Equipo GoMart')}</div>
+            </div>
+            <span class="tt-pill ${st.cls}">${st.n}</span>
+          </div>
+          <div class="tt-nums">
+            <div><span>Ventas</span><b>${fmtCOP(t.ventasTotal)}</b></div>
+            <div><span>Recaudado</span><b style="color:var(--green)">${fmtCOP(t.recaudadoTotal)}</b></div>
+            <div><span>Com. (${Number(v.comisionPct) || 0}%)</span><b style="color:var(--blue-600)">${fmtCOP(t.comision)}</b></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--gray-400);margin-bottom:3px"><span>Meta: ${fmtCOP(meta)}</span><b>${av}%</b></div>
+            <div class="pn-bar"><i style="width:${av}%"></i></div>
+          </div>
+          <div class="tt-foot">
+            <span>${t.cantidad} reg. · ${asigNeg} negocios${wa ? ` · <a class="pn-qlink" href="${embAttr(wa)}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>` : ''}</span>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="edit-btn" style="padding:4px 9px;font-size:12px" onclick="vgVentaAbrir('${embAttr(v.id)}')">+ Venta</button>
+              <button type="button" class="edit-btn" style="padding:4px 9px;font-size:12px" onclick="vgAbrir('${embAttr(v.id)}')">Detalle</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('') : '<div class="empty-panel" style="grid-column:1/-1">Aún no hay vendedoras registradas. Pulsa "+ Nueva vendedora".</div>'}
+    </div>`;
+}
+function vgForm(id) {
+  const v = id ? vgList().find(x => x.id === id) : null;
+  setModal(`<h3>${v ? 'Editar vendedora GoMart' : 'Nueva vendedora GoMart'}</h3>
+    <div class="emb-row">
+      <div class="modal-field"><label>Nombre completo *</label><input type="text" id="vgf-nom" value="${embAttr(v ? v.nombre : '')}" placeholder="Nombre de la vendedora" autocomplete="off"></div>
+      <div class="modal-field"><label>Estado</label><select id="vgf-est">${Object.keys(VG_ESTADOS).map(k => `<option value="${k}"${(v ? v.estado : 'activa') === k ? ' selected' : ''}>${VG_ESTADOS[k].n}</option>`).join('')}</select></div>
+    </div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Cédula / Documento</label><input type="text" id="vgf-doc" value="${embAttr(v ? v.documento || '' : '')}"></div>
+      <div class="modal-field"><label>Teléfono / WhatsApp</label><input type="text" id="vgf-tel" value="${embAttr(v ? v.telefono || '' : '')}" placeholder="3001234567"></div>
+    </div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Correo</label><input type="email" id="vgf-mail" value="${embAttr(v ? v.email || '' : '')}"></div>
+      <div class="modal-field"><label>Ciudad / Zona</label><input type="text" id="vgf-zona" value="${embAttr(v ? v.zona || '' : '')}" placeholder="Ej: Zona Norte"></div>
+    </div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Meta mensual (COP)</label><input type="text" id="vgf-meta" value="${v && v.meta ? Number(v.meta).toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+      <div class="modal-field"><label>% Comisión</label><input type="number" id="vgf-com" min="0" max="100" step="0.5" value="${v && v.comisionPct != null ? v.comisionPct : 10}"></div>
+    </div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Ventas base previas (COP)</label><input type="text" id="vgf-vb" value="${v && v.ventasBase ? Number(v.ventasBase).toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+      <div class="modal-field"><label>Recaudado base previo (COP)</label><input type="text" id="vgf-rb" value="${v && v.recaudadoBase ? Number(v.recaudadoBase).toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+    </div>
+    <div class="modal-field"><label>Notas</label><textarea id="vgf-not" rows="2">${escHtml(v ? v.notas || '' : '')}</textarea></div>
+    ${v ? `<button type="button" onclick="vgEliminar('${embAttr(v.id)}')" style="width:100%;padding:10px;background:#FEE2E2;color:var(--red);border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;margin-top:4px;">🗑 Eliminar vendedora</button>` : ''}
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-confirm" onclick="vgGuardar('${embAttr(v ? v.id : '')}')">Guardar</button>
+    </div>`, 580);
+  modalFijo(true);
+}
+function vgGuardar(id) {
+  const nombre = document.getElementById('vgf-nom').value.trim();
+  if (!nombre) { showToast('⚠️ Escribe el nombre de la vendedora'); return; }
+  const data = {
+    nombre,
+    estado: VG_ESTADOS[document.getElementById('vgf-est').value] ? document.getElementById('vgf-est').value : 'activa',
+    documento: document.getElementById('vgf-doc').value.trim(),
+    telefono: document.getElementById('vgf-tel').value.trim(),
+    email: document.getElementById('vgf-mail').value.trim(),
+    zona: document.getElementById('vgf-zona').value.trim(),
+    meta: parseCOP(document.getElementById('vgf-meta').value),
+    comisionPct: Math.max(0, Math.min(100, parseFloat(document.getElementById('vgf-com').value) || 0)),
+    ventasBase: parseCOP(document.getElementById('vgf-vb').value),
+    recaudadoBase: parseCOP(document.getElementById('vgf-rb').value),
+    notas: document.getElementById('vgf-not').value.trim()
+  };
+  if (id) {
+    const v = vgList().find(x => x.id === id);
+    if (v) Object.assign(v, data);
+  } else {
+    vgList().push(Object.assign({ id: embId('vg'), creada: embToday(), ventas: [] }, data));
+  }
+  saveLocal(); closeModal(); renderVendedorasPage();
+  showToast('💾 Vendedora guardada');
+}
+function vgEliminar(id) {
+  if (!confirm('¿Eliminar esta vendedora?')) return;
+  state.vendedorasGomart = vgList().filter(x => x.id !== id);
+  saveLocal(); closeModal(); renderVendedorasPage();
+  showToast('🗑 Vendedora eliminada');
+}
+function vgAbrir(id) {
+  const v = vgList().find(x => x.id === id); if (!v) return;
+  const t = vgTotales(v);
+  const ventas = (v.ventas || []).slice().sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || '')));
+  setModal(`<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
+      <h3 style="margin:0">${escHtml(v.nombre)}</h3>
+      <button type="button" class="edit-btn" onclick="vgForm('${embAttr(v.id)}')">✏️ Editar</button>
+    </div>
+    <div class="dash-resumen dash-resumen4">
+      <div><span>Ventas totales</span><b>${fmtCOP(t.ventasTotal)}</b></div>
+      <div><span>Recaudado</span><b style="color:var(--green)">${fmtCOP(t.recaudadoTotal)}</b></div>
+      <div><span>Comisión (${Number(v.comisionPct) || 0}%)</span><b style="color:var(--blue-600)">${fmtCOP(t.comision)}</b></div>
+      <div><span>Meta mensual</span><b>${fmtCOP(v.meta || 0)}</b></div>
+    </div>
+    <div class="pn-h">Historial de ventas (${ventas.length})</div>
+    ${ventas.length ? `<div class="so-scroll"><table class="so-tabla ls-tabla"><thead><tr><th>Fecha</th><th>Cliente / Negocio</th><th class="n">Valor venta</th><th class="n">Recaudado</th></tr></thead>
+      <tbody>${ventas.map(x => `<tr><td>${formatDate(x.fecha)}</td><td>${escHtml(x.cliente || '—')}</td><td class="n">${fmtCOP(x.monto)}</td><td class="n" style="color:var(--green)"><b>${fmtCOP(x.recaudado)}</b></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty-panel">Sin ventas registradas todavía.</div>'}
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cerrar</button>
+      <button class="btn-confirm" onclick="vgVentaAbrir('${embAttr(v.id)}')">+ Registrar venta</button>
+    </div>`, 660);
+}
+function vgVentaAbrir(id) {
+  const v = vgList().find(x => x.id === id); if (!v) return;
+  setModal(`<h3>+ Registrar venta · ${escHtml(v.nombre)}</h3>
+    <div class="modal-field"><label>Fecha</label><input type="date" id="vgv-f" value="${embToday()}"></div>
+    <div class="modal-field"><label>Cliente o Negocio</label><input type="text" id="vgv-c" placeholder="Nombre del comercio o cliente" autocomplete="off"></div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Valor de la venta (COP)</label><input type="text" id="vgv-m" placeholder="0" oninput="formatCOPInput(this)"></div>
+      <div class="modal-field"><label>Recaudado (COP)</label><input type="text" id="vgv-r" placeholder="0" oninput="formatCOPInput(this)"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="vgAbrir('${embAttr(v.id)}')">Cancelar</button>
+      <button class="btn-confirm" onclick="vgVentaGuardar('${embAttr(v.id)}')">Guardar venta</button>
+    </div>`, 460);
+  modalFijo(true);
+}
+function vgVentaGuardar(id) {
+  const v = vgList().find(x => x.id === id); if (!v) return;
+  const monto = parseCOP(document.getElementById('vgv-m').value);
+  const recaudado = parseCOP(document.getElementById('vgv-r').value);
+  if (!(monto > 0) && !(recaudado > 0)) { showToast('⚠️ Ingresa el valor de la venta o recaudo'); return; }
+  v.ventas.push({
+    id: embId('vv'),
+    fecha: document.getElementById('vgv-f').value || embToday(),
+    cliente: document.getElementById('vgv-c').value.trim(),
+    monto,
+    recaudado
+  });
+  saveLocal();
+  if (currentPage === 'vendedoras') renderVendedorasPage(); else if (currentPage === 'dashboard') renderDashboard();
+  showToast('💰 Venta registrada');
+  vgAbrir(id);
+}
+function vgExportarCsv() {
+  const filas = vgList().map(v => {
+    const t = vgTotales(v);
+    return [v.nombre, (VG_ESTADOS[v.estado] || {}).n || '', v.documento || '', v.telefono || '', v.zona || '', v.meta || 0, v.comisionPct || 0, t.ventasTotal, t.recaudadoTotal, t.comision];
+  });
+  extDescargarCsv(`vendedoras_gomart_${embToday()}.csv`, ['Nombre', 'Estado', 'Documento', 'Teléfono', 'Zona', 'Meta', '% Comisión', 'Ventas', 'Recaudado', 'Comisión'], filas);
+}
+
+// ── 5. CONTRATOS GOMART ──
+function cgList() { ensureDefaults(); return state.contratosGomart; }
+function cgEstadoReal(c) {
+  const raw = c && c.estado ? c.estado : 'vigente';
+  if (raw === 'borrador' || raw === 'renovado' || raw === 'cancelado') return raw;
+  const fv = c && c.vencimiento ? c.vencimiento : '';
+  if (!fv) return raw === 'vencido' ? 'vencido' : 'vigente';
+  const hoy = embToday(), f30 = fechaMasDias(30);
+  if (fv < hoy) return 'vencido';
+  if (fv <= f30) return 'por_vencer';
+  return 'vigente';
+}
+function dashContratosCard() {
+  const l = cgList();
+  const vig = l.filter(c => { const e = cgEstadoReal(c); return e === 'vigente' || e === 'por_vencer' || e === 'renovado'; }).length;
+  const pv = l.filter(c => cgEstadoReal(c) === 'por_vencer').length;
+  const ven = l.filter(c => cgEstadoReal(c) === 'vencido').length;
+  const val = l.reduce((s, c) => s + (Number(c.valor) || 0), 0);
+  return `<div class="stat-card dash-click" role="button" tabindex="0" onclick="goPage('contratos')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goPage('contratos')}">
+    <div class="stat-label">${ico('note', 15)}<span>Contratos GoMart</span></div>
+    <div class="stat-value" style="color:${ven ? 'var(--red)' : 'var(--blue-600)'}">${vig}<span style="font-size:14px;color:var(--gray-400);font-weight:600"> / ${l.length}</span></div>
+    <div class="stat-sub">${fmtCOP(val)} · ${pv} por vencer · ${ven} venc.</div>
+    <div class="dash-ver">Abrir contratos ›</div>
+  </div>`;
+}
+let cgF = { q: '', est: '' };
+function renderContratosPage() {
+  const l = cgList();
+  const q = normTxt(cgF.q);
+  const filt = l.filter(c => {
+    const er = cgEstadoReal(c);
+    if (cgF.est && er !== cgF.est) return false;
+    if (q && normTxt([c.cod, c.cliente, c.titulo, c.vendedora, (CG_ESTADOS[er] || {}).n].join(' ')).indexOf(q) < 0) return false;
+    return true;
+  }).sort((a, b) => String(a.vencimiento || '9999').localeCompare(String(b.vencimiento || '9999')));
+  const vig = l.filter(c => { const e = cgEstadoReal(c); return e === 'vigente' || e === 'por_vencer' || e === 'renovado'; }).length;
+  const pv = l.filter(c => cgEstadoReal(c) === 'por_vencer').length;
+  const ven = l.filter(c => cgEstadoReal(c) === 'vencido').length;
+  const totVal = l.reduce((s, c) => s + (Number(c.valor) || 0), 0);
+  const totRec = l.reduce((s, c) => s + (Number(c.recaudado) || 0), 0);
+  document.getElementById('page-content').innerHTML = `
+    <div class="card so-card">
+      <div class="so-cab">
+        <div>
+          <div class="card-title" style="margin:0">📄 Contratos GoMart <span class="plan-n">${l.length}</span></div>
+          <div class="so-sub">Gestión de contratos comerciales: cliente o negocio, vendedora, valor, recaudo, vigencia y alertas de vencimiento.</div>
+        </div>
+        <div class="so-btns">
+          <button type="button" class="edit-btn" onclick="cgExportarCsv()">📥 Exportar CSV</button>
+          <button type="button" class="btn-add" onclick="cgForm('')">+ Nuevo contrato</button>
+        </div>
+      </div>
+      <div class="dash-resumen dash-resumen4">
+        <div><span>Vigentes / Total</span><b>${vig} / ${l.length}</b></div>
+        <div><span>Alertas vencimiento</span><b style="color:${ven ? 'var(--red)' : 'var(--orange)'}">${ven} venc. · ${pv} próx.</b></div>
+        <div><span>Valor contratado</span><b style="color:var(--blue-600)">${fmtCOP(totVal)}</b></div>
+        <div><span>Recaudado</span><b style="color:var(--green)">${fmtCOP(totRec)}</b></div>
+      </div>
+      <div class="so-filtros">
+        <input type="text" placeholder="Buscar por código, cliente, plan o vendedora…" value="${embAttr(cgF.q)}" oninput="cgF.q=this.value;renderContratosPage()">
+        <select onchange="cgF.est=this.value;renderContratosPage()">
+          <option value="">Todos los estados</option>
+          ${Object.keys(CG_ESTADOS).map(k => `<option value="${k}"${cgF.est === k ? ' selected' : ''}>${CG_ESTADOS[k].n}</option>`).join('')}
+        </select>
+      </div>
+      ${filt.length ? `<div class="so-scroll"><table class="so-tabla ls-tabla">
+        <thead><tr><th>Código</th><th>Cliente / Negocio</th><th>Plan / Servicio</th><th>Vendedora</th><th class="n">Valor</th><th class="n">Recaudado</th><th>Inicio</th><th>Vencimiento</th><th>Estado</th><th></th></tr></thead>
+        <tbody>${filt.map(c => {
+          const er = cgEstadoReal(c), st = CG_ESTADOS[er] || CG_ESTADOS.vigente;
+          const u = c.url ? embUrlSegura(c.url) : '';
+          return `<tr>
+            <td><span class="neg-num">${escHtml(c.cod || 'CG')}</span></td>
+            <td class="ls-nom"><b>${escHtml(c.cliente || '—')}</b></td>
+            <td class="ls-nom">${escHtml(c.titulo || '—')}${u ? ` <a class="pn-qlink" href="${embAttr(u)}" target="_blank" rel="noopener noreferrer">📎 Doc</a>` : ''}</td>
+            <td>${escHtml(c.vendedora || '—')}</td>
+            <td class="n"><b>${fmtCOP(c.valor || 0)}</b></td>
+            <td class="n" style="color:var(--green)"><b>${fmtCOP(c.recaudado || 0)}</b></td>
+            <td>${c.inicio ? formatDate(c.inicio) : '—'}</td>
+            <td style="${er === 'vencido' ? 'color:var(--red);font-weight:700' : er === 'por_vencer' ? 'color:var(--orange);font-weight:700' : ''}">${c.vencimiento ? formatDate(c.vencimiento) : '—'}</td>
+            <td><span class="tt-pill ${st.cls}">${st.n}</span></td>
+            <td class="so-ac">
+              <button type="button" class="dt-btn" title="Registrar pago" onclick="cgPagoAbrir('${embAttr(c.id)}')">💰</button>
+              <button type="button" class="dt-btn" title="Editar" onclick="cgForm('${embAttr(c.id)}')">✏️</button>
+            </td>
+          </tr>`;
+        }).join('')}</tbody>
+      </table></div>` : '<div class="empty-panel">Aún no hay contratos GoMart. Pulsa "+ Nuevo contrato" para crear el primero.</div>'}
+    </div>`;
+}
+function cgForm(id) {
+  const c = id ? cgList().find(x => x.id === id) : null;
+  const negOpts = negList().filter(n => (n.nombre || '').trim()).map(n => `<option value="${embAttr(n.nombre)}">`).join('');
+  const vendOpts = vgList().map(v => `<option value="${embAttr(v.nombre)}">`).join('');
+  const proxCod = 'CG-' + String(cgList().length + 1).padStart(3, '0');
+  setModal(`<h3>${c ? 'Editar contrato GoMart' : 'Nuevo contrato GoMart'}</h3>
+    <div class="emb-row">
+      <div class="modal-field"><label>Código contrato</label><input type="text" id="cgf-cod" value="${embAttr(c ? c.cod || '' : proxCod)}" placeholder="CG-001"></div>
+      <div class="modal-field"><label>Estado</label><select id="cgf-est">${['vigente', 'borrador', 'renovado', 'cancelado'].map(k => `<option value="${k}"${(c ? (c.estado === 'por_vencer' || c.estado === 'vencido' ? 'vigente' : c.estado) : 'vigente') === k ? ' selected' : ''}>${CG_ESTADOS[k].n}</option>`).join('')}</select></div>
+    </div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Cliente / Negocio *</label><input type="text" id="cgf-cli" list="cg-clis" value="${embAttr(c ? c.cliente || '' : '')}" placeholder="Nombre del comercio o cliente"><datalist id="cg-clis">${negOpts}</datalist></div>
+      <div class="modal-field"><label>Vendedora responsable</label><input type="text" id="cgf-ven" list="cg-vends" value="${embAttr(c ? c.vendedora || '' : '')}" placeholder="Nombre de vendedora"><datalist id="cg-vends">${vendOpts}</datalist></div>
+    </div>
+    <div class="modal-field"><label>Plan / Servicio contratado</label><input type="text" id="cgf-tit" value="${embAttr(c ? c.titulo || '' : '')}" placeholder="Ej: Plan GoMart Anual + Pauta Revista"></div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Valor del contrato (COP)</label><input type="text" id="cgf-val" value="${c && c.valor ? Number(c.valor).toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+      <div class="modal-field"><label>Recaudado (COP)</label><input type="text" id="cgf-rec" value="${c && c.recaudado ? Number(c.recaudado).toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+    </div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Fecha de inicio</label><input type="date" id="cgf-ini" value="${embAttr(c ? c.inicio || embToday() : embToday())}"></div>
+      <div class="modal-field"><label>Fecha de vencimiento</label><input type="date" id="cgf-fv" value="${embAttr(c ? c.vencimiento || '' : '')}"></div>
+    </div>
+    <div class="modal-field"><label>Enlace del contrato (Drive / PDF)</label><input type="url" id="cgf-url" value="${embAttr(c ? c.url || '' : '')}" placeholder="https://drive.google.com/…"></div>
+    <div class="modal-field"><label>Cláusulas / Notas</label><textarea id="cgf-not" rows="3">${escHtml(c ? c.notas || '' : '')}</textarea></div>
+    ${c ? `<button type="button" onclick="cgEliminar('${embAttr(c.id)}')" style="width:100%;padding:10px;background:#FEE2E2;color:var(--red);border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;margin-top:4px;">🗑 Eliminar contrato</button>` : ''}
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-confirm" onclick="cgGuardar('${embAttr(c ? c.id : '')}')">Guardar</button>
+    </div>`, 600);
+  modalFijo(true);
+}
+function cgGuardar(id) {
+  const cliente = document.getElementById('cgf-cli').value.trim();
+  if (!cliente) { showToast('⚠️ Escribe el cliente o negocio del contrato'); return; }
+  let url = document.getElementById('cgf-url').value.trim();
+  if (url) {
+    if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+    const ok = embUrlSegura(url);
+    if (!ok) { showToast('⚠️ El enlace del contrato no es válido'); return; }
+    url = ok;
+  }
+  const data = {
+    cod: document.getElementById('cgf-cod').value.trim() || ('CG-' + String(cgList().length + 1).padStart(3, '0')),
+    estado: document.getElementById('cgf-est').value || 'vigente',
+    cliente,
+    vendedora: document.getElementById('cgf-ven').value.trim(),
+    titulo: document.getElementById('cgf-tit').value.trim(),
+    valor: parseCOP(document.getElementById('cgf-val').value),
+    recaudado: parseCOP(document.getElementById('cgf-rec').value),
+    inicio: document.getElementById('cgf-ini').value,
+    vencimiento: document.getElementById('cgf-fv').value,
+    url,
+    notas: document.getElementById('cgf-not').value.trim()
+  };
+  if (id) {
+    const c = cgList().find(x => x.id === id);
+    if (c) Object.assign(c, data);
+  } else {
+    cgList().push(Object.assign({ id: embId('cg') }, data));
+  }
+  saveLocal(); closeModal(); renderContratosPage();
+  showToast('💾 Contrato guardado');
+}
+function cgEliminar(id) {
+  if (!confirm('¿Eliminar este contrato?')) return;
+  state.contratosGomart = cgList().filter(x => x.id !== id);
+  saveLocal(); closeModal(); renderContratosPage();
+  showToast('🗑 Contrato eliminado');
+}
+function cgPagoAbrir(id) {
+  const c = cgList().find(x => x.id === id); if (!c) return;
+  const saldo = Math.max(0, (Number(c.valor) || 0) - (Number(c.recaudado) || 0));
+  setModal(`<h3>💰 Registrar pago · ${escHtml(c.cod || '')} ${escHtml(c.cliente || '')}</h3>
+    <div class="dash-resumen">
+      <div><span>Valor contrato</span><b>${fmtCOP(c.valor || 0)}</b></div>
+      <div><span>Ya recaudado</span><b style="color:var(--green)">${fmtCOP(c.recaudado || 0)}</b></div>
+      <div><span>Saldo pendiente</span><b>${fmtCOP(saldo)}</b></div>
+    </div>
+    <div class="modal-field"><label>Monto del abono / pago (COP)</label><input type="text" id="cgp-m" value="${saldo ? saldo.toLocaleString('es-CO') : ''}" placeholder="0" oninput="formatCOPInput(this)"></div>
+    <div class="modal-field"><label>Fecha</label><input type="date" id="cgp-f" value="${embToday()}"></div>
+    <label class="rt-fila"><input type="checkbox" id="cgp-ing" checked><span>Registrar también en Ingresos del negocio</span></label>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-confirm" onclick="cgPagoGuardar('${embAttr(c.id)}')">Registrar pago</button>
+    </div>`, 480);
+  modalFijo(true);
+}
+function cgPagoGuardar(id) {
+  const c = cgList().find(x => x.id === id); if (!c) return;
+  const monto = parseCOP(document.getElementById('cgp-m').value);
+  if (!(monto > 0)) { showToast('⚠️ Ingresa un monto mayor que cero'); return; }
+  c.recaudado = (Number(c.recaudado) || 0) + monto;
+  if (document.getElementById('cgp-ing').checked) {
+    ingList().push({
+      id: embId('g'),
+      fecha: document.getElementById('cgp-f').value || embToday(),
+      pid: '',
+      concepto: `Contrato ${c.cod || 'GoMart'} · ${c.cliente || ''}`.trim(),
+      monto
+    });
+  }
+  saveLocal(); closeModal(); renderContratosPage();
+  showToast('💰 Pago registrado');
+}
+function cgExportarCsv() {
+  const filas = cgList().map(c => {
+    const er = cgEstadoReal(c);
+    return [c.cod || '', c.cliente || '', c.titulo || '', c.vendedora || '', c.valor || 0, c.recaudado || 0, Math.max(0, (Number(c.valor) || 0) - (Number(c.recaudado) || 0)), c.inicio || '', c.vencimiento || '', (CG_ESTADOS[er] || {}).n || '', c.url || ''];
+  });
+  extDescargarCsv(`contratos_gomart_${embToday()}.csv`, ['Código', 'Cliente', 'Plan/Servicio', 'Vendedora', 'Valor', 'Recaudado', 'Saldo', 'Inicio', 'Vencimiento', 'Estado', 'Enlace'], filas);
+}
 
 </script>
 </body>
