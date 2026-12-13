@@ -119,6 +119,15 @@ body.auth-on .ob-salir { display:block; }
 .prog-bar { height: 6px; background: rgba(255,255,255,0.15); border-radius: 4px; overflow: hidden; }
 .prog-fill { height: 100%; background: var(--gold); border-radius: 4px; transition: width .5s ease; }
 .sidebar-nav { flex: 1; padding: 12px 0; }
+.neg-acc { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 12px; }
+.pg-row { display:flex; align-items:center; gap:10px; padding:9px 2px; border-bottom:1px solid var(--gray-200); font-size:13.5px; }
+.pg-row .pg-f { flex:0 0 96px; color:var(--gray-500); }
+.pg-row .pg-c { flex:1; min-width:0; overflow-wrap:anywhere; }
+.pg-row .pg-m { color:var(--green); white-space:nowrap; }
+.pg-row .pn-x { flex:0 0 auto; }
+.pg-prev { opacity:.75; font-style:italic; }
+.nav-fold { display:flex; align-items:center; justify-content:space-between; cursor:pointer; }
+.nav-fold:hover { color: rgba(255,255,255,0.7); }
 .nav-section { padding: 8px 20px 4px; font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 1px; }
 .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 20px; cursor: pointer; transition: background .2s; font-size: 14px; color: rgba(255,255,255,0.8); position: relative; }
 .nav-item:hover { background: rgba(255,255,255,0.08); }
@@ -1025,7 +1034,7 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
 .pn-aviso { background:#FEF2F2; color:#991B1B; border-radius:8px; padding:8px 12px; font-size:13px; margin-bottom:10px; }
 .pn-cols { display:grid; grid-template-columns:1fr 1fr; gap:18px; } @media (max-width:760px) { .pn-cols { grid-template-columns:1fr; } }
 .pn-h { font-size:13px; font-weight:800; margin:12px 0 6px; text-transform:uppercase; letter-spacing:.03em; color:var(--gray-500); }
-.pn-t, .pn-e { display:flex; align-items:center; gap:8px; padding:5px 0; border-bottom:1px dashed var(--gray-200); font-size:14px; } .pn-tx { flex:1; } .pn-t.hecha .pn-tx { text-decoration:line-through; color:var(--gray-400); } .pn-t small { color:var(--gray-500); }
+.pn-t, .pn-e { display:flex; align-items:center; gap:8px; padding:5px 0; border-bottom:1px dashed var(--gray-200); font-size:14px; } .pn-tx { flex:1; } .pn-t.hecha .pn-tx { text-decoration:line-through; color:var(--gray-400); } .pn-t small { color:var(--gray-500); } .pn-sub { font-size:12px; font-weight:700; color:var(--gray-500); text-transform:uppercase; letter-spacing:.04em; margin:10px 0 2px; } .pn-t .sit { flex:0 0 auto; } .pn-cierre { color:var(--green) !important; }
 .pn-e a { flex:1; color:var(--blue-700); overflow-wrap:anywhere; } .pn-b { font-size:13px; padding:4px 0; border-bottom:1px dashed var(--gray-200); } .pn-b span { color:var(--gray-400); font-size:12px; margin-right:4px; }
 .pn-x { border:none; background:transparent; color:var(--gray-400); font-size:18px; cursor:pointer; line-height:1; padding:0 4px; } .pn-x:hover { color:var(--red,#DC2626); }
 .pn-form { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; } .pn-form input[type=text] { flex:1; min-width:140px; } .pn-form input { padding:8px 10px; border:1px solid var(--gray-200); border-radius:8px; font-family:inherit; font-size:14px; }
@@ -1292,6 +1301,19 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
       <div class="nav-item" onclick="goPage('contratos')" id="nav-contratos"><span class="ni" data-i="note"></span><span class="nn">Contratos GoMart</span></div>
       <div class="nav-section">Módulos</div>
       <div id="sb-modules"></div>
+      <div class="nav-section nav-fold" id="fin-head" onclick="finToggle()"><span>Finanzas y más</span><span id="fin-ar">▸</span></div>
+      <div id="fin-box" style="display:none">
+        <div class="nav-item" onclick="closeSidebar();dashAbrir('ing')"><span class="ni" data-i="coin"></span><span class="nn">Ingresos del mes</span></div>
+        <div class="nav-item" onclick="closeSidebar();dashAbrir('cob')"><span class="ni" data-i="check"></span><span class="nn">Cobros del mes</span></div>
+        <div class="nav-item" onclick="closeSidebar();dashAbrir('cap')"><span class="ni" data-i="bank"></span><span class="nn">Capital requerido</span></div>
+        <div class="nav-item" onclick="closeSidebar();dashAbrir('meta')"><span class="ni" data-i="target"></span><span class="nn">Meta total</span></div>
+        <div class="nav-item" onclick="closeSidebar();dashAbrir('asig')"><span class="ni" data-i="chart"></span><span class="nn">Asignado</span></div>
+        <div class="nav-item" onclick="closeSidebar();dashAbrir('pron')"><span class="ni" data-i="target"></span><span class="nn">Pronóstico mensual</span></div>
+        <div class="nav-item" onclick="closeSidebar();dashAbrir('evo')"><span class="ni" data-i="chart"></span><span class="nn">Evolución</span></div>
+        <div class="nav-item" onclick="closeSidebar();dashAbrir('ali')"><span class="ni" data-i="users"></span><span class="nn">Aliados</span></div>
+        <div class="nav-item" onclick="closeSidebar();dashAbrir('seg')"><span class="ni" data-i="funnel"></span><span class="nn">Seguimiento del Embudo</span></div>
+        <div class="nav-item" onclick="closeSidebar();dashAbrir('cump')"><span class="ni" data-i="check"></span><span class="nn">Tareas cumplidas</span></div>
+      </div>
       <div class="nav-section">Gestión</div>
       <div class="nav-item" onclick="goPage('checklist')" id="nav-checklist"><span class="ni" data-i="list"></span><span class="nn">Checklist Maestro</span> <span class="badge" id="badge-checklist" style="display:none">0</span></div>
       <div class="nav-item" onclick="goPage('notas')" id="nav-notas"><span class="ni" data-i="note"></span><span class="nn">Notas</span></div>
@@ -1303,7 +1325,7 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
       <div class="nav-item" onclick="toggleDark()" id="nav-dark"><span class="ni" data-i="moon"></span><span class="nn">Modo Oscuro</span></div>
       <div class="nav-item" onclick="authSalir()" id="nav-salir" style="display:none"><span class="ni" data-i="exit"></span><span class="nn">Cerrar sesión</span></div>
       <div class="nav-item" onclick="goPage('config')" id="nav-config"><span class="ni" data-i="gear"></span><span class="nn">Configuración</span></div>
-      <div class="build-tag" title="Versión de Atocha cargada en este momento"><b class="build-ed">GOOGLE</b> · Versión 12-dic · tareas Open / Closed · etiqueta PERSONAL / GOOGLE</div>
+      <div class="build-tag" title="Versión de Atocha cargada en este momento"><b class="build-ed">GOOGLE</b> · Versión 12-dic · tareas con historial Open/Closed · notas con guardado · clientes VIP · panel y pagos por negocio</div>
     </div>
   </nav>
 
@@ -1734,7 +1756,7 @@ function modsPorNumero() {
 }
 function modTxt(m) { return m ? (m.cod ? m.cod + ' · ' : '') + (m.name || '') : ''; }
 function modChip(m) { return m && m.cod ? '<span class="mcod">' + escHtml(m.cod) + '</span>' : ''; }
-function modPorId(id) { return id ? (state.modules || []).find(x => x.id === id) : null; }
+function modPorId(id) { if (id && String(id).indexOf('neg_') === 0) { const x = negComoModulo(id); if (x) return x; } return id ? (state.modules || []).find(x => x.id === id) : null; }
 function modIco(m, size) { return ico(iconoClave(m && m.icon, m && m.name), size); }
 function pintarIconos() {
   document.querySelectorAll('[data-i]').forEach(el => { if (!el.dataset.ok) { el.innerHTML = ico(el.dataset.i, +el.dataset.z || 18); el.dataset.ok = '1'; } });
@@ -1817,7 +1839,8 @@ function saveLocal(sinMarcar) {
   try { tkAsignarNumeros(); } catch (e) { /* la numeración no debe impedir guardar */ }
   if (profilesData.activeId) {
     profilesData.profiles[profilesData.activeId] = state;
-    localStorage.setItem(('atocha_profiles_v1' + lsSufijo()), JSON.stringify(profilesData));
+    try { localStorage.setItem(('atocha_profiles_v1' + lsSufijo()), JSON.stringify(profilesData)); }
+    catch (e) { showToast('⚠️ NO se pudo guardar: el navegador se quedó sin espacio. Exporta un respaldo ya.'); alert('⚠️ Atocha NO pudo guardar en este navegador (sin espacio). Exporta un respaldo ahora (Exportar todo) y libera espacio.'); return; }
   }
   showToast('💾 Guardado');
 }
@@ -2119,8 +2142,22 @@ function startNewBusiness() {
 // ═══════════════════════════════════════════
 //  SIDEBAR
 // ═══════════════════════════════════════════
+function finRestaurar() {
+  let ab = false;
+  try { ab = localStorage.getItem('atocha_sb_fin') === '1'; } catch (e) {}
+  const b = document.getElementById('fin-box'), a = document.getElementById('fin-ar');
+  if (b) b.style.display = ab ? 'block' : 'none';
+  if (a) a.textContent = ab ? '▾' : '▸';
+}
+function finToggle() {
+  const b = document.getElementById('fin-box'); if (!b) return;
+  const ab = b.style.display === 'none';
+  try { localStorage.setItem('atocha_sb_fin', ab ? '1' : '0'); } catch (e) {}
+  finRestaurar();
+}
 function renderSidebar() {
   pintarIconos();
+  finRestaurar();
   document.getElementById('sb-company').textContent = state.company;
   const assigned = totalAsignado();
   const pct = state.metaTotal ? Math.round(assigned / state.metaTotal * 100) : 0;
@@ -2397,7 +2434,7 @@ function calVistaHtml() {
       const f = calSuma(lun, i), l = todas.filter(t => calGrupo(calModo, t, f)), rd = rtDelDia(f);
       return `<div class="cal-sd${f === hoy ? ' hoy' : ''}${f === calDia ? ' sel' : ''}" onclick="calSel('${f}')"><div class="cal-sh"><small>${RT_C[fechaLocal(f).getDay()]}</small><b>${fechaLocal(f).getDate()}</b></div>
         ${rd.length ? `<div class="cal-rt">🔁 ${rd.filter(r => rtHecha(r, f)).length}/${rd.length}</div>` : ''}
-        ${l.slice(0, 6).map(t => `<div class="cal-it${t.done ? ' ok' : ''}">${t.num ? escHtml(t.num.slice(-5)) + ' ' : ''}${t.name}</div>`).join('') || '<div class="cal-vac">—</div>'}${l.length > 6 ? `<div class="cal-vac">+${l.length - 6} más</div>` : ''}</div>`; }).join('')}</div></div>`;
+        ${l.slice(0, 6).map(t => `<div class="cal-it${t.done ? ' ok' : ''}">${t.num ? escHtml(t.num.slice(-5)) + ' ' : ''}${escHtml(t.name)}</div>`).join('') || '<div class="cal-vac">—</div>'}${l.length > 6 ? `<div class="cal-vac">+${l.length - 6} más</div>` : ''}</div>`; }).join('')}</div></div>`;
   }
   const p = fechaLocal(calMes), prim = new Date(p.getFullYear(), p.getMonth(), 1), ult = new Date(p.getFullYear(), p.getMonth() + 1, 0);
   const ini = new Date(prim); ini.setDate(1 - ((prim.getDay() + 6) % 7));
@@ -2598,6 +2635,7 @@ function goPage(page) {
   else if (page === 'embudo') renderEmbudo();
   else if (page === 'tablero') renderTablero();
   else if (page === 'tarjetas') renderTarjetasTrabajo();
+  else if (page === 'negpanel') renderNegPanelPage();
   else if (page === 'gohotels') renderGoHotelsPage();
   else if (page === 'negocios') renderNegociosPage();
   else if (page === 'vendedoras') renderVendedorasPage();
@@ -2613,6 +2651,7 @@ function goPage(page) {
 }
 
 function getPageTitle(page) {
+  if (page === 'negpanel') { const nn = (state.negocios200 || []).find(x => x && x.num === negPanelNum); return 'Panel de trabajo · ' + (nn ? negNombre(nn) : 'Negocio'); }
   if (page === 'dashboard') return 'Dashboard';
   if (page === 'checklist') return 'Checklist Maestro';
   if (page === 'notas') return 'Notas';
@@ -2702,29 +2741,13 @@ function renderDashboard() {
       <div class="dash-ver">Abrir embudo ›</div>
     </div>`;
   const cards = [
-    dashConsolidadoCard(),
-    dashNegociosCard(),
-    dashVendedorasCard(),
-    dashContratosCard(),
-    dashTarjetasCard(),
     tarjeta('hoy', '📅 Tareas de hoy', paraHoy.length, overdue.length + ' vencidas · ' + hechasHoy.length + ' cumplidas hoy', 'var(--blue-600)'),
     (() => { const rd = rtDelDia(hoyS), rh = rd.filter(r => rtHecha(r, hoyS)).length; return tarjeta('rut', '🔁 Rutinas de hoy', rd.length ? rh + '/' + rd.length : '—', rd.length ? (rh === rd.length ? '¡Todas marcadas!' : (rd.length - rh) + ' sin marcar') : (rtList().length ? 'Hoy no toca ninguna' : 'Crea tu primera rutina'), rd.length && rh === rd.length ? '#059669' : 'var(--blue-600)'); })(),
-    tarjeta('pend', 'Tareas pendientes', all.filter(t=>!t.done).length, soon.length + ' por vencer esta semana', 'var(--orange)'),
     tarjeta('venc', '🔴 Tareas vencidas', overdue.length, overdue.length ? 'requieren atención' : 'todo al día', overdue.length ? 'var(--red)' : ''),
-    tarjeta('cump', '✅ Tareas cumplidas', done.length, 'de ' + all.length + ' en total', 'var(--green)'),
-    tarjeta('meta', 'Meta Total', fmtCOP(state.metaTotal), 'Ingresos y ventas', '', true),
-    tarjeta('asig', 'Asignado', fmtCOP(assigned), pct + '% de la meta · solo ingresos', 'var(--blue-600)', true),
-    tarjeta('ing', '💰 Ingresos del mes', fmtCOP(ingSuma(ingMesAct)), 'Hoy: ' + fmtCOP(ingHoyN) + ' · ' + ingMesAct.length + (ingMesAct.length === 1 ? ' registro' : ' registros'), 'var(--green)', true),
-    totalCapital() ? tarjeta('cap', '🏦 Capital requerido', fmtCOP(totalCapital()), 'Aportado: ' + fmtCOP(capitalAportado('activo')) + ' (' + Math.round(capitalAportado('activo') / totalCapital() * 100) + '%)', 'var(--orange)', true) : '',
-    tarjeta('proy', 'Proyectos', state.modules.length, state.modules.filter(m=>m.status==='marcha').length + ' en marcha', ''),
-    tarjeta('ali', '🤝 Aliados', aliList().length, aliList().length ? ['partner','socio','inversor'].map(k => aliList().filter(a => a.tipo === k).length + ' ' + ALI_TIPOS[k].pl).join(' · ') : 'Agrega el primero', ''),
-    cardEmb,
-    tarjeta('chk', '☑️ Checklist', all.length, all.filter(t=>!t.done).length + ' pendientes · ' + done.length + ' cumplidas', ''),
-    (() => { const sg = embSeguimiento(); const n1 = sg.filter(x => x.al.nivel).length, n2 = sg.filter(x => x.sin).length;
-      return tarjeta('seg', 'Seguimiento del Embudo', sg.length, sg.length ? n1 + ' sin novedad · ' + n2 + ' sin próxima acción' : 'todo al día', sg.length ? 'var(--orange)' : 'var(--green)'); })(),
-    (() => { const pr = embPronostico(); return tarjeta('pron', 'Pronóstico mensual', fmtCOP(pr.total), 'ya cobras ' + fmtCOP(pr.activo) + ' · embudo ' + fmtCOP(pr.pipe), 'var(--blue-600)', true); })(),
-    (() => { const cr = cobResumen(ingMesActual()); return tarjeta('cob', 'Cobros del mes', cr.cl.length ? cr.pag.length + ' de ' + cr.cl.length : '0', cr.cl.length ? 'cobrado ' + fmtCOP(cr.cob) + ' de ' + fmtCOP(cr.esp) : 'aún no hay clientes activos', cr.cl.length && cr.pag.length === cr.cl.length ? 'var(--green)' : ''); })(),
-    tarjeta('evo', 'Evolución', 'Gráficas', 'ingresos, embudo y tareas', '', true)
+    tarjeta('pend', 'Tareas pendientes', all.filter(t=>!t.done).length, soon.length + ' por vencer esta semana', 'var(--orange)'),
+    dashConsolidadoCard(),
+    dashNegociosCard(),
+    dashVendedorasCard()
   ].filter(Boolean);
   const paginas = [];
   for (let i = 0; i < cards.length; i += 4) paginas.push(cards.slice(i, i + 4));
@@ -2739,11 +2762,8 @@ function renderDashboard() {
     <button type="button" class="dash-flecha" id="dash-der" onclick="dashDesliza(1)" aria-label="Bloque siguiente">›</button>
   </div>`;
 
-  html += `<div class="card" id="rt-dash" style="margin-top:14px">${rtDashInner()}</div>`;
-  html += dashTarjetasSectionHtml();
-  html += dashTop12NegociosSectionHtml();
-  // Modules grid
-  html += `<div class="section-header">
+  // Módulos del Ecosistema
+  html += `<div class="section-header" style="margin-top:18px">
     <div class="section-title">Módulos del Ecosistema</div>
     <button class="add-module-btn" onclick="aliElegirTipo()">+ Nuevo</button>
   </div>
@@ -2752,11 +2772,8 @@ function renderDashboard() {
     ${state.modules.length === 0 ? `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--gray-400);">Agrega tu primer proyecto →</div>` : ''}
   </div>`;
 
-  // Debajo de los módulos: lo que viene
-  html += `<div class="task-panels" style="margin-top:24px;">
-    ${taskPanel('Por vencer (7 días)', 'var(--gold)', soon, false)}
-    ${taskPanel('Próximas (30 días)', 'var(--blue-500)', upcoming, false)}
-  </div>`;
+  // Al final: clientes VIP (los que marcas con ★ en NEGOCIOS)
+  html += dashTop12NegociosSectionHtml();
 
   document.getElementById('page-content').innerHTML = html;
   dashCarruselInit();
@@ -2834,7 +2851,7 @@ function taskPanel(title, color, tasks, isOverdue = false, isDone = false) {
     ${tasks.length === 0 ? `<div class="empty-panel">Sin tareas</div>` :
       tasks.slice(0,5).map(t => `
         <div class="task-item">
-          <div class="ti-name">${t.name}</div>
+          <div class="ti-name">${escHtml(t.name)}</div>
           <div class="ti-meta">${t.projectName}${t.date ? ' · ' + formatDate(t.date) : ''}${isDone && t.doneDate ? ' · ✅ ' + formatDate(t.doneDate) : ''}</div>
         </div>`).join('') +
       (tasks.length > 5 ? `<div style="text-align:center;font-size:12px;color:var(--gray-400);margin-top:6px;">+${tasks.length-5} más</div>` : '')
@@ -3120,7 +3137,7 @@ function tkFila(ctx, t, n, hoy, o) {
   return `<div class="task-item dt-item${t.done ? ' dt-hecha' : ''}">
     <div class="dt-fila">
       <div class="dt-main"${nav}>
-        <div class="ti-name">${t.tipo && CR_TIPOS[t.tipo] ? `<span class="tp-chip">${CR_TIPOS[t.tipo]}</span> ` : ''}${t.hora ? `<span class="tp-hora">${escHtml(t.hora)}</span> ` : ''}${t.name}</div>
+        <div class="ti-name">${t.tipo && CR_TIPOS[t.tipo] ? `<span class="tp-chip">${CR_TIPOS[t.tipo]}</span> ` : ''}${t.hora ? `<span class="tp-hora">${escHtml(t.hora)}</span> ` : ''}${escHtml(t.name)}</div>
         <div class="ti-meta">${tkNumChip(t, ctx === 'ficha')}${o.sit ? tkEstadoChip(t, o.sit) + ' ' : ''}${o.sinOrigen ? (t.date ? (venc ? '<span style="color:var(--red);font-weight:700">' + formatDate(t.date) + ' (vencida)</span>' : formatDate(t.date)) : 'sin fecha') : meta}${o.prio && t.priority ? ' · <span class="task-priority p-' + t.priority + '">' + t.priority + '</span>' : ''}${o.sinOrigen && t.done && t.doneDate ? ' · ✅ ' + formatDate(t.doneDate) : ''}${o.sinOrigen ? repTag(t) : ''}</div>
       </div>
       <div class="dt-acts">
@@ -4228,13 +4245,13 @@ function pnBytes(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : M
 function pnRefrescar(mid, irArriba) {
   const pc = document.getElementById('page-content');
   const y = irArriba ? 0 : window.scrollY, sy = irArriba ? 0 : (pc ? pc.scrollTop : 0);
-  if (currentPage === 'mod_' + mid) renderModule(mid); else if (currentPage === 'tablero') renderTablero();
+  if (currentPage === 'mod_' + mid) renderModule(mid); else if (currentPage === 'negpanel') renderNegPanelPage(); else if (currentPage === 'tablero') renderTablero();
   window.scrollTo(0, y); if (pc) pc.scrollTop = sy;
 }
 function pnHtml(m) {
   const mid = embAttr(m.id), p = pnDe(m), otros = Object.keys((profilesData && profilesData.profiles) || {}).length > 1;
   const origen = (m.origenNombre ? `<span class="pn-tag">📥 Viene de ${escHtml(m.origenNombre)}</span>` : '') + (m.pasoA ? `<span class="pn-tag">➡️ Pasó a ${escHtml(m.pasoA.nombre)}</span>` : '');
-  const btns = `<button type="button" class="edit-btn" onclick="pnElegir('${mid}')">⚙️ Áreas</button>${(!p || p.plantilla !== 'hotel') ? `<button type="button" class="edit-btn" onclick="pnAplicarHotel('${mid}')">🏨 8 áreas Hotel</button>` : ''}${otros ? `<button type="button" class="edit-btn" onclick="pasarAbrir('mod:${mid}')">➡️ Pasar a otro negocio</button>` : ''}`;
+  const btns = `<button type="button" class="edit-btn" onclick="pnElegir('${mid}')">⚙️ Áreas</button>${(!p || p.plantilla !== 'hotel') ? `<button type="button" class="edit-btn" onclick="pnAplicarHotel('${mid}')">🏨 8 áreas Hotel</button>` : ''}${(otros && !m.esNegocio) ? `<button type="button" class="edit-btn" onclick="pasarAbrir('mod:${mid}')">➡️ Pasar a otro negocio</button>` : ''}`;
   if (!p || !p.areas.length) return `<div class="card pn-card" id="pn-${mid}"><div class="so-cab"><div><div class="card-title" style="margin:0">🧩 Panel de trabajo</div><div class="so-sub">Activa las áreas de trabajo (Línea de Hoteles de 8 áreas o Agencia/Comercial) y lleva el avance por cada una.</div></div><div class="so-btns"><button type="button" class="edit-btn" onclick="pnAplicarHotel('${mid}')">🏨 Activar 8 áreas Hotel</button><button type="button" class="btn-add" onclick="pnElegir('${mid}')">Activar áreas</button></div></div>${origen}</div>`;
   const abierta = p.areas.find(a => a.k === pnAbierta[m.id]);
   if (abierta) {
@@ -4360,7 +4377,13 @@ function pnDetalle(m, a, solo) {
   const mid = embAttr(m.id), k = embAttr(a.k), c = pnCat(a), tareas = pnTareas(m, a.k).slice().sort((x, y) => (x.done - y.done) || String(x.date || '9999').localeCompare(String(y.date || '9999')));
   const bloq = pnBloqueo(m, a), deps = (a.dep || []).map(d => pnArea(m, d)).filter(Boolean);
   const est = ['pendiente', 'en_curso', 'espera', 'lista'].map(e => `<option value="${e}"${a.estado === e ? ' selected' : ''}>${PN_ESTADOS[e]}</option>`).join('');
-  const tl = tareas.length ? tareas.map(t => `<div class="pn-t${t.done ? ' hecha' : ''}"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="pnTareaMarcar('${mid}','${embAttr(t.id)}')"><span class="pn-tx">${escHtml(t.name)}</span>${t.date ? `<small>${formatDate(t.date)}</small>` : ''}<button type="button" class="pn-x" title="Quitar la tarea" onclick="pnTareaQuitar('${mid}','${embAttr(t.id)}')">×</button></div>`).join('')
+  const hoyS = embToday();
+  const filaT = t => `<div class="pn-t${t.done ? ' hecha' : ''}"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="pnTareaMarcar('${mid}','${embAttr(t.id)}')"><span class="pn-tx">${escHtml(t.name)}</span><span class="sit sit-${t.done ? 'closed' : 'open'}">${t.done ? 'Closed' : 'Open'}</span>${t.done ? `<small class="pn-cierre">✅ cerrada ${t.doneDate ? formatDate(t.doneDate) : ''}${t.date ? ' · límite ' + formatDate(t.date) + (t.doneDate && t.doneDate > t.date ? ' (con retraso)' : '') : ''}</small>` : (t.date ? `<small${t.date < hoyS ? ' style="color:var(--red);font-weight:700"' : ''}>${formatDate(t.date)}${t.date < hoyS ? ' · vencida' : ''}</small>` : '')}<button type="button" class="pn-x" title="Quitar la tarea" onclick="pnTareaQuitar('${mid}','${embAttr(t.id)}')">×</button></div>`;
+  const tAb = tareas.filter(t => !t.done).sort((x, y) => String(x.date || '9999').localeCompare(String(y.date || '9999')));
+  const tCe = tareas.filter(t => t.done).sort((x, y) => String(y.doneDate || '').localeCompare(String(x.doneDate || '')));
+  const tl = tareas.length
+    ? `<div class="pn-sub">Abiertas (${tAb.length})</div>${tAb.map(filaT).join('') || '<div class="so-sub" style="padding:4px 0">No hay tareas abiertas.</div>'}`
+      + (tCe.length ? `<div class="pn-sub">Cerradas · historial (${tCe.length})</div>${tCe.map(filaT).join('')}` : '')
     : '<div class="so-sub" style="padding:6px 0">Sin tareas todavía.</div>';
   const sug = !tareas.length && c.pasos.length ? `<button type="button" class="edit-btn" onclick="pnPasos('${mid}','${k}')">➕ Agregar los ${c.pasos.length} pasos sugeridos</button>` : '';
   const bit = (a.bit || []).slice(0, 8).map(b => `<div class="pn-b"><span>${pnFechaHora(b.f)}</span> ${escHtml(b.t)}</div>`).join('') || '<div class="so-sub">Aún no hay actividad.</div>';
@@ -4385,7 +4408,7 @@ function pnDetalle(m, a, solo) {
     <div class="so-sub">Hasta 50 MB por archivo. Las fotos se reducen solas para ahorrar espacio. Para videos largos guarda el enlace (YouTube o Drive).</div>
     <div class="pn-h">Enlaces y notas</div>${enl}${chips}
     <div class="pn-form"><input type="text" id="pn-et" placeholder="Nombre (ej: Instagram)" maxlength="60"><input type="text" id="pn-eu" placeholder="https://…" maxlength="400" onkeydown="if(event.key==='Enter')pnEnlaceAgregar('${mid}','${k}')"><button type="button" class="btn-add" onclick="pnEnlaceAgregar('${mid}','${k}')">+ Enlace</button></div>
-    <textarea class="pn-notas" rows="3" maxlength="6000" placeholder="Notas del área (usuario, correo de la cuenta, decisiones… no guardes contraseñas)" onchange="pnNotas('${mid}','${k}',this.value)">${escHtml(a.notas || '')}</textarea></div>`;
+    <textarea class="pn-notas" rows="3" maxlength="6000" placeholder="Notas del área (usuario, correo de la cuenta, decisiones… no guardes contraseñas)" id="pn-nt" oninput="pnNotasAuto('${mid}','${k}',this)" onchange="pnNotas('${mid}','${k}',this.value)">${escHtml(a.notas || '')}</textarea><div style="display:flex;align-items:center;gap:10px;margin-top:6px"><button type="button" class="edit-btn" onclick="pnNotas('${mid}','${k}',document.getElementById('pn-nt').value);showToast('✅ Notas guardadas')">💾 Guardar notas</button><small id="pn-nt-ok" style="color:var(--gray-400)">Se guardan solas al escribir</small></div></div>`;
 }
 function pnAbrir(mid, k) { pnAbierta[mid] = (pnAbierta[mid] === k) ? '' : k; pnRefrescar(mid, true); }
 function pnGuardar(mid) {
@@ -4425,7 +4448,9 @@ function pnAnotar(mid, k) {
   const m = modPorId(mid), a = m && pnArea(m, k), n = document.getElementById('pn-bn'); if (!a || !n) return;
   const t = n.value.trim(); if (!t) return; pnLog(a, t); pnGuardar(mid);
 }
-function pnNotas(mid, k, v) { const m = modPorId(mid), a = m && pnArea(m, k); if (!a) return; a.notas = String(v).slice(0, 6000); saveLocal(); }
+let _pnNt = 0;
+function pnNotasAuto(mid, k, el) { clearTimeout(_pnNt); const ok = document.getElementById('pn-nt-ok'); if (ok) ok.textContent = 'Guardando…'; _pnNt = setTimeout(() => { pnNotas(mid, k, el.value, true); const o2 = document.getElementById('pn-nt-ok'); if (o2) o2.textContent = 'Guardado ✓'; }, 800); }
+function pnNotas(mid, k, v, callado) { const m = modPorId(mid), a = m && pnArea(m, k); if (!a) return; a.notas = String(v).slice(0, 6000); saveLocal(); }
 function pnEnlaceAgregar(mid, k) {
   const m = modPorId(mid), a = m && pnArea(m, k); if (!a) return;
   let u = (document.getElementById('pn-eu').value || '').trim(), t = (document.getElementById('pn-et').value || '').trim();
@@ -4889,7 +4914,7 @@ function renderChecklistItems() {
     const pid = t.projectId || '';
     return `<div class="task-row ${t.done?'done':''}">
       <div class="task-check ${t.done?'checked':''}" onclick="toggleCL('${pid}','${t.id}')">${t.done?'✓':''}</div>
-      <div class="task-name">${t.name}<div style="font-size:11px;color:var(--gray-400);font-weight:400;">${tkNumChip(t)} ${t.projectName}</div></div>
+      <div class="task-name">${escHtml(t.name)}<div style="font-size:11px;color:var(--gray-400);font-weight:400;">${tkNumChip(t)} ${t.projectName}</div></div>
       ${t.date ? `<div class="task-date ${isOverdue?'overdue':''}">${formatDate(t.date)}</div>` : ''}
       <span class="task-priority p-${t.priority}">${t.priority}</span>
       ${t.done && t.doneDate ? `<div class="task-done-date">✅ ${formatDate(t.doneDate)}</div>` : ''}
@@ -7590,7 +7615,7 @@ function renderConfig() {
     <div class="card-title">⚙️ Configuración general</div>
     <div class="modal-field">
       <label>Nombre de empresa / proyecto</label>
-      <input type="text" id="cfg-company" value="${state.company}">
+      <input type="text" id="cfg-company" value="${embAttr(state.company)}">
     </div>
     <div class="modal-field">
       <label>Descripción</label>
@@ -8214,7 +8239,7 @@ function buscarRender() {
   add('Contratos GoMart', cgList().filter(c => has(c.cod, c.cliente, c.titulo, c.vendedora)).map(c => it((c.cod ? c.cod + ' · ' : '') + (c.cliente || 'Contrato'), (c.titulo || '') + (c.vencimiento ? ' · Vence ' + formatDate(c.vencimiento) : ''), `goPage('contratos');cgForm('${embAttr(c.id)}')`)));
   const total = grupos.reduce((t, g) => t + g.items.length, 0);
   if (!total) { box.innerHTML = '<div class="bus-vacio">Sin resultados para "' + escHtml(inp.value.trim()) + '".</div>'; return; }
-  box.innerHTML = grupos.map(g => `<div class="bus-g">${g.titulo} <span>${g.items.length}</span></div>` +
+  box.innerHTML = grupos.map(g => `<div class="bus-g">${escHtml(g.titulo)} <span>${g.items.length}</span></div>` +
     g.items.slice(0, 6).map(x => `<div class="bus-r" role="button" tabindex="0" onclick="closeModal();${x.accion}" onkeydown="if(event.key==='Enter'){closeModal();${x.accion}}"><b>${escHtml(x.nombre)}</b><small>${escHtml(x.detalle)}</small></div>`).join('') +
     (g.items.length > 6 ? `<div class="bus-mas">y ${g.items.length - 6} más: afina la búsqueda</div>` : '')).join('');
 }
@@ -10002,7 +10027,7 @@ function negScore(n) {
   return sc;
 }
 function negTop12() {
-  return negList().slice().sort((a, b) => (negScore(b) - negScore(a)) || (a.num - b.num)).slice(0, 12);
+  return negList().filter(n => n.importante).sort((a, b) => (negScore(b) - negScore(a)) || (a.num - b.num)).slice(0, 12);
 }
 function negCardTopHtml(n) {
   const st = NEG_ESTADOS[n.estado] || NEG_ESTADOS.sin_iniciar;
@@ -10013,7 +10038,7 @@ function negCardTopHtml(n) {
     <div class="neg-top-h">
       <span class="neg-num">${numS}</span>
       <span class="neg-top-nom${nom ? '' : ' vacio'}" title="${embAttr(nom || 'Negocio ' + n.num)}">${escHtml(nom || 'Negocio ' + numS)}</span>
-      <button type="button" class="neg-star${n.importante ? ' on' : ''}" title="${n.importante ? 'Quitar de Top 12' : 'Fijar en Top 12'}" onclick="event.stopPropagation();negToggleImp(${n.num})">${n.importante ? '★' : '☆'}</button>
+      <button type="button" class="neg-star${n.importante ? ' on' : ''}" title="${n.importante ? 'Quitar de clientes VIP' : 'Marcar como cliente VIP'}" onclick="event.stopPropagation();negToggleImp(${n.num})">${n.importante ? '★' : '☆'}</button>
     </div>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">
       <span class="neg-st ${st.cls}">${st.n}</span>
@@ -10045,10 +10070,10 @@ function dashNegociosCard() {
 function dashTop12NegociosSectionHtml() {
   const top = negTop12();
   return `<div class="section-header" style="margin-top:8px">
-    <div class="section-title">Top 12 Negocios · Más importantes o gestionados</div>
-    <button type="button" class="edit-btn" onclick="goPage('negocios')">Ver lista completa 1–200 →</button>
+    <div class="section-title">Clientes VIP · Top 12</div>
+    <button type="button" class="edit-btn" onclick="goPage('negocios')">Ver todos los negocios</button>
   </div>
-  <div class="neg-top12-grid">${top.map(negCardTopHtml).join('')}</div>`;
+  ${top.length ? `<div class="neg-top12-grid">${top.map(negCardTopHtml).join('')}</div>` : `<div class="empty-panel">Aún no hay clientes VIP. Marca con ★ los negocios que quieras fijar aquí.</div>`}`;
 }
 let negF = { q: '', est: '' };
 function negFiltrados() {
@@ -10078,7 +10103,7 @@ function negPintarLista() {
       const gest = (n.gestiones || []).length + (n.tareas || []).length;
       return `<tr class="neg-row-click" onclick="negAbrir(${n.num})">
         <td><span class="neg-num">#${String(n.num).padStart(3, '0')}</span></td>
-        <td><button type="button" class="neg-star${n.importante ? ' on' : ''}" onclick="event.stopPropagation();negToggleImp(${n.num})" title="Importante Top 12">${n.importante ? '★' : '☆'}</button></td>
+        <td><button type="button" class="neg-star${n.importante ? ' on' : ''}" onclick="event.stopPropagation();negToggleImp(${n.num})" title="Cliente VIP">${n.importante ? '★' : '☆'}</button></td>
         <td class="ls-nom">${nom ? `<b>${escHtml(nom)}</b>` : `<span class="so-mut">Negocio #${String(n.num).padStart(3, '0')} (clic para nombrar)</span>`}${n.rubro ? `<div style="font-size:11px;color:var(--gray-400)">${escHtml(n.rubro)}</div>` : ''}</td>
         <td><span class="neg-st ${st.cls}">${st.n}</span></td>
         <td>${escHtml([n.contacto, n.ciudad].filter(Boolean).join(' · ') || '—')}</td>
@@ -10102,7 +10127,7 @@ function renderNegociosPage() {
       <div class="so-cab">
         <div>
           <div class="card-title" style="margin:0">🏪 NEGOCIOS · Primera Fase (1 al 200)</div>
-          <div class="so-sub">Dashboard de los 12 negocios más importantes o gestionados y listado numerado del 1 al 200. Haz clic en cualquiera para abrir su tarjeta.</div>
+          <div class="so-sub">Tus clientes VIP (los que marcas con ★, hasta 12) y el listado numerado del 1 al 200. Haz clic en cualquiera para abrir su tarjeta.</div>
         </div>
         <div class="so-btns">
           <button type="button" class="edit-btn" onclick="negImportarAbrir()">📋 Cargar nombres en bloque</button>
@@ -10117,9 +10142,9 @@ function renderNegociosPage() {
       </div>
     </div>
     <div class="section-header" style="margin-top:8px">
-      <div class="section-title">⭐ Dashboard · 12 Negocios más importantes o gestionados</div>
+      <div class="section-title">⭐ Clientes VIP · Top 12</div>
     </div>
-    <div class="neg-top12-grid">${top.map(negCardTopHtml).join('')}</div>
+    ${top.length ? `<div class="neg-top12-grid">${top.map(negCardTopHtml).join('')}</div>` : `<div class="empty-panel">Aún no hay clientes VIP. Marca con ★ los negocios que quieras fijar aquí.</div>`}
     <div class="card so-card">
       <div class="so-cab" style="margin-bottom:10px">
         <div><div class="card-title" style="margin:0">Listado numerado 1 al 200 · Primera fase</div></div>
@@ -10141,11 +10166,126 @@ function renderNegociosPage() {
 }
 function negToggleImp(num) {
   const n = negList().find(x => x.num === Number(num)); if (!n) return;
+  if (!n.importante && negList().filter(x => x.importante).length >= 12) { showToast('⚠️ Ya tienes 12 clientes VIP. Quita uno antes de marcar otro.'); return; }
   n.importante = !n.importante;
   saveLocal();
   if (currentPage === 'negocios') renderNegociosPage();
   else if (currentPage === 'dashboard') renderDashboard();
-  showToast(n.importante ? '⭐ Marcado en Top 12' : 'Quitado de favoritos');
+  showToast(n.importante ? '⭐ Marcado como cliente VIP' : 'Quitado de clientes VIP');
+}
+// ── Negocio: Panel de trabajo y Pagos (se abren desde la ficha) ──
+let negPanelNum = 0;
+function negNombre(n) { return ((n && n.nombre) || '').trim() || 'Negocio #' + String(n.num).padStart(3, '0'); }
+// Presta el negocio al motor del Panel de trabajo como si fuera un proyecto. Los datos se guardan DENTRO del negocio.
+function negComoModulo(id) {
+  const n = (state.negocios200 || []).find(x => x && x.id === id); if (!n) return null;
+  return {
+    esNegocio: true, id: n.id, num: n.num, icon: '🏪', status: 'marcha', tipo: 'mensual',
+    get name() { return negNombre(n); }, set name(v) { },
+    get desc() { return n.rubro || ''; }, set desc(v) { },
+    get meta() { return Number(n.precio) || 0; }, set meta(v) { },
+    get panel() { return n.panel; }, set panel(v) { n.panel = v; },
+    get tasks() { if (!Array.isArray(n.panelTareas)) n.panelTareas = []; return n.panelTareas; }, set tasks(v) { n.panelTareas = v; }
+  };
+}
+function negIrPanel(num) { negGuardar(num, false); closeModal(); negPanelAbrir(num); }
+function negIrPagos(num) { negGuardar(num, false); negPagos(num); }
+function negPanelAbrir(num) {
+  const n = negList().find(x => x.num === Number(num)); if (!n) return;
+  if (!n.panel) n.panel = { plantilla: 'agencia', areas: PN_AREAS.map(c => ({ k: c.k, estado: 'pendiente', dep: c.dep.slice(), bit: [], enlaces: [], archivos: [], notas: '' })) };
+  pnAbierta[n.id] = '';
+  negPanelNum = n.num; saveLocal(); goPage('negpanel');
+}
+function renderNegPanelPage() {
+  const n = negList().find(x => x.num === negPanelNum), pc = document.getElementById('page-content');
+  if (!n) { pc.innerHTML = '<p>Negocio no encontrado.</p>'; return; }
+  const m = negComoModulo(n.id), st = NEG_ESTADOS[n.estado] || NEG_ESTADOS.sin_iniciar, numS = '#' + String(n.num).padStart(3, '0');
+  const nav = document.getElementById('nav-negocios'); if (nav) nav.classList.add('active');
+  pc.innerHTML = `<div class="project-header">
+    <div class="ph-top">
+      <div class="ph-icon">🏪</div>
+      <div class="ph-info">
+        <div class="ph-name">${escHtml(negNombre(n))} <span class="tk-num grande">${numS}</span>${n.importante ? ' ⭐' : ''}</div>
+        <div class="ph-desc">${escHtml([n.rubro, n.ciudad].filter(Boolean).join(' · ') || '—')}</div>
+      </div>
+      <button type="button" class="edit-btn" onclick="goPage('negocios');negAbrir(${n.num})">📋 Ficha</button>
+      <button type="button" class="edit-btn" onclick="goPage('negocios');negPagos(${n.num})">💳 Pagos</button>
+    </div>
+    <div class="ph-meta">
+      <div><div style="font-size:12px;color:var(--gray-400);margin-bottom:2px;">Valor de la membresía</div><div class="ph-amount">${fmtCOP(n.precio)}</div></div>
+      <div><div style="font-size:12px;color:var(--gray-400);margin-bottom:2px;">Pagado</div><div class="ph-amount" style="color:var(--green)">${fmtCOP(n.recaudado)}</div></div>
+      <div><span class="neg-st ${st.cls}">${st.n}</span></div>
+    </div>
+  </div>
+  <div style="margin:12px 0"><button type="button" class="edit-btn" onclick="goPage('negocios');negAbrir(${n.num})">← Volver a la ficha</button></div>
+  ${pnHtml(m)}`;
+  setTimeout(pnMiniaturas, 0);
+}
+function negPagoFecha(f) { try { return new Date(f + 'T12:00:00').toLocaleDateString('es-CO', { day: '2-digit', month: 'short', year: 'numeric' }); } catch (e) { return f || '—'; } }
+function negPagos(num) {
+  const n = negList().find(x => x.num === Number(num)); if (!n) return;
+  if (!Array.isArray(n.pagos)) n.pagos = [];
+  const lista = n.pagos.slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)) || String(b.id).localeCompare(String(a.id)));
+  const suma = n.pagos.reduce((t, p) => t + (Number(p.monto) || 0), 0), pagado = Number(n.recaudado) || 0, precio = Number(n.precio) || 0;
+  const previos = pagado - suma, saldo = precio - pagado, numS = '#' + String(n.num).padStart(3, '0');
+  setModal(`<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0">
+        <span class="neg-num" style="font-size:13px;padding:4px 10px">${numS}</span>
+        <h3 style="margin:0;overflow-wrap:anywhere">Pagos · ${escHtml(negNombre(n))}</h3>
+      </div>
+      <button type="button" class="edit-btn" onclick="negAbrir(${n.num})">← Ficha del negocio</button>
+    </div>
+    <div class="dash-resumen dash-resumen4">
+      <div><span>Valor de la membresía</span><b>${precio ? fmtCOP(precio) : '—'}</b></div>
+      <div><span>Pagado</span><b style="color:var(--green)">${fmtCOP(pagado)}</b></div>
+      <div><span>${saldo < 0 ? 'Pagado de más' : 'Saldo'}</span><b style="color:${precio && saldo <= 0 ? 'var(--green)' : 'var(--orange)'}">${precio ? fmtCOP(Math.abs(saldo)) : '—'}</b></div>
+      <div><span>Pagos registrados</span><b>${n.pagos.length}</b></div>
+    </div>
+    ${precio ? '' : '<div class="so-sub" style="margin-top:8px">Define el valor de la membresía en la ficha (campo “Precio / Valor”) para ver el saldo.</div>'}
+    <div class="pn-h" style="margin-top:14px">Registrar un pago</div>
+    <div class="emb-row">
+      <div class="modal-field"><label>Fecha</label><input type="date" id="pg-fecha" value="${embToday()}"></div>
+      <div class="modal-field"><label>Monto (COP)</label><input type="text" id="pg-monto" placeholder="0" inputmode="numeric" oninput="formatCOPInput(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();negPagoAdd(${n.num});}"></div>
+    </div>
+    <div class="modal-field"><label>Concepto</label><input type="text" id="pg-conc" maxlength="120" placeholder="Ej: Mensualidad diciembre" onkeydown="if(event.key==='Enter'){event.preventDefault();negPagoAdd(${n.num});}"></div>
+    <div class="modal-actions" style="margin:8px 0 14px">
+      <button type="button" class="btn-cancel" onclick="closeModal()">Cerrar</button>
+      <button type="button" class="btn-confirm" onclick="negPagoAdd(${n.num})">+ Registrar pago</button>
+    </div>
+    <div class="pn-h">Pagos aplicados (${n.pagos.length})</div>
+    ${lista.length ? lista.map(p => `<div class="pg-row">
+      <span class="pg-f">${negPagoFecha(p.fecha)}</span>
+      <span class="pg-c">${escHtml(p.concepto || 'Pago')}</span>
+      <b class="pg-m">${fmtCOP(p.monto)}</b>
+      <button type="button" class="pn-x" title="Quitar este pago" onclick="negPagoDel(${n.num},'${embAttr(p.id)}')">×</button>
+    </div>`).join('') : '<div class="so-sub">Aún no hay pagos registrados.</div>'}
+    ${Math.abs(previos) > 0.5 ? `<div class="pg-row pg-prev"><span class="pg-f">—</span><span class="pg-c">${previos > 0 ? 'Pagos anteriores (sin detalle)' : 'Ajuste manual del recaudado'}</span><b class="pg-m">${fmtCOP(previos)}</b><span></span></div>` : ''}`);
+}
+function negPagoAdd(num) {
+  const n = negList().find(x => x.num === Number(num)); if (!n) return;
+  if (!Array.isArray(n.pagos)) n.pagos = [];
+  const monto = parseCOP(document.getElementById('pg-monto').value), concepto = document.getElementById('pg-conc').value.trim();
+  const fecha = document.getElementById('pg-fecha').value || embToday();
+  if (!(monto > 0)) { showToast('⚠️ Escribe el monto del pago'); return; }
+  n.pagos.push({ id: embId('pg'), fecha, monto, concepto });
+  n.recaudado = (Number(n.recaudado) || 0) + monto;
+  n.gestiones.unshift({ id: embId('ng'), f: new Date().toISOString(), t: 'Pago registrado: ' + fmtCOP(monto) + (concepto ? ' · ' + concepto : '') });
+  saveLocal();
+  if (currentPage === 'negocios') renderNegociosPage(); else if (currentPage === 'dashboard') renderDashboard(); else if (currentPage === 'negpanel') renderNegPanelPage();
+  showToast('💳 Pago registrado: ' + fmtCOP(monto));
+  negPagos(num);
+}
+function negPagoDel(num, pid) {
+  const n = negList().find(x => x.num === Number(num)); if (!n || !Array.isArray(n.pagos)) return;
+  const p = n.pagos.find(x => x.id === pid); if (!p) return;
+  if (!confirm('¿Quitar el pago de ' + fmtCOP(p.monto) + (p.concepto ? ' (' + p.concepto + ')' : '') + '? El total pagado bajará en ese valor.')) return;
+  n.pagos = n.pagos.filter(x => x.id !== pid);
+  n.recaudado = Math.max(0, (Number(n.recaudado) || 0) - (Number(p.monto) || 0));
+  n.gestiones.unshift({ id: embId('ng'), f: new Date().toISOString(), t: 'Pago quitado: ' + fmtCOP(p.monto) + (p.concepto ? ' · ' + p.concepto : '') });
+  saveLocal();
+  if (currentPage === 'negocios') renderNegociosPage(); else if (currentPage === 'dashboard') renderDashboard(); else if (currentPage === 'negpanel') renderNegPanelPage();
+  showToast('Pago quitado');
+  negPagos(num);
 }
 function negAbrir(num) {
   const n = negList().find(x => x.num === Number(num)); if (!n) return;
@@ -10159,8 +10299,12 @@ function negAbrir(num) {
         <h3 style="margin:0;overflow-wrap:anywhere">${escHtml((n.nombre || '').trim() || 'Negocio ' + numS)}</h3>
       </div>
       <label style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;cursor:pointer">
-        <input type="checkbox" id="nf-imp"${n.importante ? ' checked' : ''}> ⭐ Top 12
+        <input type="checkbox" id="nf-imp"${n.importante ? ' checked' : ''}> ⭐ Cliente VIP
       </label>
+    </div>
+    <div class="neg-acc">
+      <button type="button" class="edit-btn" onclick="negIrPanel(${n.num})">🧩 Panel de trabajo</button>
+      <button type="button" class="edit-btn" onclick="negIrPagos(${n.num})">💳 Pagos${(Number(n.recaudado) || 0) > 0 ? ' · ' + fmtCOP(n.recaudado) : ''}</button>
     </div>
     <div class="emb-row">
       <div class="modal-field"><label>Nombre del negocio</label><input type="text" id="nf-nom" value="${embAttr(n.nombre || '')}" placeholder="Nombre comercial del negocio" autocomplete="off"></div>
@@ -10230,10 +10374,13 @@ function negGuardar(num, cerrarAlFinal) {
   n.recaudado = parseCOP(document.getElementById('nf-rec').value);
   n.vencimiento = document.getElementById('nf-ven').value;
   n.notas = document.getElementById('nf-not').value.trim();
-  n.importante = !!document.getElementById('nf-imp').checked;
+  const quiereVip = !!document.getElementById('nf-imp').checked;
+  let vipLleno = false;
+  if (quiereVip && !n.importante && negList().filter(x => x.importante).length >= 12) vipLleno = true;
+  else n.importante = quiereVip;
   saveLocal();
   if (currentPage === 'negocios') renderNegociosPage(); else if (currentPage === 'dashboard') renderDashboard();
-  showToast('💾 Negocio #' + String(num).padStart(3, '0') + ' guardado');
+  showToast(vipLleno ? '💾 Guardado, pero ya hay 12 clientes VIP: quita uno para marcar este' : '💾 Negocio #' + String(num).padStart(3, '0') + ' guardado');
   if (cerrarAlFinal) closeModal();
 }
 function negTareaAdd(num) {
