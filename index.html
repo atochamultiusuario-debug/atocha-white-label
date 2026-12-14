@@ -1325,7 +1325,7 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
       <div class="nav-item" onclick="toggleDark()" id="nav-dark"><span class="ni" data-i="moon"></span><span class="nn">Modo Oscuro</span></div>
       <div class="nav-item" onclick="authSalir()" id="nav-salir" style="display:none"><span class="ni" data-i="exit"></span><span class="nn">Cerrar sesión</span></div>
       <div class="nav-item" onclick="goPage('config')" id="nav-config"><span class="ni" data-i="gear"></span><span class="nn">Configuración</span></div>
-      <div class="build-tag" title="Versión de Atocha cargada en este momento"><b class="build-ed">GOOGLE</b> · Versión 12-dic · tareas con historial Open/Closed · notas con guardado · clientes VIP · panel y pagos por negocio</div>
+      <div class="build-tag" title="Versión de Atocha cargada en este momento"><b class="build-ed">GOOGLE</b> · Versión 12-dic · imprimir tareas · historial Open/Closed · clientes VIP · panel y pagos por negocio</div>
     </div>
   </nav>
 
@@ -4251,7 +4251,7 @@ function pnRefrescar(mid, irArriba) {
 function pnHtml(m) {
   const mid = embAttr(m.id), p = pnDe(m), otros = Object.keys((profilesData && profilesData.profiles) || {}).length > 1;
   const origen = (m.origenNombre ? `<span class="pn-tag">📥 Viene de ${escHtml(m.origenNombre)}</span>` : '') + (m.pasoA ? `<span class="pn-tag">➡️ Pasó a ${escHtml(m.pasoA.nombre)}</span>` : '');
-  const btns = `<button type="button" class="edit-btn" onclick="pnElegir('${mid}')">⚙️ Áreas</button>${(!p || p.plantilla !== 'hotel') ? `<button type="button" class="edit-btn" onclick="pnAplicarHotel('${mid}')">🏨 8 áreas Hotel</button>` : ''}${(otros && !m.esNegocio) ? `<button type="button" class="edit-btn" onclick="pasarAbrir('mod:${mid}')">➡️ Pasar a otro negocio</button>` : ''}`;
+  const btns = `<button type="button" class="edit-btn" onclick="pnElegir('${mid}')">⚙️ Áreas</button><button type="button" class="edit-btn" title="Imprimir las tareas de todas las áreas" onclick="impTareasProyecto('${mid}')">🖨 Tareas</button>${(!p || p.plantilla !== 'hotel') ? `<button type="button" class="edit-btn" onclick="pnAplicarHotel('${mid}')">🏨 8 áreas Hotel</button>` : ''}${(otros && !m.esNegocio) ? `<button type="button" class="edit-btn" onclick="pasarAbrir('mod:${mid}')">➡️ Pasar a otro negocio</button>` : ''}`;
   if (!p || !p.areas.length) return `<div class="card pn-card" id="pn-${mid}"><div class="so-cab"><div><div class="card-title" style="margin:0">🧩 Panel de trabajo</div><div class="so-sub">Activa las áreas de trabajo (Línea de Hoteles de 8 áreas o Agencia/Comercial) y lleva el avance por cada una.</div></div><div class="so-btns"><button type="button" class="edit-btn" onclick="pnAplicarHotel('${mid}')">🏨 Activar 8 áreas Hotel</button><button type="button" class="btn-add" onclick="pnElegir('${mid}')">Activar áreas</button></div></div>${origen}</div>`;
   const abierta = p.areas.find(a => a.k === pnAbierta[m.id]);
   if (abierta) {
@@ -4399,7 +4399,7 @@ function pnDetalle(m, a, solo) {
       ${solo ? '' : `<button type="button" class="pn-x" title="Cerrar el área" onclick="pnAbrir('${mid}','')">✕</button>`}</div>
     ${bloq.length ? `<div class="pn-aviso" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px"><span>🔒 Sugerencia de orden: primero completa ${bloq.map(n => '<b>' + escHtml(n) + '</b>').join(', ')} (igual ya puedes trabajar aquí).</span><button type="button" class="edit-btn" onclick="pnDesbloquear('${mid}','${k}')">🔓 Quitar bloqueo</button></div>` : ''}
     ${pnFichaHtml(m, a)}
-    <div class="pn-cols"><div><div class="pn-h">Tareas del área</div>${tl}
+    <div class="pn-cols"><div><div class="pn-h" style="display:flex;align-items:center;justify-content:space-between;gap:8px">Tareas del área<button type="button" class="edit-btn no-print" title="Imprimir o guardar en PDF las tareas de esta área" onclick="impAreaTareas('${mid}','${k}')">🖨 Imprimir tareas</button></div>${tl}
         <div class="pn-form"><input type="text" id="pn-tn" placeholder="Nueva tarea del área…" maxlength="160" onkeydown="if(event.key==='Enter')pnTareaAgregar('${mid}','${k}')"><input type="date" id="pn-td"><button type="button" class="btn-add" onclick="pnTareaAgregar('${mid}','${k}')">+ Tarea</button></div>${sug}</div>
       <div><div class="pn-h">Registro de actividad</div>${bit}
         <div class="pn-form"><input type="text" id="pn-bn" placeholder="Anota qué se hizo o se habló…" maxlength="300" onkeydown="if(event.key==='Enter')pnAnotar('${mid}','${k}')"><button type="button" class="btn-add" onclick="pnAnotar('${mid}','${k}')">Anotar</button></div></div></div>
@@ -9083,6 +9083,32 @@ function impProyectoHtml(modId) {
   }
   h += `<h2>Soportes (${sops.length})</h2>` + impTabla(IMP_COL_SOP, impFilasSoportes(sops), 'Este proyecto aún no tiene soportes.');
   return impDoc('Informe del proyecto: ' + modTxt(m), '', h);
+}
+
+// ── Imprimir tareas: de un área o de todo el proyecto (hoja limpia: ☐ abiertas, ☑ cerradas) ──
+function impTareasBloque(m, tareas) {
+  const ab = tareas.filter(t => !t.done).sort((x, y) => String(x.date || '9999').localeCompare(String(y.date || '9999')));
+  const ce = tareas.filter(t => t.done).sort((x, y) => String(y.doneDate || '').localeCompare(String(x.doneDate || '')));
+  const hoyS = embToday();
+  let h = `<h2>Abiertas (${ab.length})</h2>` + impTabla([{ t: '' }, { t: 'Tarea' }, { t: 'Fecha límite' }],
+    ab.map(t => ['☐', escHtml(t.name), t.date ? formatDate(t.date) + (t.date < hoyS ? ' · vencida' : '') : 'Sin fecha']), 'No hay tareas abiertas.');
+  h += `<h2>Cerradas · historial (${ce.length})</h2>` + impTabla([{ t: '' }, { t: 'Tarea' }, { t: 'Cerrada el' }, { t: 'Fecha límite' }],
+    ce.map(t => ['☑', escHtml(t.name), t.doneDate ? formatDate(t.doneDate) : '—', t.date ? formatDate(t.date) : '—']), 'Aún no hay tareas cerradas.');
+  return h;
+}
+function impAreaTareas(mid, k) {
+  const m = modPorId(mid), a = m && pnArea(m, k); if (!a) { showToast('Área no encontrada'); return; }
+  impLanzar(impDoc('Tareas · ' + pnCat(a).n, modTxt(m), impTareasBloque(m, pnTareas(m, k))));
+}
+function impTareasProyecto(mid) {
+  const m = modPorId(mid); if (!m) { showToast('Proyecto no encontrado'); return; }
+  const areas = (m.panel && m.panel.areas) || [], conArea = new Set(areas.map(a => a.k));
+  let h = '', n = 0;
+  areas.forEach(a => { const t = pnTareas(m, a.k); if (!t.length) return; n += t.length; h += `<h1 style="font-size:17px;margin:22px 0 0;border-bottom:2px solid #CBD5E1;padding-bottom:4px">${escHtml(pnCat(a).i + ' ' + pnCat(a).n)}</h1>` + impTareasBloque(m, t); });
+  const sueltas = (m.tasks || []).filter(t => !t.area || !conArea.has(t.area));
+  if (sueltas.length) { n += sueltas.length; h += `<h1 style="font-size:17px;margin:22px 0 0;border-bottom:2px solid #CBD5E1;padding-bottom:4px">Otras tareas del proyecto</h1>` + impTareasBloque(m, sueltas); }
+  if (!n) { showToast('Este proyecto aún no tiene tareas'); return; }
+  impLanzar(impDoc('Tareas del proyecto', modTxt(m), h));
 }
 function impProyecto(modId) { const h = impProyectoHtml(modId); if (!h) { showToast('Elige un proyecto'); return; } impLanzar(h); }
 
