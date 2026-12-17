@@ -1108,6 +1108,14 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
 .tt-link-badge { font-size:10.5px; font-weight:700; color:var(--blue-700); background:var(--blue-50); padding:2px 7px; border-radius:999px; }
 .dark .tt-link-badge { background:rgba(96,165,250,.15); color:#93C5FD; }
 
+.so-cab:has(.neg-tots) { flex-wrap:wrap; gap:10px; align-items:center; }
+.neg-tots { display:flex; gap:10px; flex-wrap:wrap; margin-left:auto; }
+.neg-tot { min-width:170px; padding:8px 14px; border-radius:10px; background:var(--gray-50,#F8FAFC); border:1px solid var(--gray-200); display:flex; flex-direction:column; gap:2px; }
+.neg-tot span { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--gray-500); }
+.neg-tot b { font-size:20px; font-weight:800; font-variant-numeric:tabular-nums; }
+.neg-tot-cart b { color:#1D4ED8; } .neg-tot-rec b { color:var(--green); }
+.neg-tot-ven { border-color:#FCA5A5; background:#FEF2F2; cursor:pointer; } .neg-tot-ven b, .neg-tot-ven span { color:#DC2626; }
+@media (max-width:700px) { .neg-tots { margin-left:0; width:100%; } .neg-tot { flex:1 1 140px; } }
 .neg-top12-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; margin-bottom:20px; }
 .neg-top-card { background:var(--white); border:1px solid var(--gray-200); border-radius:10px; padding:14px; box-shadow:var(--shadow); cursor:pointer; transition:border-color .15s, box-shadow .15s; display:flex; flex-direction:column; gap:8px; }
 .neg-top-card:hover { border-color:var(--blue-500); box-shadow:0 4px 14px rgba(15,23,42,0.10); }
@@ -1325,7 +1333,7 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
       <div class="nav-item" onclick="toggleDark()" id="nav-dark"><span class="ni" data-i="moon"></span><span class="nn">Modo Oscuro</span></div>
       <div class="nav-item" onclick="authSalir()" id="nav-salir" style="display:none"><span class="ni" data-i="exit"></span><span class="nn">Cerrar sesión</span></div>
       <div class="nav-item" onclick="goPage('config')" id="nav-config"><span class="ni" data-i="gear"></span><span class="nn">Configuración</span></div>
-      <div class="build-tag" title="Versión de Atocha cargada en este momento"><b class="build-ed">GOOGLE</b> · Versión 12-dic · imprimir tareas · historial Open/Closed · clientes VIP · panel y pagos por negocio</div>
+      <div class="build-tag" title="Versión de Atocha cargada en este momento"><b class="build-ed">GOOGLE</b> · Versión 12-dic · cartera y recaudado · imprimir tareas · clientes VIP · panel y pagos por negocio</div>
     </div>
   </nav>
 
@@ -10109,7 +10117,8 @@ function negFiltrados() {
     else if (negF.est === 'sin_nombre' && (n.nombre || '').trim()) return false;
     else if (negF.est === 'imp' && !n.importante) return false;
     else if (negF.est === 'venc' && !n.vencimiento) return false;
-    else if (negF.est && ['con_nombre', 'sin_nombre', 'imp', 'venc'].indexOf(negF.est) < 0 && n.estado !== negF.est) return false;
+    else if (negF.est === 'cart_venc' && !negEsVencido(n)) return false;
+    else if (negF.est && ['con_nombre', 'sin_nombre', 'imp', 'venc', 'cart_venc'].indexOf(negF.est) < 0 && n.estado !== negF.est) return false;
     if (q) {
       const txt = normTxt([n.num, '#' + n.num, String(n.num).padStart(3, '0'), n.nombre, n.rubro, n.contacto, n.ciudad, n.vendedora, (NEG_ESTADOS[n.estado] || {}).n].join(' '));
       if (txt.indexOf(q) < 0) return false;
@@ -10117,6 +10126,20 @@ function negFiltrados() {
     return true;
   });
 }
+
+// ── Totales del listado: CARTERA (suma de precios) y RECAUDADO; la cartera vencida se resalta en rojo ──
+function negEsVencido(n) { const hoy = embToday(); return !!(n.vencimiento && String(n.vencimiento) < hoy && (Number(n.precio) || 0) > (Number(n.recaudado) || 0)); }
+function negTotalesHtml() {
+  const l = negList();
+  const cart = l.reduce((t, n) => t + (Number(n.precio) || 0), 0), rec = l.reduce((t, n) => t + (Number(n.recaudado) || 0), 0);
+  const ven = l.filter(negEsVencido), venMonto = ven.reduce((t, n) => t + ((Number(n.precio) || 0) - (Number(n.recaudado) || 0)), 0);
+  return `<div class="neg-tots">
+    <div class="neg-tot neg-tot-cart"><span>Cartera</span><b>${fmtCOP(cart)}</b></div>
+    ${ven.length ? `<div class="neg-tot neg-tot-ven" role="button" tabindex="0" title="Ver solo los negocios vencidos" onclick="negVerVencidos()"><span>Vencida · ${ven.length} ${ven.length === 1 ? 'negocio' : 'negocios'}</span><b>${fmtCOP(venMonto)}</b></div>` : ''}
+    <div class="neg-tot neg-tot-rec"><span>Recaudado</span><b>${fmtCOP(rec)}</b></div>
+  </div>`;
+}
+function negVerVencidos() { negF.est = negF.est === 'cart_venc' ? '' : 'cart_venc'; renderNegociosPage(); }
 function negPintarLista() {
   const el = document.getElementById('neg-lista-wrap'); if (!el) return;
   const filas = negFiltrados();
@@ -10174,6 +10197,7 @@ function renderNegociosPage() {
     <div class="card so-card">
       <div class="so-cab" style="margin-bottom:10px">
         <div><div class="card-title" style="margin:0">Listado numerado 1 al 200 · Primera fase</div></div>
+        ${negTotalesHtml()}
       </div>
       <div class="so-filtros">
         <input type="text" id="neg-q" placeholder="Buscar por número (1-200), nombre, rubro, ciudad o vendedora…" value="${embAttr(negF.q)}" oninput="negF.q=this.value;negPintarLista()">
@@ -10183,6 +10207,7 @@ function renderNegociosPage() {
           <option value="sin_nombre"${negF.est === 'sin_nombre' ? ' selected' : ''}>Sin nombre aún</option>
           <option value="imp"${negF.est === 'imp' ? ' selected' : ''}>⭐ Marcados importantes</option>
           <option value="venc"${negF.est === 'venc' ? ' selected' : ''}>Con fecha de vencimiento</option>
+          <option value="cart_venc"${negF.est === 'cart_venc' ? ' selected' : ''}>🔴 Cartera vencida</option>
           ${Object.keys(NEG_ESTADOS).map(k => `<option value="${k}"${negF.est === k ? ' selected' : ''}>${NEG_ESTADOS[k].n}</option>`).join('')}
         </select>
       </div>
