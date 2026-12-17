@@ -302,14 +302,14 @@ body.auth-on .ob-salir { display:block; }
 .mc-icon { width: 42px; height: 42px; border-radius: 10px; background: var(--blue-50); color: var(--blue-700); display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
 .mc-name { font-size: 16px; font-weight: 700; color: var(--gray-900); margin-bottom: 4px; }
 .mc-desc { font-size: 12px; color: var(--gray-400); margin-bottom: 12px; }
-.mc-footer { display: flex; align-items: center; justify-content: space-between; }
+.mc-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
 .status-badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
 .status-marcha { background: #D1FAE5; color: #065F46; }
 .status-planificacion { background: #FEF3C7; color: #92400E; }
 .status-desarrollo { background: #DBEAFE; color: #1E40AF; }
 .status-exploracion { background: #EDE9FE; color: #5B21B6; }
 .status-concepto { background: var(--gray-200); color: var(--gray-700); }
-.mc-amount { font-size: 18px; font-weight: 700; color: var(--gray-900); }
+.mc-amount { font-size: 18px; font-weight: 700; color: var(--gray-900); display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 4px; margin-left: auto; }
 
 /* ── PROJECT PAGE ── */
 .project-header { background: white; border-radius: var(--radius); padding: 24px; margin-bottom: 20px; box-shadow: var(--shadow); }
@@ -1333,7 +1333,7 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
       <div class="nav-item" onclick="toggleDark()" id="nav-dark"><span class="ni" data-i="moon"></span><span class="nn">Modo Oscuro</span></div>
       <div class="nav-item" onclick="authSalir()" id="nav-salir" style="display:none"><span class="ni" data-i="exit"></span><span class="nn">Cerrar sesión</span></div>
       <div class="nav-item" onclick="goPage('config')" id="nav-config"><span class="ni" data-i="gear"></span><span class="nn">Configuración</span></div>
-      <div class="build-tag" title="Versión de Atocha cargada en este momento"><b class="build-ed">GOOGLE</b> · Versión 12-dic · opción «no sumar» en proyectos · cartera y recaudado · clientes VIP · panel y pagos por negocio</div>
+      <div class="build-tag" title="Versión de Atocha cargada en este momento"><b class="build-ed">GOOGLE</b> · Versión 12-dic · Meta Total en el dashboard · consolidado sin duplicados · clientes VIP · panel y pagos por negocio</div>
     </div>
   </nav>
 
@@ -2754,6 +2754,7 @@ function renderDashboard() {
     (() => { const rd = rtDelDia(hoyS), rh = rd.filter(r => rtHecha(r, hoyS)).length; return tarjeta('rut', '🔁 Rutinas de hoy', rd.length ? rh + '/' + rd.length : '—', rd.length ? (rh === rd.length ? '¡Todas marcadas!' : (rd.length - rh) + ' sin marcar') : (rtList().length ? 'Hoy no toca ninguna' : 'Crea tu primera rutina'), rd.length && rh === rd.length ? '#059669' : 'var(--blue-600)'); })(),
     tarjeta('venc', '🔴 Tareas vencidas', overdue.length, overdue.length ? 'requieren atención' : 'todo al día', overdue.length ? 'var(--red)' : ''),
     tarjeta('pend', 'Tareas pendientes', all.filter(t=>!t.done).length, soon.length + ' por vencer esta semana', 'var(--orange)'),
+    tarjeta('meta', 'Meta Total', fmtCOP(state.metaTotal), 'Asignado ' + fmtCOP(assigned) + ' · ' + pct + '%', pct > 100 ? 'var(--red)' : '', true),
     dashConsolidadoCard(),
     dashNegociosCard(),
     dashVendedorasCard()
@@ -9650,8 +9651,10 @@ function consolidadoResumen(st) {
   let precioTotal = 0, recaudadoMods = 0, vencidos = 0, proximos = 0, conFecha = 0;
   const fechas = [];
   mods.forEach(m => {
-    precioTotal += Number(m.meta) || 0;
-    recaudadoMods += Number(m.recaudado) || 0;
+    if (!m.noSuma) {   // los marcados «no suma» no entran en precio ni recaudado (evita duplicar)
+      precioTotal += Number(m.meta) || 0;
+      recaudadoMods += Number(m.recaudado) || 0;
+    }
     const fv = modVencimientoEfectivo(m);
     if (fv) {
       conFecha++;
@@ -9714,8 +9717,9 @@ function dashConsolidado(scope) {
       const precio = Number(m.meta) || 0;
       const rec = modRecaudadoTotal(m, ings);
       const fv = modVencimientoEfectivo(m);
+      const noSuma = !!m.noSuma;
       const estF = !fv ? 'sin' : (fv < hoy ? 'venc' : (fv <= f30 ? 'prox' : 'ok'));
-      filas.push({ pid: id, biz: st.company || 'Negocio', m, precio, rec, pend: Math.max(0, precio - rec), fv, estF });
+      filas.push({ pid: id, biz: st.company || 'Negocio', m, precio, rec, pend: Math.max(0, precio - rec), fv, estF, noSuma });
     });
   });
   const pct = totPrecio ? Math.round(totRec / totPrecio * 100) : 0;
@@ -9736,12 +9740,12 @@ function dashConsolidado(scope) {
     <div class="dash-prog-txt">Saldo pendiente por recaudar: <b>${fmtCOP(Math.max(0, totPrecio - totRec))}</b></div>
     ${filas.length ? `<div class="so-scroll" style="margin-top:10px"><table class="so-tabla ls-tabla">
       <thead><tr>${esTodos ? '<th>Negocio</th>' : ''}<th>Proyecto</th><th class="n">Precio</th><th class="n">Recaudado</th><th class="n">Saldo</th><th>Vencimiento</th><th></th></tr></thead>
-      <tbody>${filas.map(r => `<tr>
+      <tbody>${filas.map(r => `<tr${r.noSuma ? ' style="opacity:.55" title="No suma en el consolidado"' : ''}>
         ${esTodos ? `<td><button type="button" class="pn-lnk" onclick="closeModal();switchProfile('${embAttr(r.pid)}')">${escHtml(r.biz)}</button></td>` : ''}
         <td class="ls-nom" title="${embAttr(r.m.name)}"><button type="button" class="pn-lnk" onclick="closeModal();${esTodos && r.pid !== profilesData.activeId ? `switchProfile('${embAttr(r.pid)}');goPage('mod_${embAttr(r.m.id)}')` : `goPage('mod_${embAttr(r.m.id)}')`}">${modChip(r.m)}${escHtml(r.m.name)}</button></td>
-        <td class="n"><b>${fmtCOP(r.precio)}</b></td>
+        <td class="n"><b>${fmtCOP(r.precio)}</b>${r.noSuma ? '<br><span class="mod-tag" style="background:#FEF3C7;color:#92400E">no suma</span>' : ''}</td>
         <td class="n" style="color:var(--green)"><b>${fmtCOP(r.rec)}</b></td>
-        <td class="n">${fmtCOP(r.pend)}</td>
+        <td class="n">${r.noSuma ? '—' : fmtCOP(r.pend)}</td>
         <td>${badgeF(r)}</td>
         <td class="so-ac">${!esTodos || r.pid === profilesData.activeId ? `<button type="button" class="dt-btn" title="Editar precio, recaudo y fecha" onclick="consolidadoEditMod('${embAttr(r.m.id)}')">✏️</button>` : ''}</td>
       </tr>`).join('')}</tbody>
