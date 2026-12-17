@@ -1333,7 +1333,7 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
       <div class="nav-item" onclick="toggleDark()" id="nav-dark"><span class="ni" data-i="moon"></span><span class="nn">Modo Oscuro</span></div>
       <div class="nav-item" onclick="authSalir()" id="nav-salir" style="display:none"><span class="ni" data-i="exit"></span><span class="nn">Cerrar sesión</span></div>
       <div class="nav-item" onclick="goPage('config')" id="nav-config"><span class="ni" data-i="gear"></span><span class="nn">Configuración</span></div>
-      <div class="build-tag" title="Versión de Atocha cargada en este momento"><b class="build-ed">GOOGLE</b> · Versión 12-dic · cartera y recaudado · imprimir tareas · clientes VIP · panel y pagos por negocio</div>
+      <div class="build-tag" title="Versión de Atocha cargada en este momento"><b class="build-ed">GOOGLE</b> · Versión 12-dic · opción «no sumar» en proyectos · cartera y recaudado · clientes VIP · panel y pagos por negocio</div>
     </div>
   </nav>
 
@@ -1788,7 +1788,7 @@ function modTipo(m) { return MOD_TIPOS[m && m.tipo] ? m.tipo : 'ingreso'; }
 function modEsCapital(m) { return modTipo(m) === 'capital'; }
 // Lo que el proyecto aporta a la Meta Total (el capital no cuenta; lo mensual se multiplica por 12).
 function modAporte(m) {
-  if (modEsCapital(m)) return 0;
+  if (modEsCapital(m) || (m && m.noSuma)) return 0;   // capital y los que tú marcas «no sumar» no cuentan en la Meta Total
   const v = Number(m.meta) || 0;
   return modTipo(m) === 'mensual' ? v * 12 : v;
 }
@@ -1797,8 +1797,9 @@ function totalCapital() { return (state.modules || []).filter(modEsCapital).redu
 function capitalAportado(estado) { return aliList().filter(a => a.tipo === 'inversor' && a.estado === estado).reduce((t, a) => t + (Number(a.monto) || 0), 0); }
 function modTag(m) {
   const t = modTipo(m);
-  if (t === 'ingreso') return '';
-  return `<span class="mod-tag${t === 'capital' ? ' cap' : ''}">${{ mensual: 'por mes', venta: 'venta', capital: 'capital' }[t]}</span>`;
+  const ns = m && m.noSuma && t !== 'capital' ? '<span class="mod-tag" title="Este proyecto no se suma a la Meta Total (Asignado)" style="background:#FEF3C7;color:#92400E">no suma</span>' : '';
+  if (t === 'ingreso') return ns;
+  return `<span class="mod-tag${t === 'capital' ? ' cap' : ''}">${{ mensual: 'por mes', venta: 'venta', capital: 'capital' }[t]}</span>` + ns;
 }
 function modEtiquetaCifra(m) { return { capital: 'Capital requerido', mensual: 'Ingreso mensual', venta: 'Venta aspirada' }[modTipo(m)] || 'Objetivo'; }
 const COLORS = ['#3B82F6','#10B981','#F59E0B','#EF4444','#8B5CF6','#EC4899','#06B6D4','#F97316'];
@@ -3712,6 +3713,7 @@ function openModuleModal(mod = null) {
       <div class="modal-field"><label>Fecha de vencimiento</label><input type="date" id="mf-vencimiento" value="${mod && mod.fechaVencimiento ? embAttr(mod.fechaVencimiento) : ''}"></div>
     </div>
     <div class="modal-field"><label>Tipo de cifra</label><select id="mf-tipo" onchange="modTipoAyuda()">${Object.keys(MOD_TIPOS).map(k => `<option value="${k}" ${selTipo === k ? 'selected' : ''}>${MOD_TIPOS[k].n}</option>`).join('')}</select><div id="mf-tipo-ayuda" class="emb-hint" style="margin:6px 0 0">${MOD_TIPOS[selTipo].ayuda}</div></div>
+    <label class="modal-field" style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;margin-top:-4px"><input type="checkbox" id="mf-suma" style="margin-top:3px" ${mod && mod.noSuma ? '' : 'checked'}><span><b>Contar en la Meta Total (Asignado)</b><br><small style="color:var(--gray-500)">Desmárcala si este valor ya está contado en otro proyecto (se evita duplicar). El proyecto conserva su valor, solo deja de sumar.</small></span></label>
     <div class="modal-field"><label>Phase</label><select id="mf-status">${STATUSES.map(s => `<option value="${s.key}" ${selStatus===s.key?'selected':''}>${s.label}</option>`).join('')}</select></div>
     <div class="modal-field"><label>Ícono</label><div class="emoji-grid" id="eg">${ICON_KEYS.map(e => `<button type="button" class="emoji-btn ${e===selEmoji?'selected':''}" data-k="${e}" onclick="selectEmoji('${e}')" title="${e}">${ico(e, 20)}</button>`).join('')}</div></div>
     ${isEdit ? `<button onclick="deleteModule('${mod.id}')" style="width:100%;padding:10px;background:#FEE2E2;color:var(--red);border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;margin-top:8px;">🗑 Eliminar proyecto</button>` : ''}
@@ -3742,6 +3744,7 @@ function saveModule(id) {
   const desc = document.getElementById('mf-desc').value.trim();
   const status = document.getElementById('mf-status').value;
   const tipo = MOD_TIPOS[document.getElementById('mf-tipo').value] ? document.getElementById('mf-tipo').value : 'ingreso';
+  const sumEl = document.getElementById('mf-suma'), noSuma = sumEl ? !sumEl.checked : false;
   if (id) {
     const m = state.modules.find(x => x.id === id);
     const ce = document.getElementById('mf-cod'), crudo = ce ? ce.value.trim() : '';
@@ -3757,10 +3760,12 @@ function saveModule(id) {
       m.cod = nuevo;
     }
     Object.assign(m, { name, desc, icon: window._selEmoji, status, meta, tipo, recaudado, fechaVencimiento });
+    if (noSuma) m.noSuma = true; else delete m.noSuma;
   } else {
     const plantEl = document.getElementById('mf-plantilla');
     const plant = plantEl ? plantEl.value : (/gohotel/i.test(state.company || '') ? 'hotel' : 'agencia');
     const nuevo = { id: 'mod_' + Date.now(), name, desc, icon: window._selEmoji, status, meta, tipo, recaudado, fechaVencimiento, tasks: [] };
+    if (noSuma) nuevo.noSuma = true;
     if (plant === 'hotel') {
       nuevo.origenGoHotels = true;
       nuevo.panel = { plantilla: 'hotel', areas: pnAreasHotelCrear() };
