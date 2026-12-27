@@ -1180,6 +1180,7 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
 .dark .gh-phase { background:var(--gray-700); }
 .gh-phase h4 { font-size:13px; font-weight:800; margin:0 0 6px; color:var(--gray-900); }
 .gh-phase ul { margin:0; padding-left:16px; font-size:12.5px; color:var(--gray-600); line-height:1.5; }
+.neg-wa{display:inline-block;background:#15803d;color:#fff;border-radius:14px;padding:4px 10px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
 </style>
 <body>
 
@@ -5754,24 +5755,24 @@ function embMapa(p) {
 function embANegocios(items) {
   const negs = negList(), limpio = s => String(s || '').trim().toLowerCase(), digitos = t => String(t || '').replace(/\D/g, '');
   const categorias = new Set((state.modules || []).map(m => limpio(m.name)));
-  let n = 0, sinCupo = 0;
+  let n = 0, sinCupo = 0, act = 0;
   items.forEach(p => {
     if (!p.nombre || categorias.has(limpio(p.nombre))) return;   // las tarjetas con nombre de categoría no son negocios
     const tel = digitos(p.telefono), dir = embDir(p) || p.ciudad || '';
     const ya = negs.find(x => (tel && digitos(x.telefono) === tel) || limpio(x.nombre) === limpio(p.nombre));
-    if (ya) { if (!ya.ciudad) ya.ciudad = dir; return; }
+    if (ya) { if ((!ya.ciudad && dir) || (!ya.telefono && p.telefono)) { ya.ciudad = ya.ciudad || dir; ya.telefono = ya.telefono || p.telefono; act++; } return; }
     const h = negs.find(x => !x.nombre && !x.telefono && !x.contacto && !x.notas && !x.recaudado && !(x.tareas || []).length && !(x.gestiones || []).length);
     if (!h) { sinCupo++; return; }
     const mod = (state.modules || []).find(m => m.id === p.moduleId);
     Object.assign(h, { nombre: p.nombre, telefono: p.telefono || '', contacto: p.contacto || '', ciudad: dir, rubro: mod ? mod.name : '', estado: 'prospecto' }); n++;
   });
-  return { n, sinCupo };
+  return { n, sinCupo, act };
 }
 function embTraerANegocios() {
   const r = embANegocios(embList());
-  if (r.n) saveLocal();
+  if (r.n || r.act) saveLocal();
   renderNegociosPage();
-  showToast(r.n ? '✅ ' + r.n + ' negocios traídos del Embudo' + (r.sinCupo ? ' · ' + r.sinCupo + ' sin cupo' : '') : 'No hay negocios nuevos en el Embudo');
+  showToast(r.n ? '✅ ' + r.n + ' negocios traídos del Embudo' + (r.act ? ' · ' + r.act + ' completados' : '') + (r.sinCupo ? ' · ' + r.sinCupo + ' sin cupo' : '') : r.act ? '✅ ' + r.act + ' negocios completados' : 'No hay negocios nuevos en el Embudo');
 }
 // Carga muchos prospectos de una vez en un proyecto: una empresa por línea.
 function embListaAbrir() {
@@ -10587,17 +10588,24 @@ function negTotalesHtml() {
   </div>`;
 }
 function negVerVencidos() { negF.est = negF.est === 'cart_venc' ? '' : 'cart_venc'; renderNegociosPage(); }
+// Identificador de WhatsApp al inicio de la línea: al tocarlo abre el chat para el primer contacto.
+let negSoloWa = false;
+function negWaHtml(tel) {
+  const u = embWa(tel);
+  return u ? `<a class="neg-wa" href="${embAttr(u)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Escribir por WhatsApp a ${embAttr(tel)}">💬 Escribir</a>` : '';
+}
 function negPintarLista() {
   const el = document.getElementById('neg-lista-wrap'); if (!el) return;
-  const filas = negFiltrados();
+  const filas = negFiltrados().filter(n => !negSoloWa || embWa(n.telefono));
   if (!filas.length) { el.innerHTML = '<div class="empty-panel">Ningún negocio coincide con el filtro.</div>'; return; }
   el.innerHTML = `<div class="so-scroll"><table class="so-tabla ls-tabla">
-    <thead><tr><th>N°</th><th>★</th><th>Nombre del negocio</th><th>Estado</th><th>Contacto / Ciudad</th><th>Vendedora</th><th class="n">Precio</th><th class="n">Recaudado</th><th>Vencimiento</th><th class="n">Gest.</th></tr></thead>
+    <thead><tr><th>WhatsApp</th><th>N°</th><th>★</th><th>Nombre del negocio</th><th>Estado</th><th>Contacto / Ciudad</th><th>Vendedora</th><th class="n">Precio</th><th class="n">Recaudado</th><th>Vencimiento</th><th class="n">Gest.</th></tr></thead>
     <tbody>${filas.map(n => {
       const st = NEG_ESTADOS[n.estado] || NEG_ESTADOS.sin_iniciar;
       const nom = (n.nombre || '').trim();
       const gest = (n.gestiones || []).length + (n.tareas || []).length;
       return `<tr class="neg-row-click" onclick="negAbrir(${n.num})">
+        <td>${negWaHtml(n.telefono)}</td>
         <td><span class="neg-num">#${String(n.num).padStart(3, '0')}</span></td>
         <td><button type="button" class="neg-star${n.importante ? ' on' : ''}" onclick="event.stopPropagation();negToggleImp(${n.num})" title="Cliente VIP">${n.importante ? '★' : '☆'}</button></td>
         <td class="ls-nom">${nom ? `<b>${escHtml(nom)}</b>` : `<span class="so-mut">Negocio #${String(n.num).padStart(3, '0')} (clic para nombrar)</span>`}${n.rubro ? `<div style="font-size:11px;color:var(--gray-400)">${escHtml(n.rubro)}</div>` : ''}</td>
@@ -10626,6 +10634,7 @@ function renderNegociosPage() {
           <div class="so-sub">Tus clientes VIP (los que marcas con ★, hasta 12) y el listado numerado del 1 al 200. Haz clic en cualquiera para abrir su tarjeta.</div>
         </div>
         <div class="so-btns">
+          <button type="button" class="edit-btn" onclick="negSoloWa=!negSoloWa;this.textContent=negSoloWa?'📋 Ver todos':'💬 Solo con WhatsApp';negPintarLista()">${negSoloWa ? '📋 Ver todos' : '💬 Solo con WhatsApp'}</button>
           <button type="button" class="edit-btn" onclick="embTraerANegocios()">📥 Traer del Embudo</button>
           <button type="button" class="edit-btn" onclick="negImportarAbrir()">📋 Cargar nombres en bloque</button>
           <button type="button" class="edit-btn" onclick="negExportarCsv()">📥 Exportar CSV</button>
