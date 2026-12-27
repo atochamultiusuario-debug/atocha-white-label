@@ -1332,6 +1332,7 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
       </div>
       <div class="nav-section">Gestión</div>
       <div class="nav-item" onclick="goPage('checklist')" id="nav-checklist"><span class="ni" data-i="list"></span><span class="nn">Checklist Maestro</span> <span class="badge" id="badge-checklist" style="display:none">0</span></div>
+      <div class="nav-item auth-solo" onclick="goPage('reportes')" id="nav-reportes"><span class="ni" data-i="note"></span><span class="nn">Reporte semanal</span></div>
       <div class="nav-item" onclick="goPage('notas')" id="nav-notas"><span class="ni" data-i="note"></span><span class="nn">Notas</span></div>
       <div class="nav-item" onclick="goPage('soportes')" id="nav-soportes"><span class="ni" data-i="clip"></span><span class="nn">Soportes</span></div>
       <div class="nav-item" onclick="goPage('sync')" id="nav-sync"><span class="ni" data-i="cloud"></span><span class="nn">Sincronización</span></div>
@@ -2659,6 +2660,7 @@ function goPage(page) {
   else if (page === 'negocios') renderNegociosPage();
   else if (page === 'vendedoras') renderVendedorasPage();
   else if (page === 'contratos') renderContratosPage();
+  else if (page === 'reportes') renderReportes();
   else if (page === 'sync') renderSync();
   else if (page === 'backup') renderBackup();
   else if (page === 'config') renderConfig();
@@ -2689,6 +2691,7 @@ function getPageTitle(page) {
   if (page === 'listados') return 'Listados';
   if (page === 'contactos') return 'Contactos';
   if (page === 'embudo') return 'Embudo de prospectos';
+  if (page === 'reportes') return 'Reporte semanal';
   if (page === 'sync') return 'Sincronización';
   if (page === 'backup') return 'Backup';
   if (page === 'config') return 'Configuración';
@@ -6379,6 +6382,101 @@ function embDelete() {
 // ═══════════════════════════════════════════
 //  SYNC (Supabase)
 // ═══════════════════════════════════════════
+// ═══════════════════════════════════════════
+//  REPORTE SEMANAL (tabla atocha_reportes; ver reportes.sql)
+// ═══════════════════════════════════════════
+let rpLista = [], rpEdit = null;
+const RP_CAMPOS = [
+  ['vis', 'Negocios visitados', 'number'], ['int', 'Interesados', 'number'], ['ins', 'Inscritos en la semana', 'number'],
+  ['din', 'Dinero recibido ($)', 'number'], ['atr', 'Negocios atrasados en el pago', 'area'], ['cat', 'Categorías con más interés', 'cats'],
+  ['pro', 'Problemas o dudas', 'area'], ['met', 'Meta de inscritos próxima semana', 'number']];
+const rpNum = v => Math.max(0, Number(v) || 0);
+const rpMio = r => !!authSession && r.user_id === authSession.user.id;
+// Acumulado de una persona en un negocio, hasta la semana del reporte.
+function rpAcum(r) {
+  return rpLista.filter(x => x.user_id === r.user_id && x.negocio === r.negocio && x.hasta <= r.hasta).reduce((t, x) => t + rpNum(x.datos.ins), 0);
+}
+function rpTexto(r) {
+  const d = r.datos, g = k => (d[k] === 0 || d[k] ? d[k] : '-');
+  return ['*REPORTE SEMANAL* - ' + r.autor, r.negocio_nombre, 'Semana: ' + formatDate(r.desde) + ' al ' + formatDate(r.hasta),
+    ...RP_CAMPOS.map(([k, n]) => n + ': ' + (k === 'din' ? '$' + rpNum(d.din).toLocaleString('es-CO') : g(k))),
+    'Inscritos acumulados: ' + rpAcum(r)].join('\n');
+}
+async function renderReportes() {
+  const c = document.getElementById('page-content');
+  if (!AUTH_ON || !authSession) { c.innerHTML = '<div class="card">El reporte semanal necesita entrar con Google.</div>'; return; }
+  c.innerHTML = '<div class="card">Cargando reportes…</div>';
+  let error = '';
+  try {
+    const res = await sbFetch('/rest/v1/atocha_reportes?select=*&order=hasta.desc,actualizado.desc&limit=500');
+    if (res.ok) rpLista = await res.json();
+    else error = res.status === 404 ? 'Falta crear la tabla: ejecuta reportes.sql en Supabase.' : 'No se pudieron cargar los reportes (error ' + res.status + ').';
+  } catch (e) { error = 'Sin conexión. Revisa tu internet y vuelve a abrir esta página.'; }
+  if (currentPage !== 'reportes') return;
+  if (error) { c.innerHTML = '<div class="card">' + escHtml(error) + '</div>'; return; }
+  rpPintar();
+}
+function rpPintar() {
+  const r = rpEdit ? rpLista.find(x => x.id === rpEdit) : null, d = r ? r.datos : {};
+  const hoy = embToday(), est = 'box-sizing:border-box;width:100%;padding:10px;margin:4px 0 12px;border:1px solid var(--gray-200);border-radius:8px;background:transparent;color:inherit;font:inherit';
+  const campo = (id, nom, tipo, val) => `<label for="rp-${id}" style="font-size:13px;font-weight:600">${nom}</label>` + (tipo === 'area'
+    ? `<textarea id="rp-${id}" rows="2" style="${est}">${escHtml(String(val ?? ''))}</textarea>`
+    : `<input id="rp-${id}" type="${tipo === 'cats' ? 'text' : tipo}" ${tipo === 'number' ? 'min="0" inputmode="numeric"' : ''} ${tipo === 'cats' ? 'list="rp-cats"' : ''} value="${embAttr(String(val ?? ''))}" style="${est}">`);
+  document.getElementById('page-content').innerHTML = `
+  <div class="card" style="max-width:640px;margin-bottom:16px">
+    <div class="card-title">${r ? 'Editar reporte' : 'Nuevo reporte semanal'}</div>
+    ${campo('desde', 'Fecha desde', 'date', r ? r.desde : calSuma(hoy, -6))}
+    ${campo('hasta', 'Fecha hasta', 'date', r ? r.hasta : hoy)}
+    ${campo('autor', 'Nombre de quien reporta', 'text', r ? r.autor : authSession.user.name)}
+    ${campo('destino', 'Correo de Google de quien recibe el reporte (el dueño)', 'email', r ? r.destino_email : state.reporteDestino || '')}
+    ${RP_CAMPOS.map(([k, n, t]) => campo(k, n, t, d[k])).join('')}
+    <datalist id="rp-cats">${state.modules.map(m => `<option value="${embAttr(m.name || '')}">`).join('')}</datalist>
+    <button type="button" class="btn-add" id="rp-guardar" onclick="rpGuardar()">💾 Guardar reporte</button>
+    ${r ? '<button type="button" class="edit-btn" onclick="rpEditar(null)">Cancelar</button>' : ''}
+  </div>
+  <div class="card" style="max-width:640px">
+    <div class="card-title">Historial</div>
+    ${rpLista.map(x => `<details style="border-bottom:1px solid var(--gray-200);padding:10px 0">
+      <summary><b>${escHtml(formatDate(x.desde))} al ${escHtml(formatDate(x.hasta))}</b> · ${escHtml(x.autor)} · ${rpNum(x.datos.ins)} inscritos</summary>
+      <div style="white-space:pre-wrap;margin:10px 0">${escHtml(rpTexto(x))}</div>
+      <button type="button" class="edit-btn" onclick="rpWhatsApp('${embAttr(x.id)}')">Compartir por WhatsApp</button>
+      <button type="button" class="edit-btn" onclick="rpImprimir('${embAttr(x.id)}')">Imprimir</button>
+      ${rpMio(x) ? `<button type="button" class="edit-btn" onclick="rpEditar('${embAttr(x.id)}')">Editar</button>` : ''}
+    </details>`).join('') || '<div class="so-sub">Todavía no hay reportes.</div>'}
+  </div>`;
+}
+function rpEditar(id) { rpEdit = id; rpPintar(); document.getElementById('page-content').scrollIntoView(); }
+async function rpGuardar() {
+  const v = k => document.getElementById('rp-' + k).value.trim();
+  const desde = v('desde'), hasta = v('hasta'), destino = v('destino').toLowerCase();
+  if (!desde || !hasta || hasta < desde) { showToast('Revisa las fechas'); return; }
+  if (!/^\S+@\S+\.\S+$/.test(destino)) { showToast('Escribe el correo de quien recibe el reporte'); return; }
+  const datos = {};
+  RP_CAMPOS.forEach(([k, , t]) => { datos[k] = t === 'number' ? (v(k) === '' ? '' : rpNum(v(k))) : v(k); });
+  const previo = rpEdit ? rpLista.find(x => x.id === rpEdit) : null;
+  const fila = { autor: v('autor') || authSession.user.email, autor_email: authSession.user.email, destino_email: destino,
+    negocio: previo ? previo.negocio : state.clientId || '', negocio_nombre: previo ? previo.negocio_nombre : state.company || '',
+    desde, hasta, datos, actualizado: new Date().toISOString() };
+  const b = document.getElementById('rp-guardar'); b.disabled = true;
+  try {
+    const res = await sbFetch('/rest/v1/atocha_reportes' + (previo ? '?id=eq.' + encodeURIComponent(previo.id) : ''),
+      { method: previo ? 'PATCH' : 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(fila) });
+    if (!res.ok) throw new Error('http ' + res.status);
+  } catch (e) { b.disabled = false; showToast('No se guardó. Revisa la conexión e intenta otra vez.'); return; }
+  state.reporteDestino = destino; saveLocal(); rpEdit = null;
+  showToast('✅ Reporte guardado');
+  renderReportes();
+}
+function rpWhatsApp(id) {
+  const r = rpLista.find(x => x.id === id); if (r) window.open('https://wa.me/?text=' + encodeURIComponent(rpTexto(r)), '_blank', 'noopener');
+}
+function rpImprimir(id) {
+  const r = rpLista.find(x => x.id === id); if (!r) return;
+  const w = window.open('', '_blank'); if (!w) { showToast('Permite las ventanas emergentes para imprimir'); return; }
+  w.document.write('<meta charset="utf-8"><title>Reporte semanal</title><pre style="font:15px/1.6 sans-serif;white-space:pre-wrap">' + escHtml(rpTexto(r)) + '</pre>');
+  w.document.close(); w.focus(); w.print();
+}
+
 function renderSync() {
   const connected = sbOk();
   document.getElementById('page-content').innerHTML = `
