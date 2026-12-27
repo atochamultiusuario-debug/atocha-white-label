@@ -5582,6 +5582,7 @@ function embCard(p, idx) {
     <button class="emb-name" onclick="embOpen('${id}')">${escHtml(p.nombre)}</button>
     <div class="emb-prgrow"><button type="button" class="sit-btn" onclick="embProgAbrir('${id}')" title="Cambiar progress">${prgChip(p)}</button></div>
     ${p.rubro ? `<div class="emb-rubro">${escHtml(p.rubro)}</div>` : ''}
+    ${embDir(p) ? `<div class="emb-rubro">📍 <a href="${embAttr(embMapa(p))}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${escHtml(embDir(p))}</a></div>` : ''}
     <div class="emb-money">
       <span class="emb-fee${m ? '' : ' zero'}">${m ? fmtCOP(m) + ' /mes' : 'Sin mensualidad'}</span>
       ${v ? `<span class="emb-proj">Proyecto ${fmtCOP(v)}</span>` : ''}
@@ -5613,7 +5614,7 @@ function embExportCsv() {
     return '"' + s.replace(/"/g, '""') + '"';
   };
   const cab = ['Empresa', 'Qué fabrica o vende', 'Etapa', 'Mensualidad (COP)', 'Valor del proyecto (COP)', 'Servicios',
-    'Contacto', 'WhatsApp o teléfono', 'Correo', 'Ciudad o país', 'Responsable', 'Próxima actividad', 'Fecha de la próxima actividad',
+    'Contacto', 'WhatsApp o teléfono', 'Correo', 'Dirección', 'Ciudad o país', 'Responsable', 'Próxima actividad', 'Fecha de la próxima actividad',
     'Actividades pendientes', 'Novedades (la más nueva primero)', 'Días sin novedad', 'Contactos hechos', 'Enlaces',
     'Motivo si se perdió', 'Notas'];
   const filas = list.map(p => {
@@ -5621,7 +5622,7 @@ function embExportCsv() {
     const sig = pend[0];
     return [
       p.nombre, p.rubro, etapaNombre(p.etapa), Number(p.mensualidad) || 0, Number(p.valorProyecto) || 0,
-      (p.servicios || []).join(', '), p.contacto, p.telefono, p.email, p.ciudad, p.responsable,
+      (p.servicios || []).join(', '), p.contacto, p.telefono, p.email, embDir(p), p.ciudad, p.responsable,
       sig ? sig.texto : '', sig ? sig.fecha : '',
       pend.map(a => (a.fecha ? a.fecha + ': ' : '') + a.texto).join(' | '),
       (p.bitacora || []).slice().reverse().map(x => embFechaHora(x.fecha) + ': ' + x.texto).join(' | '),
@@ -5741,14 +5742,45 @@ function embMove(id, etapa) {
   if (etapa === 'activo') showToast('✅ Cliente activo: pasado al Panel de trabajo');
 }
 
+// Dirección del prospecto (también reconoce la que se escribió en "Qué fabrica o vende" como "Dirección: ...").
+function embDir(p) {
+  if (p.direccion != null) return p.direccion;
+  const m = /^\s*direcci[oó]n\s*:\s*(.+)$/i.exec(p.rubro || ''); return m ? m[1].trim() : '';
+}
+function embMapa(p) {
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([embDir(p), p.ciudad].filter(Boolean).join(', '));
+}
+// Anota empresas en el primer número libre de NEGOCIOS (1–200). No cambia los ya llenos (solo completa una dirección vacía).
+function embANegocios(items) {
+  const negs = negList(), limpio = s => String(s || '').trim().toLowerCase(), digitos = t => String(t || '').replace(/\D/g, '');
+  const categorias = new Set((state.modules || []).map(m => limpio(m.name)));
+  let n = 0, sinCupo = 0;
+  items.forEach(p => {
+    if (!p.nombre || categorias.has(limpio(p.nombre))) return;   // las tarjetas con nombre de categoría no son negocios
+    const tel = digitos(p.telefono), dir = embDir(p) || p.ciudad || '';
+    const ya = negs.find(x => (tel && digitos(x.telefono) === tel) || limpio(x.nombre) === limpio(p.nombre));
+    if (ya) { if (!ya.ciudad) ya.ciudad = dir; return; }
+    const h = negs.find(x => !x.nombre && !x.telefono && !x.contacto && !x.notas && !x.recaudado && !(x.tareas || []).length && !(x.gestiones || []).length);
+    if (!h) { sinCupo++; return; }
+    const mod = (state.modules || []).find(m => m.id === p.moduleId);
+    Object.assign(h, { nombre: p.nombre, telefono: p.telefono || '', contacto: p.contacto || '', ciudad: dir, rubro: mod ? mod.name : '', estado: 'prospecto' }); n++;
+  });
+  return { n, sinCupo };
+}
+function embTraerANegocios() {
+  const r = embANegocios(embList());
+  if (r.n) saveLocal();
+  renderNegociosPage();
+  showToast(r.n ? '✅ ' + r.n + ' negocios traídos del Embudo' + (r.sinCupo ? ' · ' + r.sinCupo + ' sin cupo' : '') : 'No hay negocios nuevos en el Embudo');
+}
 // Carga muchos prospectos de una vez en un proyecto: una empresa por línea.
 function embListaAbrir() {
   const mods = (state.modules || []).filter(m => !modEsCapital(m));
   if (!mods.length) { showToast('Primero crea un proyecto'); return; }
   setModal(`<h3>📋 Cargar prospectos en lista</h3>
-    <p class="so-sub" style="margin-bottom:10px">Una empresa por línea: <b>Nombre; Teléfono; Contacto; Dirección o ciudad</b>. Solo el nombre es obligatorio. Puedes pegar columnas copiadas de Excel.</p>
+    <p class="so-sub" style="margin-bottom:10px">Una empresa por línea: <b>Nombre; Teléfono; Contacto; Dirección</b>. Solo el nombre es obligatorio. Puedes pegar columnas copiadas de Excel.</p>
     <div class="modal-field"><label>Categoría (proyecto)</label><select id="el-mod">${mods.map(m => `<option value="${embAttr(m.id)}">${escHtml(modTxt(m))}</option>`).join('')}</select></div>
-    <div class="modal-field"><label>Lista</label><textarea id="el-lista" rows="10" placeholder="Restaurante El Sabor; 300 000 0000; Ana; Centro"></textarea></div>
+    <div class="modal-field"><label>Lista</label><textarea id="el-lista" rows="10" placeholder="Restaurante El Sabor; 300 000 0000; Ana; Calle 00 #00-00, Centro"></textarea></div>
     <div class="modal-actions">
       <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
       <button class="btn-confirm" onclick="embListaGuardar()">Cargar</button>
@@ -5759,28 +5791,21 @@ function embListaGuardar() {
   const mod = (state.modules || []).find(m => m.id === document.getElementById('el-mod').value); if (!mod) return;
   const list = embList(), limpio = s => String(s || '').trim().toLowerCase();
   const ya = new Set(list.map(p => limpio(p.nombre) + '|' + limpio(p.telefono)));
-  let n = 0, rep = 0, enNeg = 0, sinCupo = 0;
-  const negs = negList(), digitos = t => String(t || '').replace(/\D/g, '');
-  // Anota la empresa en el primer número libre de NEGOCIOS (1–200), si todavía no está. No cambia los ya llenos.
-  const anotar = (nombre, telefono, contacto, ciudad) => {
-    const tel = digitos(telefono);
-    if (negs.some(x => (tel && digitos(x.telefono) === tel) || (!tel && limpio(x.nombre) === limpio(nombre)))) return;
-    const h = negs.find(x => !x.nombre && !x.telefono && !x.contacto && !x.notas && !x.recaudado && !(x.tareas || []).length && !(x.gestiones || []).length);
-    if (!h) { sinCupo++; return; }
-    Object.assign(h, { nombre, telefono, contacto, ciudad, rubro: mod.name || '', estado: 'prospecto' }); enNeg++;
-  };
+  let n = 0, rep = 0;
+  const items = [];
   document.getElementById('el-lista').value.split('\n').forEach(linea => {
-    const [nombre = '', telefono = '', contacto = '', ciudad = ''] = linea.split(/[;\t]/).map(x => x.trim());
+    const [nombre = '', telefono = '', contacto = '', direccion = ''] = linea.split(/[;\t]/).map(x => x.trim());
     if (!nombre) return;
-    anotar(nombre, telefono, contacto, ciudad);
+    items.push({ nombre, telefono, contacto, direccion, moduleId: mod.id });
     const clave = limpio(nombre) + '|' + limpio(telefono);
     if (ya.has(clave)) { rep++; return; }
     ya.add(clave);
     const p = { id: embId('p'), moduleId: mod.id, nombre, rubro: mod.name || '', etapa: 'prospecto', mensualidad: 0, valorProyecto: 0, servicios: [],
-      contacto, telefono, email: '', ciudad, responsable: '', notas: '', prog: 'inprogress',
+      contacto, telefono, email: '', ciudad: '', direccion, responsable: '', notas: '', prog: 'inprogress',
       desde: new Date().toISOString(), actividades: [], bitacora: [], enlaces: [] };
     list.push(p); embSincEtapaP(p); embSincronizarPanel(p, false); n++;
   });
+  const { n: enNeg, sinCupo } = embANegocios(items);
   if (!n && !enNeg) { showToast(rep ? 'Todos ya estaban cargados' : 'Pega al menos un nombre'); return; }
   saveLocal(); closeModal(); renderSidebar(); renderEmbudo();
   showToast('✅ ' + n + ' en Embudo · ' + enNeg + ' en NEGOCIOS' + (rep ? ' · ' + rep + ' ya estaban en Embudo' : '') + (sinCupo ? ' · ' + sinCupo + ' sin cupo en NEGOCIOS' : ''));
@@ -5829,6 +5854,8 @@ function embOpen(id, etapaForzada) {
     <h3>${p ? 'Editar prospecto' : 'Nuevo prospecto'}</h3>
     <div class="modal-field"><label>Empresa</label><input type="text" id="emb-nombre" value="${v('nombre')}" oninput="embRefreshTpl()"></div>
     <div class="modal-field"><label>Qué fabrica o vende</label><input type="text" id="emb-rubro" value="${v('rubro')}"></div>
+    <div class="modal-field"><label>📍 Dirección</label><input type="text" id="emb-dir" value="${embAttr(p ? embDir(p) : '')}" placeholder="Calle, número, barrio">
+      ${p && embDir(p) ? `<a href="${embAttr(embMapa(p))}" target="_blank" rel="noopener noreferrer">🗺️ Ver en el mapa</a>` : ''}</div>
     <div class="emb-row">
       <div class="modal-field"><label>Etapa</label>
         <select id="emb-etapa" onchange="embRefreshTpl()">${embOpcionesEtapa(modSel, p ? (embEtapaPDe(p) || {}).id || etapa : (cust && !etapaForzada ? cust[0].id : etapa))}</select>
@@ -5967,6 +5994,7 @@ function embSave() {
     telefono: document.getElementById('emb-tel').value.trim(),
     email: document.getElementById('emb-email').value.trim(),
     ciudad: document.getElementById('emb-ciudad').value.trim(),
+    direccion: document.getElementById('emb-dir').value.trim(),
     responsable: document.getElementById('emb-resp').value.trim(),
     moduleId: document.getElementById('emb-modulo').value,
     motivoPerdido: document.getElementById('emb-motivo').value.trim(),
@@ -5995,6 +6023,7 @@ function embSave() {
     embSincEtapaP(nuevoP);
     if (nuevoP.etapa === 'activo' || nuevoP.moduleId) embSincronizarPanel(nuevoP, nuevoP.etapa === 'activo');
   }
+  embANegocios([cur || list.find(x => x.id === nuevoId)]);
   saveLocal(); renderSidebar(); renderEmbudo();
   if (nuevoId) {            // un prospecto nuevo se vuelve a abrir para cargarle actividades
     embOpen(nuevoId);
@@ -9544,7 +9573,7 @@ function impEmpresaHtml(pid) {
   let h = `<h2>Datos</h2><dl class="dato">
     ${fila('Qué fabrica o vende', p.rubro)}${fila('Etapa', embNombreEtapaP(p))}${fila('Proyecto', m ? modTxt(m) : '')}
     ${filaF('Mensualidad', Number(p.mensualidad) ? fmtCOP(Number(p.mensualidad)) : '')}${p.valorProyecto ? fila('Valor del proyecto', fmtCOP(Number(p.valorProyecto))) : ''}
-    ${fila('Servicios', (p.servicios || []).join(', '))}${filaF('Persona de contacto', p.contacto)}${filaF('WhatsApp o teléfono', p.telefono)}${filaF('Correo', p.email)}${fila('Ciudad o país', p.ciudad)}${fila('Responsable', p.responsable)}${fila('Motivo si se perdió', p.motivoPerdido)}</dl>`;
+    ${fila('Servicios', (p.servicios || []).join(', '))}${filaF('Persona de contacto', p.contacto)}${filaF('WhatsApp o teléfono', p.telefono)}${filaF('Correo', p.email)}${fila('Dirección', embDir(p))}${fila('Ciudad o país', p.ciudad)}${fila('Responsable', p.responsable)}${fila('Motivo si se perdió', p.motivoPerdido)}</dl>`;
   const pend = embPendientes(p), hechas = (p.actividades || []).filter(a => a.hecha).sort((a, b) => (a.fechaHecha || '') < (b.fechaHecha || '') ? 1 : -1).slice(0, 10);
   h += `<h2>Actividades pendientes (${pend.length})</h2>` + impTabla([{ t: 'Actividad' }, { t: 'Fecha' }], pend.map(a => [escHtml(a.texto), a.fecha ? formatDate(a.fecha) : 'Sin fecha']), 'Sin actividades pendientes.');
   if (hechas.length) h += `<h2>Últimas actividades hechas</h2>` + impTabla([{ t: 'Actividad' }, { t: 'Hecha el' }], hechas.map(a => [escHtml(a.texto), a.fechaHecha ? formatDate(a.fechaHecha) : '—']), '');
@@ -10597,6 +10626,7 @@ function renderNegociosPage() {
           <div class="so-sub">Tus clientes VIP (los que marcas con ★, hasta 12) y el listado numerado del 1 al 200. Haz clic en cualquiera para abrir su tarjeta.</div>
         </div>
         <div class="so-btns">
+          <button type="button" class="edit-btn" onclick="embTraerANegocios()">📥 Traer del Embudo</button>
           <button type="button" class="edit-btn" onclick="negImportarAbrir()">📋 Cargar nombres en bloque</button>
           <button type="button" class="edit-btn" onclick="negExportarCsv()">📥 Exportar CSV</button>
         </div>
