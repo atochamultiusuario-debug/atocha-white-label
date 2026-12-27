@@ -5474,6 +5474,7 @@ function renderEmbudo() {
       ${list.length && pendientes ? `<button class="edit-btn" onclick="embImportModules()">⬇️ Importar ${pendientes} desde Módulos</button>` : ''}
       ${list.length ? `<button class="edit-btn" onclick="embExportCsv()" title="Se abre en Excel">📥 Descargar en PC</button>` : ''}
       <button class="edit-btn" onclick="embFullscreen()" title="Oculta el menú y usa toda la pantalla">⛶ Pantalla completa</button>
+      <button class="edit-btn" onclick="embListaAbrir()">📋 Cargar lista</button>
       <button class="btn-add" onclick="embOpen()">+ Nuevo prospecto</button>
     </div>
   </div>`;
@@ -5483,6 +5484,7 @@ function renderEmbudo() {
     <div class="emb-blank">
       <p>Aún no hay prospectos en el embudo.${pendientes ? ` Puedes traer tus ${pendientes} módulos como prospectos y luego ajustar la etapa de cada uno.` : ''}</p>
       ${pendientes ? `<button class="btn-add" onclick="embImportModules()">⬇️ Importar ${pendientes} módulos como prospectos</button>` : `<button class="btn-add" onclick="embOpen()">+ Nuevo prospecto</button>`}
+      <button class="edit-btn" onclick="embListaAbrir()">📋 Cargar lista</button>
     </div>`;
     return;
   }
@@ -5737,6 +5739,51 @@ function embMove(id, etapa) {
   if (etapa === 'activo') embSincronizarPanel(p, true);
   saveLocal(); renderSidebar(); renderEmbudo();
   if (etapa === 'activo') showToast('✅ Cliente activo: pasado al Panel de trabajo');
+}
+
+// Carga muchos prospectos de una vez en un proyecto: una empresa por línea.
+function embListaAbrir() {
+  const mods = (state.modules || []).filter(m => !modEsCapital(m));
+  if (!mods.length) { showToast('Primero crea un proyecto'); return; }
+  setModal(`<h3>📋 Cargar prospectos en lista</h3>
+    <p class="so-sub" style="margin-bottom:10px">Una empresa por línea: <b>Nombre; Teléfono; Contacto; Dirección o ciudad</b>. Solo el nombre es obligatorio. Puedes pegar columnas copiadas de Excel.</p>
+    <div class="modal-field"><label>Categoría (proyecto)</label><select id="el-mod">${mods.map(m => `<option value="${embAttr(m.id)}">${escHtml(modTxt(m))}</option>`).join('')}</select></div>
+    <div class="modal-field"><label>Lista</label><textarea id="el-lista" rows="10" placeholder="Restaurante El Sabor; 300 000 0000; Ana; Centro"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-confirm" onclick="embListaGuardar()">Cargar</button>
+    </div>`, 560);
+  modalFijo(true);
+}
+function embListaGuardar() {
+  const mod = (state.modules || []).find(m => m.id === document.getElementById('el-mod').value); if (!mod) return;
+  const list = embList(), limpio = s => String(s || '').trim().toLowerCase();
+  const ya = new Set(list.map(p => limpio(p.nombre) + '|' + limpio(p.telefono)));
+  let n = 0, rep = 0, enNeg = 0, sinCupo = 0;
+  const negs = negList(), digitos = t => String(t || '').replace(/\D/g, '');
+  // Anota la empresa en el primer número libre de NEGOCIOS (1–200), si todavía no está. No cambia los ya llenos.
+  const anotar = (nombre, telefono, contacto, ciudad) => {
+    const tel = digitos(telefono);
+    if (negs.some(x => (tel && digitos(x.telefono) === tel) || (!tel && limpio(x.nombre) === limpio(nombre)))) return;
+    const h = negs.find(x => !x.nombre && !x.telefono && !x.contacto && !x.notas && !x.recaudado && !(x.tareas || []).length && !(x.gestiones || []).length);
+    if (!h) { sinCupo++; return; }
+    Object.assign(h, { nombre, telefono, contacto, ciudad, rubro: mod.name || '', estado: 'prospecto' }); enNeg++;
+  };
+  document.getElementById('el-lista').value.split('\n').forEach(linea => {
+    const [nombre = '', telefono = '', contacto = '', ciudad = ''] = linea.split(/[;\t]/).map(x => x.trim());
+    if (!nombre) return;
+    anotar(nombre, telefono, contacto, ciudad);
+    const clave = limpio(nombre) + '|' + limpio(telefono);
+    if (ya.has(clave)) { rep++; return; }
+    ya.add(clave);
+    const p = { id: embId('p'), moduleId: mod.id, nombre, rubro: mod.name || '', etapa: 'prospecto', mensualidad: 0, valorProyecto: 0, servicios: [],
+      contacto, telefono, email: '', ciudad, responsable: '', notas: '', prog: 'inprogress',
+      desde: new Date().toISOString(), actividades: [], bitacora: [], enlaces: [] };
+    list.push(p); embSincEtapaP(p); embSincronizarPanel(p, false); n++;
+  });
+  if (!n && !enNeg) { showToast(rep ? 'Todos ya estaban cargados' : 'Pega al menos un nombre'); return; }
+  saveLocal(); closeModal(); renderSidebar(); renderEmbudo();
+  showToast('✅ ' + n + ' en Embudo · ' + enNeg + ' en NEGOCIOS' + (rep ? ' · ' + rep + ' ya estaban en Embudo' : '') + (sinCupo ? ' · ' + sinCupo + ' sin cupo en NEGOCIOS' : ''));
 }
 
 function embImportModules() {
