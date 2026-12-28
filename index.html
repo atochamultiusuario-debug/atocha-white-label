@@ -1278,6 +1278,7 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
       <div class="app-name">Atocha</div>
       <div class="company-name" id="sb-company">—</div>
     </div>
+    <div class="auth-solo cuenta-caja">👤 <span><small>Cuenta conectada</small><b data-cuenta></b></span></div>
     <div class="profile-switcher" id="profile-switcher" onclick="toggleProfileMenu(event)">
       <div class="ps-row">
         <div class="ps-icon" id="ps-icon">A</div>
@@ -1343,6 +1344,7 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
       <div class="nav-section">Opciones</div>
       <div class="nav-item" onclick="installApp()" id="nav-app"><span class="ni" data-i="download"></span><span class="nn">Descargar app</span></div>
       <div class="nav-item" onclick="toggleDark()" id="nav-dark"><span class="ni" data-i="moon"></span><span class="nn">Modo Oscuro</span></div>
+      <div class="auth-solo cuenta-caja">👤 <span><small>Cuenta conectada</small><b data-cuenta></b></span></div>
       <div class="nav-item" onclick="authSalir()" id="nav-salir" style="display:none"><span class="ni" data-i="exit"></span><span class="nn">Cerrar sesión</span></div>
       <div class="nav-item" onclick="goPage('config')" id="nav-config"><span class="ni" data-i="gear"></span><span class="nn">Configuración</span></div>
       <div class="build-tag" title="Versión de Atocha cargada en este momento"><b class="build-ed">GOOGLE</b> · Versión 12-dic · Meta Total en el dashboard · consolidado sin duplicados · clientes VIP · panel y pagos por negocio</div>
@@ -9060,6 +9062,7 @@ async function arrancar() {
   if (!authSession) authSession = authLeer();
   if (!authSession) { pantallaLogin(); return; }
   if (!(await authAsegurar())) { pantallaLogin('expirada'); return; }
+  document.querySelectorAll('[data-cuenta]').forEach(el => { el.textContent = (authSession && authSession.user.email) || ''; });
   LS_USER = authSession.user.id;
   peElegir();                                       // primero pregunta: ¿Negocios o Personal?
   if (loadLocal()) { mostrarApp(); return; }
@@ -11604,7 +11607,7 @@ function cgExportarCsv() {
 </script>
 <!-- ══ MODO PERSONAL (solo con ingreso de Google): datos propios, separados de los negocios ══ -->
 <style>
-.auth-solo{display:none}body.auth-on .auth-solo{display:flex}.toast{z-index:10050}
+.auth-solo{display:none}body.auth-on .auth-solo{display:flex}.cuenta-caja{gap:8px;align-items:center;padding:10px 20px;color:#fff;font-size:13px}.cuenta-caja span{min-width:0}.cuenta-caja small{display:block;font-size:10px;opacity:.55;text-transform:uppercase}.cuenta-caja b{display:block;overflow-wrap:anywhere}.toast{z-index:10050}
 #pers,#elegir{position:fixed;inset:0;z-index:10000;background:var(--gray-100,#f3f4f6);color:#111827;overflow:auto;display:none}
 #elegir{z-index:10010;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:20px;text-align:center}
 #elegir button{width:min(360px,100%);padding:22px;border:0;border-radius:16px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08);font:inherit;font-size:19px;font-weight:800;cursor:pointer;color:inherit}
