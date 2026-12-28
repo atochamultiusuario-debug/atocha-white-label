@@ -1313,7 +1313,7 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
       <div class="nav-section">GoMart &amp; Negocios</div>
       <div class="nav-item" onclick="goPage('tarjetas')" id="nav-tarjetas"><span class="ni" data-i="briefcase"></span><span class="nn">Tarjetas de trabajo</span></div>
       <div class="nav-item" onclick="goPage('gohotels')" id="nav-gohotels"><span class="ni" data-i="hotel"></span><span class="nn">GoHotels · Hoteles</span></div>
-      <div class="nav-item" onclick="goPage('negocios')" id="nav-negocios"><span class="ni" data-i="store"></span><span class="nn">NEGOCIOS (1–200)</span></div>
+      <div class="nav-item" onclick="goPage('negocios')" id="nav-negocios"><span class="ni" data-i="store"></span><span class="nn">NEGOCIOS (1–400)</span></div>
       <div class="nav-item" onclick="goPage('vendedoras')" id="nav-vendedoras"><span class="ni" data-i="users"></span><span class="nn">Vendedoras GoMart</span></div>
       <div class="nav-item" onclick="goPage('contratos')" id="nav-contratos"><span class="ni" data-i="note"></span><span class="nn">Contratos GoMart</span></div>
       <div class="nav-section">Módulos</div>
@@ -1333,6 +1333,8 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
       </div>
       <div class="nav-section">Gestión</div>
       <div class="nav-item" onclick="goPage('checklist')" id="nav-checklist"><span class="ni" data-i="list"></span><span class="nn">Checklist Maestro</span> <span class="badge" id="badge-checklist" style="display:none">0</span></div>
+      <div class="nav-item auth-solo" onclick="goPage('cartera-neg')" id="nav-cartera-neg"><span class="ni" data-i="store"></span><span class="nn">Cartera negocios (5.000)</span></div>
+      <div class="nav-item auth-solo" onclick="goPage('cartera-per')" id="nav-cartera-per"><span class="ni" data-i="note"></span><span class="nn">Cartera personas (10.000)</span></div>
       <div class="nav-item auth-solo" onclick="goPage('reportes')" id="nav-reportes"><span class="ni" data-i="note"></span><span class="nn">Reporte semanal</span></div>
       <div class="nav-item" onclick="goPage('notas')" id="nav-notas"><span class="ni" data-i="note"></span><span class="nn">Notas</span></div>
       <div class="nav-item" onclick="goPage('soportes')" id="nav-soportes"><span class="ni" data-i="clip"></span><span class="nn">Soportes</span></div>
@@ -2662,6 +2664,8 @@ function goPage(page) {
   else if (page === 'vendedoras') renderVendedorasPage();
   else if (page === 'contratos') renderContratosPage();
   else if (page === 'reportes') renderReportes();
+  else if (page === 'cartera-neg') renderCartera('neg');
+  else if (page === 'cartera-per') renderCartera('per');
   else if (page === 'sync') renderSync();
   else if (page === 'backup') renderBackup();
   else if (page === 'config') renderConfig();
@@ -2683,7 +2687,7 @@ function getPageTitle(page) {
   if (page === 'tablero') return 'Tablero de clientes';
   if (page === 'tarjetas') return 'Tarjetas de trabajo';
   if (page === 'gohotels') return 'GoHotels · Negocio Madre (Línea Hotelera)';
-  if (page === 'negocios') return 'NEGOCIOS · Fase 1 (1–200)';
+  if (page === 'negocios') return 'NEGOCIOS · Fases 1 y 2 (1–400)';
   if (page === 'vendedoras') return 'Vendedoras GoMart';
   if (page === 'contratos') return 'Contratos GoMart';
   if (page === 'plan') return 'Plan';
@@ -2693,6 +2697,8 @@ function getPageTitle(page) {
   if (page === 'contactos') return 'Contactos';
   if (page === 'embudo') return 'Embudo de prospectos';
   if (page === 'reportes') return 'Reporte semanal';
+  if (page === 'cartera-neg') return 'Cartera de negocios';
+  if (page === 'cartera-per') return 'Cartera de personas';
   if (page === 'sync') return 'Sincronización';
   if (page === 'backup') return 'Backup';
   if (page === 'config') return 'Configuración';
@@ -5751,7 +5757,7 @@ function embDir(p) {
 function embMapa(p) {
   return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([embDir(p), p.ciudad].filter(Boolean).join(', '));
 }
-// Anota empresas en el primer número libre de NEGOCIOS (1–200). No cambia los ya llenos (solo completa una dirección vacía).
+// Anota empresas en el primer número libre de NEGOCIOS (1–400). No cambia los ya llenos (solo completa una dirección vacía).
 function embANegocios(items) {
   const negs = negList(), limpio = s => String(s || '').trim().toLowerCase(), digitos = t => String(t || '').replace(/\D/g, '');
   const categorias = new Set((state.modules || []).map(m => limpio(m.name)));
@@ -8686,7 +8692,7 @@ function buscarRender() {
   add('Notas', (state.notes || []).filter(n => has(n.title, n.body)).map(n => it(n.title || 'Sin título', String(n.body || '').slice(0, 80), `goPage('notas')`)));
   add('Ingresos', ingList().filter(i => has(i.concepto)).map(i => it(i.concepto, formatDate(i.fecha) + ' · ' + fmtCOP(i.monto), `dashAbrir('ing')`)));
   add('Tarjetas de trabajo', ttList().filter(t => has(t.nombre, t.desc, t.responsable, t.notas)).map(t => it(t.nombre, (TT_ESTADOS[t.estado] ? TT_ESTADOS[t.estado].n : '') + (t.responsable ? ' · ' + t.responsable : ''), `ttAbrir('${embAttr(t.id)}')`)));
-  add('Negocios (1–200)', negList().filter(n => has('#' + n.num, String(n.num), n.nombre, n.rubro, n.contacto, n.ciudad, n.vendedora)).map(n => it('#' + String(n.num).padStart(3, '0') + ' · ' + (n.nombre || 'Sin nombre'), (NEG_ESTADOS[n.estado] ? NEG_ESTADOS[n.estado].n : '') + (n.rubro ? ' · ' + n.rubro : ''), `negAbrir(${n.num})`)));
+  add('Negocios (1–400)', negList().filter(n => has('#' + n.num, String(n.num), n.nombre, n.rubro, n.contacto, n.ciudad, n.vendedora)).map(n => it('#' + String(n.num).padStart(3, '0') + ' · ' + (n.nombre || 'Sin nombre'), (NEG_ESTADOS[n.estado] ? NEG_ESTADOS[n.estado].n : '') + (n.rubro ? ' · ' + n.rubro : ''), `negAbrir(${n.num})`)));
   add('Vendedoras GoMart', vgList().filter(v => has(v.nombre, v.zona, v.telefono, v.email)).map(v => it(v.nombre, (VG_ESTADOS[v.estado] ? VG_ESTADOS[v.estado].n : '') + (v.zona ? ' · ' + v.zona : ''), `goPage('vendedoras');vgAbrir('${embAttr(v.id)}')`)));
   add('Contratos GoMart', cgList().filter(c => has(c.cod, c.cliente, c.titulo, c.vendedora)).map(c => it((c.cod ? c.cod + ' · ' : '') + (c.cliente || 'Contrato'), (c.titulo || '') + (c.vencimiento ? ' · Vence ' + formatDate(c.vencimiento) : ''), `goPage('contratos');cgForm('${embAttr(c.id)}')`)));
   const total = grupos.reduce((t, g) => t + g.items.length, 0);
@@ -10028,18 +10034,18 @@ function ensureExtensionDefaults() {
   const porNum = {};
   state.negocios200.forEach(n => {
     const k = Number(n && n.num);
-    if (k >= 1 && k <= 200 && !porNum[k]) {
+    if (k >= 1 && k <= 400 && !porNum[k]) {
       if (!Array.isArray(n.tareas)) n.tareas = [];
       if (!Array.isArray(n.gestiones)) n.gestiones = [];
-      if (!n.fase) n.fase = 'Primera fase';
+      if (!n.fase) n.fase = k > 200 ? 'Segunda fase' : 'Primera fase';
       if (!NEG_ESTADOS[n.estado]) n.estado = 'sin_iniciar';
       porNum[k] = n;
     }
   });
   const lista200 = [];
-  for (let i = 1; i <= 200; i++) {
+  for (let i = 1; i <= 400; i++) {
     lista200.push(porNum[i] || {
-      id: 'neg_' + i, num: i, fase: 'Primera fase', nombre: '', rubro: '', ciudad: '',
+      id: 'neg_' + i, num: i, fase: i > 200 ? 'Segunda fase' : 'Primera fase', nombre: '', rubro: '', ciudad: '',
       contacto: '', telefono: '', email: '', estado: 'sin_iniciar', importante: false,
       precio: 0, recaudado: 0, vencimiento: '', vendedora: '', avance: 0, notas: '',
       tareas: [], gestiones: []
@@ -10524,7 +10530,7 @@ function negCardTopHtml(n) {
     </div>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">
       <span class="neg-st ${st.cls}">${st.n}</span>
-      <span style="font-size:11px;color:var(--gray-400)">${n.rubro ? escHtml(n.rubro) : 'Primera fase'}</span>
+      <span style="font-size:11px;color:var(--gray-400)">${n.rubro ? escHtml(n.rubro) : escHtml(n.fase || 'Primera fase')}</span>
     </div>
     <div class="tt-nums">
       <div><span>Precio</span><b>${fmtCOP(n.precio || 0)}</b></div>
@@ -10544,9 +10550,9 @@ function dashNegociosCard() {
   const rec = l.reduce((s, n) => s + (Number(n.recaudado) || 0), 0);
   return `<div class="stat-card dash-click" role="button" tabindex="0" onclick="goPage('negocios')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goPage('negocios')}">
     <div class="stat-label">${ico('store', 15)}<span>NEGOCIOS</span></div>
-    <div class="stat-value" style="color:var(--blue-600)">1–200</div>
+    <div class="stat-value" style="color:var(--blue-600)">1–400</div>
     <div class="stat-sub">${nombrados} con nombre · ${gestionados} gestionados · Top 12${rec ? ' · ' + fmtCOP(rec) : ''}</div>
-    <div class="dash-ver">Abrir 1–200 y Top 12 ›</div>
+    <div class="dash-ver">Abrir 1–400 y Top 12 ›</div>
   </div>`;
 }
 function dashTop12NegociosSectionHtml() {
@@ -10596,12 +10602,20 @@ function negWaHtml(tel) {
 }
 // Filtro por categoría: usa el Rubro de cada casilla (Cargar lista pone ahí el nombre del proyecto).
 let negCat = '';
+let negFase = 0;   // 0 = todas, 1 = casillas 1–200, 2 = casillas 201–400
+const negEnFase = n => !negFase || (negFase === 2) === (n.num > 200);
+function negFaseBotones() {
+  return [[0, 'Todas las fases (1–400)'], [1, 'Fase 1 (1–200)'], [2, 'Fase 2 (201–400)']].map(([v, t]) => {
+    const c = negList().filter(n => (n.nombre || '').trim() && (!v || (v === 2) === (n.num > 200))).length;
+    return `<button type="button" class="edit-btn${negFase === v ? ' on' : ''}" aria-pressed="${negFase === v}" onclick="negFase=${v};renderNegociosPage()">${t} · ${c}</button>`;
+  }).join('');
+}
 const negEnCategoria = n => !negCat || (negCat === '-' ? !!(n.nombre || '').trim() && !(n.rubro || '').trim() : (n.rubro || '').trim() === negCat);
 // Todas las categorías a la vista, como botones: se toca una y la lista muestra solo esa.
 function negCatBotones() {
   const cuenta = {}; let total = 0;
   (state.modules || []).filter(m => !modEsCapital(m)).forEach(m => { const r = (m.name || '').trim(); if (r) cuenta[r] = 0; });
-  negList().forEach(n => { if (!(n.nombre || '').trim()) return; const r = (n.rubro || '').trim() || '-'; cuenta[r] = (cuenta[r] || 0) + 1; total++; });
+  negList().forEach(n => { if (!(n.nombre || '').trim() || !negEnFase(n)) return; const r = (n.rubro || '').trim() || '-'; cuenta[r] = (cuenta[r] || 0) + 1; total++; });
   if (negCat && !(negCat in cuenta)) negCat = '';
   const boton = (v, t, c) => `<button type="button" class="edit-btn${negCat === v ? ' on' : ''}" aria-pressed="${negCat === v}" data-cat="${embAttr(v)}" onclick="negElegirCat(this.dataset.cat)">${escHtml(t)} (${c})</button>`;
   return boton('', 'Todas', total) + Object.keys(cuenta).sort((a, b) => a.localeCompare(b, 'es'))
@@ -10614,7 +10628,7 @@ function negElegirCat(v) {
 }
 function negPintarLista() {
   const el = document.getElementById('neg-lista-wrap'); if (!el) return;
-  const filas = negFiltrados().filter(n => (!negSoloWa || embWa(n.telefono)) && negEnCategoria(n));
+  const filas = negFiltrados().filter(n => (!negSoloWa || embWa(n.telefono)) && negEnCategoria(n) && negEnFase(n));
   if (!filas.length) { el.innerHTML = '<div class="empty-panel">Ningún negocio coincide con el filtro.</div>'; return; }
   el.innerHTML = `<div class="so-scroll"><table class="so-tabla ls-tabla">
     <thead><tr><th>WhatsApp</th><th>N°</th><th>★</th><th>Nombre del negocio</th><th>Estado</th><th>Contacto / Ciudad</th><th>Vendedora</th><th class="n">Precio</th><th class="n">Recaudado</th><th>Vencimiento</th><th class="n">Gest.</th></tr></thead>
@@ -10636,7 +10650,7 @@ function negPintarLista() {
         <td class="n">${gest}</td>
       </tr>`;
     }).join('')}</tbody>
-  </table></div><div class="so-total">Mostrando ${filas.length} de 200 negocios · Primera fase</div>`;
+  </table></div><div class="so-total">Mostrando ${filas.length} de ${negFase ? 200 : 400} negocios</div>`;
 }
 function renderNegociosPage() {
   const l = negList(), top = negTop12();
@@ -10648,8 +10662,8 @@ function renderNegociosPage() {
     <div class="card so-card">
       <div class="so-cab">
         <div>
-          <div class="card-title" style="margin:0">🏪 NEGOCIOS · Primera Fase (1 al 200)</div>
-          <div class="so-sub">Tus clientes VIP (los que marcas con ★, hasta 12) y el listado numerado del 1 al 200. Haz clic en cualquiera para abrir su tarjeta.</div>
+          <div class="card-title" style="margin:0">🏪 NEGOCIOS · Fases 1 y 2 (1 al 400)</div>
+          <div class="so-sub">Tus clientes VIP (los que marcas con ★, hasta 12) y el listado numerado del 1 al 400. Haz clic en cualquiera para abrir su tarjeta.</div>
         </div>
         <div class="so-btns">
           <button type="button" class="edit-btn" onclick="negSoloWa=!negSoloWa;this.textContent=negSoloWa?'📋 Ver todos':'💬 Solo con WhatsApp';negPintarLista()">${negSoloWa ? '📋 Ver todos' : '💬 Solo con WhatsApp'}</button>
@@ -10659,7 +10673,7 @@ function renderNegociosPage() {
         </div>
       </div>
       <div class="dash-resumen dash-resumen4">
-        <div><span>Total Fase 1</span><b>200 negocios</b></div>
+        <div><span>Total (2 fases)</span><b>400 negocios</b></div>
         <div><span>Con nombre / Activos</span><b>${nombrados} / ${activos}</b></div>
         <div><span>Precio total</span><b style="color:var(--blue-600)">${fmtCOP(totPre)}</b></div>
         <div><span>Recaudado</span><b style="color:var(--green)">${fmtCOP(totRec)}</b></div>
@@ -10671,15 +10685,16 @@ function renderNegociosPage() {
     ${top.length ? `<div class="neg-top12-grid">${top.map(negCardTopHtml).join('')}</div>` : `<div class="empty-panel">Aún no hay clientes VIP. Marca con ★ los negocios que quieras fijar aquí.</div>`}
     <div class="card so-card">
       <div class="so-cab" style="margin-bottom:10px">
-        <div><div class="card-title" style="margin:0">Listado numerado 1 al 200 · Primera fase</div></div>
+        <div><div class="card-title" style="margin:0">Listado numerado 1 al 400</div></div>
         ${negTotalesHtml()}
       </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">${negFaseBotones()}</div>
       <div class="card-title" style="margin:0 0 6px">Categorías · toca una</div>
       <div id="neg-cats" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">${negCatBotones()}</div>
       <div class="so-filtros">
-        <input type="text" id="neg-q" placeholder="Buscar por número (1-200), nombre, rubro, ciudad o vendedora…" value="${embAttr(negF.q)}" oninput="negF.q=this.value;negPintarLista()">
+        <input type="text" id="neg-q" placeholder="Buscar por número (1-400), nombre, rubro, ciudad o vendedora…" value="${embAttr(negF.q)}" oninput="negF.q=this.value;negPintarLista()">
         <select onchange="negF.est=this.value;negPintarLista()">
-          <option value="">Todos (1–200)</option>
+          <option value="">Todos los estados</option>
           <option value="con_nombre"${negF.est === 'con_nombre' ? ' selected' : ''}>Con nombre registrado</option>
           <option value="sin_nombre"${negF.est === 'sin_nombre' ? ' selected' : ''}>Sin nombre aún</option>
           <option value="imp"${negF.est === 'imp' ? ' selected' : ''}>⭐ Marcados importantes</option>
@@ -10941,9 +10956,9 @@ function negGestAdd(num) {
   negAbrir(num);
 }
 function negImportarAbrir() {
-  setModal(`<h3>📋 Cargar nombres en bloque (1–200)</h3>
+  setModal(`<h3>📋 Cargar nombres en bloque (1–400)</h3>
     <p class="so-sub" style="margin-bottom:10px">Pega un nombre de negocio por línea (o formato <code>1. Nombre</code>). Se guardarán del número inicial hacia adelante sin borrar tareas ni montos existentes.</p>
-    <div class="modal-field"><label>Empezar desde el número (1–200)</label><input type="number" id="ni-desde" min="1" max="200" value="1"></div>
+    <div class="modal-field"><label>Empezar desde el número (1–400)</label><input type="number" id="ni-desde" min="1" max="400" value="1"></div>
     <div class="modal-field"><label>Lista de nombres (uno por línea)</label><textarea id="ni-lista" rows="9" placeholder="Restaurante El Sabor&#10;Hotel Centro&#10;Ferretería Norte"></textarea></div>
     <div class="modal-actions">
       <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
@@ -10952,19 +10967,19 @@ function negImportarAbrir() {
   modalFijo(true);
 }
 function negImportarGuardar() {
-  const desde = Math.max(1, Math.min(200, parseInt(document.getElementById('ni-desde').value, 10) || 1));
+  const desde = Math.max(1, Math.min(400, parseInt(document.getElementById('ni-desde').value, 10) || 1));
   const lineas = document.getElementById('ni-lista').value.split(/\r?\n/).map(s => s.replace(/^\s*\d{1,3}[\.\)\-:\s]+/, '').trim()).filter(Boolean);
   if (!lineas.length) { showToast('⚠️ Escribe al menos un nombre'); return; }
   const l = negList();
   let n = 0;
   lineas.forEach((nom, idx) => {
     const num = desde + idx;
-    if (num > 200) return;
+    if (num > 400) return;
     const item = l.find(x => x.num === num);
     if (item) { item.nombre = nom; n++; }
   });
   saveLocal(); closeModal(); renderNegociosPage();
-  showToast('✅ ' + n + ' nombres actualizados en Primera Fase');
+  showToast('✅ ' + n + ' nombres actualizados');
 }
 function negExportarCsv() {
   const filas = negList().map(n => [
@@ -10972,7 +10987,201 @@ function negExportarCsv() {
     n.importante ? 'Sí' : 'No', n.rubro || '', n.ciudad || '', n.contacto || '', n.telefono || '', n.vendedora || '',
     n.precio || 0, n.recaudado || 0, n.vencimiento || '', (n.gestiones || []).length
   ]);
-  extDescargarCsv(`negocios_fase1_1_200_${embToday()}.csv`, ['N°', 'Fase', 'Nombre', 'Estado', 'Top 12', 'Rubro', 'Ciudad', 'Contacto', 'Teléfono', 'Vendedora', 'Precio', 'Recaudado', 'Vencimiento', 'Gestiones'], filas);
+  extDescargarCsv(`negocios_1_400_${embToday()}.csv`, ['N°', 'Fase', 'Nombre', 'Estado', 'Top 12', 'Rubro', 'Ciudad', 'Contacto', 'Teléfono', 'Vendedora', 'Precio', 'Recaudado', 'Vencimiento', 'Gestiones'], filas);
+}
+
+// ── CARTERA COMPARTIDA: hasta 5.000 negocios y 10.000 personas (tablas atocha_negocios / atocha_personas) ──
+const CA_TIPOS = {
+  neg: { tabla: 'atocha_negocios', max: 5000, titulo: '🗂️ Cartera de negocios (5.000)', uno: 'negocio', varios: 'negocios',
+    tabs: [[1, 200], [201, 400], [401, 1000], [1001, 2000], [2001, 3000], [3001, 4000], [4001, 5000]],
+    lotes: [[1, 200], [201, 400], [401, 600], [601, 800], [801, 1000], [1001, 2000], [2001, 3000], [3001, 4000], [4001, 5000]] },
+  per: { tabla: 'atocha_personas', max: 10000, titulo: '👥 Cartera de personas (10.000)', uno: 'persona', varios: 'personas',
+    tabs: Array.from({ length: 10 }, (_, i) => [i * 1000 + 1, (i + 1) * 1000]) }
+};
+CA_TIPOS.per.lotes = CA_TIPOS.per.tabs;
+const CA_ESTADOS = { sin_iniciar: 'Sin iniciar', prospecto: 'Prospecto', gestion: 'En gestión', activo: 'Activo', pausado: 'Pausado' };
+let ca = { tipo: 'neg', tab: 0, vista: '', miembro: false, filas: [], equipo: [], q: '', turno: 0 };
+const caUid = () => authSession.user.id;
+const caN = n => n.toLocaleString('es-CO');
+async function caPedir(path, opts) {
+  const r = await sbFetch(path, opts);
+  if (!r.ok) {
+    let m = ''; try { m = (await r.json()).message || ''; } catch (e) { /* sin detalle */ }
+    throw new Error(r.status === 404 ? 'Faltan las tablas: ejecuta los dos archivos SQL en Supabase.' : (m || 'Error ' + r.status));
+  }
+  const t = await r.text(); return t ? JSON.parse(t) : null;
+}
+const caJson = (metodo, cuerpo, prefer) => ({ method: metodo, headers: { 'Content-Type': 'application/json', ...(prefer ? { Prefer: prefer } : {}) }, body: JSON.stringify(cuerpo) });
+function caAviso(e) { showToast('⚠️ ' + (e && e.message && e.message !== 'Failed to fetch' ? e.message : 'Sin conexión')); }
+async function renderCartera(tipo) {
+  const c = document.getElementById('page-content'), pagina = 'cartera-' + tipo;
+  if (!AUTH_ON || !authSession) { c.innerHTML = '<div class="card">La cartera necesita entrar con Google.</div>'; return; }
+  if (ca.tipo !== tipo) { ca.tipo = tipo; ca.tab = 0; ca.q = ''; }
+  const turno = ++ca.turno, T = CA_TIPOS[tipo], [a, b] = T.tabs[ca.tab];
+  c.innerHTML = '<div class="card">Cargando…</div>';
+  try {
+    const [soy, equipo] = await Promise.all([
+      caPedir('/rest/v1/atocha_equipo?select=dueno&miembro=eq.' + caUid() + '&limit=1'),
+      caPedir('/rest/v1/atocha_equipo?select=miembro,nombre&order=nombre.asc&dueno=eq.' + caUid())]);
+    ca.miembro = !!soy.length; ca.equipo = equipo;
+    if (!ca.vista || (ca.vista === 'encargados' && !ca.miembro)) ca.vista = ca.miembro ? 'encargados' : 'mia';
+    const de = ca.vista === 'encargados' ? 'vendedora_id=eq.' : 'dueno=eq.';
+    const filas = await caPedir(`/rest/v1/${T.tabla}?select=*&${de}${caUid()}&num=gte.${a}&num=lte.${b}&order=num.asc&limit=1000`);
+    if (turno !== ca.turno || currentPage !== pagina) return;
+    ca.filas = filas;
+  } catch (e) {
+    if (turno === ca.turno && currentPage === pagina) c.innerHTML = '<div class="card">' + escHtml(e.message === 'Failed to fetch' ? 'Sin conexión. Revisa tu internet.' : e.message) + '</div>';
+    return;
+  }
+  caPintar();
+}
+function caPintar() {
+  const T = CA_TIPOS[ca.tipo], [a, b] = T.tabs[ca.tab], mia = ca.vista === 'mia';
+  const llenos = ca.filas.filter(f => f.nombre).length;
+  const boton = (on, texto, accion) => `<button type="button" class="edit-btn${on ? ' on' : ''}" onclick="${accion}">${texto}</button>`;
+  const barra = h => `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">${h}</div>`;
+  document.getElementById('page-content').innerHTML = `<div class="card so-card">
+    <div class="card-title" style="margin:0 0 10px">${T.titulo}</div>
+    ${ca.miembro ? barra(boton(!mia, 'Lo que me encargaron', "ca.vista='encargados';renderCartera(ca.tipo)") + boton(mia, 'Mi propia cartera', "ca.vista='mia';renderCartera(ca.tipo)")) : ''}
+    ${barra(T.tabs.map(([x, y], i) => boton(i === ca.tab, caN(x) + '–' + caN(y), `ca.tab=${i};renderCartera(ca.tipo)`)).join(''))}
+    <div class="so-sub" style="margin-bottom:10px">${llenos} con nombre en el lote ${caN(a)}–${caN(b)}</div>
+    ${barra(boton(false, '➕ Nuevo', 'caAbrir(0)') + (mia ? boton(false, '📋 Cargar lista', 'caListaAbrir()') + boton(false, '🤝 Encargar lote', 'caEncargarAbrir()')
+      + (ca.tipo === 'neg' ? boton(false, '📥 Subir los de NEGOCIOS', 'caSubirNegocios()') + boton(false, '📄 Importar CSV de NEGOCIOS', "document.getElementById('ca-csv').click()") : '') : '') + boton(false, '🔄 Actualizar', 'renderCartera(ca.tipo)'))}
+    <input type="file" id="ca-csv" accept=".csv" style="display:none" onchange="caCsv(this)">
+    <div class="so-filtros"><input type="text" placeholder="Buscar en este lote…" value="${embAttr(ca.q)}" oninput="ca.q=this.value;caLista()"></div>
+    <div id="ca-lista"></div></div>`;
+  caLista();
+}
+function caLista() {
+  const q = normTxt(ca.q), nombreDe = id => { const m = ca.equipo.find(x => x.miembro === id); return m ? m.nombre : ''; };
+  const filas = ca.filas.filter(f => f.nombre && (!q || normTxt([f.num, f.nombre, f.telefono, f.contacto, f.direccion, f.categoria, CA_ESTADOS[f.estado], nombreDe(f.vendedora_id)].join(' ')).indexOf(q) >= 0));
+  document.getElementById('ca-lista').innerHTML = !filas.length ? '<div class="empty-panel">No hay registros para mostrar en este lote.</div>'
+    : `<div class="so-scroll"><table class="so-tabla ls-tabla"><thead><tr><th>WhatsApp</th><th>N°</th><th>Nombre</th><th>Estado</th><th>Teléfono / Dirección</th><th>Asesora</th></tr></thead><tbody>${filas.map(f =>
+      `<tr class="neg-row-click" onclick="caAbrir(${f.num})"><td>${negWaHtml(f.telefono)}</td><td><span class="neg-num">${f.num}</span></td>
+      <td class="ls-nom"><b>${escHtml(f.nombre)}</b><div style="font-size:11px;color:var(--gray-400)">${escHtml(f.categoria)}</div></td><td>${escHtml(CA_ESTADOS[f.estado] || f.estado)}</td>
+      <td>${escHtml([f.telefono, f.direccion].filter(Boolean).join(' · ') || '—')}</td><td>${escHtml(nombreDe(f.vendedora_id) || '—')}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function caAbrir(num) {
+  if (!num) {
+    const [a, b] = CA_TIPOS[ca.tipo].tabs[ca.tab];
+    if (ca.vista === 'encargados') num = (ca.filas.find(f => !f.nombre) || {}).num;
+    else { const usados = new Set(ca.filas.filter(f => f.nombre).map(f => f.num)); for (let i = a; i <= b; i++) if (!usados.has(i)) { num = i; break; } }
+    if (!num) { showToast('No hay cupos libres en este lote'); return; }
+  }
+  const f = ca.filas.find(x => x.num === num) || { datos: {} };
+  const campo = (id, t, v) => `<div class="modal-field"><label>${t}</label><input type="text" id="ca-${id}" value="${embAttr(v || '')}"></div>`;
+  setModal(`<h3>${CA_TIPOS[ca.tipo].uno === 'negocio' ? 'Negocio' : 'Persona'} N° ${num}</h3>
+    ${campo('nombre', 'Nombre', f.nombre)}${campo('telefono', 'Teléfono', f.telefono)}${campo('contacto', 'Contacto', f.contacto)}${campo('direccion', 'Dirección', f.direccion)}${campo('categoria', 'Categoría', f.categoria)}
+    <div class="modal-field"><label>Estado</label><select id="ca-estado">${Object.keys(CA_ESTADOS).map(k => `<option value="${k}"${f.estado === k ? ' selected' : ''}>${CA_ESTADOS[k]}</option>`).join('')}</select></div>
+    <div class="modal-field"><label>Notas y gestiones</label><textarea id="ca-notas" rows="4">${escHtml((f.datos || {}).notas || '')}</textarea></div>
+    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Cancelar</button><button class="btn-confirm" onclick="caGuardar(${num})">Guardar</button></div>`, 520);
+  modalFijo(true);
+}
+async function caGuardar(num) {
+  const T = CA_TIPOS[ca.tipo], f = ca.filas.find(x => x.num === num), v = id => document.getElementById('ca-' + id).value.trim();
+  if (!v('nombre')) { showToast('Escribe el nombre'); return; }
+  const d = { nombre: v('nombre'), telefono: v('telefono'), contacto: v('contacto'), direccion: v('direccion'), categoria: v('categoria'), estado: v('estado'), datos: { ...((f && f.datos) || {}), notas: v('notas') } };
+  try {
+    const r = f ? await caPedir(`/rest/v1/${T.tabla}?id=eq.${f.id}`, caJson('PATCH', d, 'return=representation'))
+      : await caPedir(`/rest/v1/${T.tabla}`, caJson('POST', { ...d, cartera: 'principal', num }, 'return=representation'));
+    if (!r || !r.length) throw new Error('No se pudo guardar: ya no tienes permiso sobre este cupo');
+    closeModal(); showToast('✅ Guardado'); renderCartera(ca.tipo);
+  } catch (e) { caAviso(e); }
+}
+// Pone los registros en los primeros cupos libres de la cartera propia, sin repetir nombre + teléfono.
+async function caCargar(items, desde) {
+  const T = CA_TIPOS[ca.tipo], ocupados = new Set(), ya = new Set(), limpio = s => String(s || '').trim().toLowerCase();
+  const clave = x => limpio(x.nombre) + '|' + String(x.telefono || '').replace(/\D/g, '');
+  for (let off = 0; ; off += 1000) {
+    const r = await caPedir(`/rest/v1/${T.tabla}?select=num,nombre,telefono&dueno=eq.${caUid()}&nombre=neq.&order=num.asc&limit=1000&offset=${off}`);
+    r.forEach(x => { ocupados.add(x.num); ya.add(clave(x)); });
+    if (r.length < 1000) break;
+  }
+  let num = desde, rep = 0, sin = 0; const nuevos = [];
+  items.forEach(it => {
+    if (!it.nombre) return;
+    if (ya.has(clave(it))) { rep++; return; }
+    while (ocupados.has(num)) num++;
+    if (num > T.max) { sin++; return; }
+    ya.add(clave(it)); ocupados.add(num);
+    nuevos.push({ cartera: 'principal', num, nombre: it.nombre, telefono: it.telefono || '', contacto: it.contacto || '', direccion: it.direccion || '', categoria: it.categoria || '', estado: it.estado || 'prospecto', datos: it.datos || {} });
+  });
+  for (let i = 0; i < nuevos.length; i += 500)
+    await caPedir(`/rest/v1/${T.tabla}?on_conflict=dueno,cartera,num`, caJson('POST', nuevos.slice(i, i + 500), 'resolution=merge-duplicates,return=minimal'));
+  closeModal(); showToast('✅ ' + nuevos.length + ' cargados' + (rep ? ' · ' + rep + ' repetidos' : '') + (sin ? ' · ' + sin + ' sin cupo' : ''));
+  renderCartera(ca.tipo);
+}
+function caListaAbrir() {
+  setModal(`<h3>📋 Cargar lista</h3><p class="so-sub" style="margin-bottom:10px">Una por línea: <b>Nombre; Teléfono; Contacto; Dirección</b>. Entran desde el lote que estás viendo.</p>
+    <div class="modal-field"><label>Categoría</label><input type="text" id="ca-cat"></div>
+    <div class="modal-field"><label>Lista</label><textarea id="ca-txt" rows="10"></textarea></div>
+    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Cancelar</button><button class="btn-confirm" id="ca-ok" onclick="caListaGuardar()">Cargar</button></div>`, 560);
+  modalFijo(true);
+}
+async function caListaGuardar() {
+  const categoria = document.getElementById('ca-cat').value.trim(), btn = document.getElementById('ca-ok');
+  const items = document.getElementById('ca-txt').value.split('\n').map(l => { const [nombre = '', telefono = '', contacto = '', direccion = ''] = l.split(/[;\t]/).map(x => x.trim()); return { nombre, telefono, contacto, direccion, categoria }; });
+  btn.disabled = true;
+  try { await caCargar(items, CA_TIPOS[ca.tipo].tabs[ca.tab][0]); } catch (e) { btn.disabled = false; caAviso(e); }
+}
+async function caSubirNegocios() {
+  const items = negList().filter(n => (n.nombre || '').trim()).map(n => ({ nombre: n.nombre.trim(), telefono: n.telefono, contacto: n.contacto, direccion: n.ciudad, categoria: n.rubro, estado: n.estado,
+    datos: { notas: n.notas || '', precio: n.precio || 0, recaudado: n.recaudado || 0, vencimiento: n.vencimiento || '', tareas: n.tareas || [], gestiones: n.gestiones || [] } }));
+  if (!items.length) { showToast('En esta cuenta NEGOCIOS está vacío'); return; }
+  if (!confirm('¿Subir ' + items.length + ' negocios de NEGOCIOS a la cartera? Los repetidos no se duplican.')) return;
+  try { await caCargar(items, 1); } catch (e) { caAviso(e); }
+}
+// Lee el archivo que descarga el botón "Exportar CSV" de NEGOCIOS (separado por ;).
+function caLeerCsv(txt) {
+  const filas = []; let f = [], c = '', com = false;
+  txt = txt.replace(/^\uFEFF/, '');
+  for (let i = 0; i < txt.length; i++) {
+    const x = txt[i];
+    if (com) { if (x === '"') { if (txt[i + 1] === '"') { c += '"'; i++; } else com = false; } else c += x; }
+    else if (x === '"') com = true;
+    else if (x === ';') { f.push(c); c = ''; }
+    else if (x === '\n') { f.push(c.replace(/\r$/, '')); filas.push(f); f = []; c = ''; }
+    else c += x;
+  }
+  if (c || f.length) { f.push(c); filas.push(f); }
+  return filas;
+}
+async function caCsv(input) {
+  const archivo = input.files[0]; input.value = ''; if (!archivo) return;
+  try {
+    const [cab, ...filas] = caLeerCsv(await archivo.text()), col = n => cab.indexOf(n);
+    if (col('Nombre') < 0) { showToast('Ese archivo no es el CSV de NEGOCIOS'); return; }
+    const de = (f, n) => (f[col(n)] || '').trim().replace(/^'/, '');
+    await caCargar(filas.map(f => ({ nombre: de(f, 'Nombre'), telefono: de(f, 'Teléfono'), contacto: de(f, 'Contacto'), direccion: de(f, 'Ciudad'), categoria: de(f, 'Rubro') })), 1);
+  } catch (e) { caAviso(e); }
+}
+function caEncargarAbrir() {
+  const T = CA_TIPOS[ca.tipo];
+  setModal(`<h3>🤝 Encargar lote de ${T.varios}</h3>
+    <div class="modal-field"><label>Lote</label><select id="ca-lote">${T.lotes.map(([x, y], i) => `<option value="${i}">${caN(x)}–${caN(y)}</option>`).join('')}</select></div>
+    <div class="modal-field"><label>Asesora</label><select id="ca-quien">${ca.equipo.map(m => `<option value="${embAttr(m.miembro)}">${escHtml(m.nombre || 'Sin nombre')}</option>`).join('')}<option value="">— Quitar el lote —</option></select></div>
+    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal()">Cancelar</button><button class="btn-confirm" onclick="caEncargar()">Guardar</button></div>
+    <hr style="margin:16px 0;border:0;border-top:1px solid var(--gray-200)">
+    <div class="modal-field"><label>Agregar asesora: su correo de Google</label><input type="email" id="ca-correo"></div>
+    <div class="modal-field"><label>Su nombre</label><input type="text" id="ca-anom"></div>
+    <div class="modal-actions"><button class="btn-confirm" onclick="caAgregar()">Agregar asesora</button></div>`, 520);
+  modalFijo(true);
+}
+async function caEncargar() {
+  const [a, b] = CA_TIPOS[ca.tipo].lotes[Number(document.getElementById('ca-lote').value)], quien = document.getElementById('ca-quien').value || null;
+  try {
+    await caPedir('/rest/v1/rpc/atocha_encargar', caJson('POST', { p_tipo: ca.tipo, p_desde: a, p_hasta: b, p_miembro: quien }));
+    closeModal(); showToast(quien ? '✅ Lote encargado' : '✅ Lote liberado'); renderCartera(ca.tipo);
+  } catch (e) { caAviso(e); }
+}
+async function caAgregar() {
+  const correo = document.getElementById('ca-correo').value.trim(), nombre = document.getElementById('ca-anom').value.trim();
+  if (!correo || !nombre) { showToast('Escribe correo y nombre'); return; }
+  try {
+    await caPedir('/rest/v1/rpc/atocha_agregar_vendedora', caJson('POST', { p_correo: correo, p_nombre: nombre }));
+    ca.equipo = await caPedir('/rest/v1/atocha_equipo?select=miembro,nombre&order=nombre.asc&dueno=eq.' + caUid());
+    showToast('✅ Asesora agregada'); caEncargarAbrir();
+  } catch (e) { caAviso(e); }
 }
 
 // ── 4. GESTIÓN DE VENDEDORAS DE GOMART ──
