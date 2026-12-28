@@ -2658,19 +2658,34 @@ async function accesoNegRevisar() {
 async function renderAccesos() {
   const c = document.getElementById('page-content');
   c.innerHTML = '<div class="card">Cargando…</div>';
-  let lista;
+  let lista, cuentas = null;
   try {
-    const res = await sbFetch('/rest/v1/atocha_accesos?select=*&order=admin.desc,correo.asc');
+    const [res, rc] = await Promise.all([
+      sbFetch('/rest/v1/atocha_accesos?select=*&order=admin.desc,correo.asc'),
+      sbFetch('/rest/v1/rpc/atocha_usuarios', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })]);
     if (!res.ok) throw new Error();
     lista = await res.json();
+    if (rc.ok) cuentas = await rc.json();
   } catch (e) { if (currentPage === 'accesos') c.innerHTML = '<div class="card">No se pudo cargar. Revisa tu internet y que hayas ejecutado el SQL de accesos.</div>'; return; }
   if (currentPage !== 'accesos') return;
+  const acceso = new Map(lista.map(x => [x.correo, x]));
+  const fecha = f => f ? new Date(f).toLocaleDateString('es-CO') : '—';
+  // Registradas y, además, correos con acceso que todavía no han entrado.
+  const filas = (cuentas || []).slice(), vistos = new Set(filas.map(x => x.correo));
+  lista.forEach(x => { if (!vistos.has(x.correo)) filas.push({ correo: x.correo }); });
+  filas.sort((a, b) => (acceso.has(b.correo) ? 1 : 0) - (acceso.has(a.correo) ? 1 : 0));
+  const boton = x => {
+    const a = acceso.get(x.correo);
+    if (a && a.admin) return '<b>Propietario</b>';
+    return `<button type="button" class="edit-btn" data-correo="${embAttr(x.correo)}" onclick="${a ? 'accesoQuitar' : 'accesoDar'}(this.dataset.correo)">${a ? 'Quitar' : 'Dar acceso'}</button>`;
+  };
   c.innerHTML = `<div class="card so-card"><div class="card-title" style="margin:0 0 6px">🔐 Accesos a NEGOCIOS y Carteras</div>
-    <div class="so-sub" style="margin-bottom:12px">La persona debe recargar la app para ver el cambio.</div>
-    <div class="modal-field"><label>Correo de Google de la persona</label><input type="email" id="acc-correo" placeholder="persona@gmail.com"></div>
+    <div class="so-sub" style="margin-bottom:12px">${cuentas ? cuentas.length + ' cuentas registradas · ' : ''}${lista.length} con acceso. La persona debe recargar la app para ver el cambio.</div>
+    ${cuentas ? '' : '<div class="empty-panel">Para ver todas las cuentas, ejecuta 5_ver_cuentas.sql en Supabase.</div>'}
+    <div class="modal-field"><label>Dar acceso a un correo que no está en la lista</label><input type="email" id="acc-correo" placeholder="persona@gmail.com"></div>
     <button type="button" class="btn-confirm" onclick="accesoDar()">Dar acceso</button>
-    <div class="so-scroll" style="margin-top:16px"><table class="so-tabla"><thead><tr><th>Correo</th><th></th></tr></thead><tbody>${lista.map(x =>
-      `<tr><td style="overflow-wrap:anywhere">${escHtml(x.correo)}</td><td>${x.admin ? '<b>Propietario</b>' : `<button type="button" class="edit-btn" data-correo="${embAttr(x.correo)}" onclick="accesoQuitar(this.dataset.correo)">Quitar</button>`}</td></tr>`).join('')}</tbody></table></div></div>`;
+    <div class="so-scroll" style="margin-top:16px"><table class="so-tabla"><thead><tr><th>Correo</th><th>Primer ingreso</th><th>Último ingreso</th><th>Acceso</th></tr></thead><tbody>${filas.map(x =>
+      `<tr><td style="overflow-wrap:anywhere">${escHtml(x.correo)}</td><td>${fecha(x.primer_ingreso)}</td><td>${fecha(x.ultimo_ingreso)}</td><td>${boton(x)}</td></tr>`).join('')}</tbody></table></div></div>`;
 }
 async function accesoCambiar(path, opts, ok) {
   try {
@@ -2680,8 +2695,8 @@ async function accesoCambiar(path, opts, ok) {
     showToast(ok); renderAccesos();
   } catch (e) { showToast('⚠️ No se pudo guardar el cambio'); }
 }
-function accesoDar() {
-  const correo = document.getElementById('acc-correo').value.trim().toLowerCase();
+function accesoDar(de) {
+  const correo = String(de || document.getElementById('acc-correo').value).trim().toLowerCase();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)) { showToast('Escribe un correo válido'); return; }
   accesoCambiar('/rest/v1/atocha_accesos', { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ correo }) }, '✅ Acceso dado');
 }
