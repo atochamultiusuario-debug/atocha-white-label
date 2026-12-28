@@ -10597,13 +10597,20 @@ function negWaHtml(tel) {
 // Filtro por categoría: usa el Rubro de cada casilla (Cargar lista pone ahí el nombre del proyecto).
 let negCat = '';
 const negEnCategoria = n => !negCat || (negCat === '-' ? !!(n.nombre || '').trim() && !(n.rubro || '').trim() : (n.rubro || '').trim() === negCat);
-function negCatOpciones() {
-  const cuenta = {};
-  negList().forEach(n => { if (!(n.nombre || '').trim()) return; const r = (n.rubro || '').trim() || '-'; cuenta[r] = (cuenta[r] || 0) + 1; });
-  (state.modules || []).filter(m => !modEsCapital(m)).forEach(m => { const r = (m.name || '').trim(); if (r && !cuenta[r]) cuenta[r] = 0; });
+// Todas las categorías a la vista, como botones: se toca una y la lista muestra solo esa.
+function negCatBotones() {
+  const cuenta = {}; let total = 0;
+  (state.modules || []).filter(m => !modEsCapital(m)).forEach(m => { const r = (m.name || '').trim(); if (r) cuenta[r] = 0; });
+  negList().forEach(n => { if (!(n.nombre || '').trim()) return; const r = (n.rubro || '').trim() || '-'; cuenta[r] = (cuenta[r] || 0) + 1; total++; });
   if (negCat && !(negCat in cuenta)) negCat = '';
-  return '<option value="">Todas las categorías</option>' + Object.keys(cuenta).sort((a, b) => a.localeCompare(b, 'es'))
-    .map(r => `<option value="${embAttr(r)}"${negCat === r ? ' selected' : ''}>${escHtml(r === '-' ? 'Sin categoría' : r)} (${cuenta[r]})</option>`).join('');
+  const boton = (v, t, c) => `<button type="button" class="edit-btn${negCat === v ? ' on' : ''}" aria-pressed="${negCat === v}" data-cat="${embAttr(v)}" onclick="negElegirCat(this.dataset.cat)">${escHtml(t)} (${c})</button>`;
+  return boton('', 'Todas', total) + Object.keys(cuenta).sort((a, b) => a.localeCompare(b, 'es'))
+    .map(r => boton(r, r === '-' ? 'Sin categoría' : r, cuenta[r])).join('');
+}
+function negElegirCat(v) {
+  negCat = v;
+  document.getElementById('neg-cats').innerHTML = negCatBotones();
+  negPintarLista();
 }
 function negPintarLista() {
   const el = document.getElementById('neg-lista-wrap'); if (!el) return;
@@ -10667,9 +10674,10 @@ function renderNegociosPage() {
         <div><div class="card-title" style="margin:0">Listado numerado 1 al 200 · Primera fase</div></div>
         ${negTotalesHtml()}
       </div>
+      <div class="card-title" style="margin:0 0 6px">Categorías · toca una</div>
+      <div id="neg-cats" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">${negCatBotones()}</div>
       <div class="so-filtros">
         <input type="text" id="neg-q" placeholder="Buscar por número (1-200), nombre, rubro, ciudad o vendedora…" value="${embAttr(negF.q)}" oninput="negF.q=this.value;negPintarLista()">
-        <select id="neg-cat" aria-label="Categoría" onchange="negCat=this.value;negPintarLista()">${negCatOpciones()}</select>
         <select onchange="negF.est=this.value;negPintarLista()">
           <option value="">Todos (1–200)</option>
           <option value="con_nombre"${negF.est === 'con_nombre' ? ' selected' : ''}>Con nombre registrado</option>
