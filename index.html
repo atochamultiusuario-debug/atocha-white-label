@@ -1314,7 +1314,7 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
       <div class="nav-section">GoMart &amp; Negocios</div>
       <div class="nav-item" onclick="goPage('tarjetas')" id="nav-tarjetas"><span class="ni" data-i="briefcase"></span><span class="nn">Tarjetas de trabajo</span></div>
       <div class="nav-item" onclick="goPage('gohotels')" id="nav-gohotels"><span class="ni" data-i="hotel"></span><span class="nn">GoHotels · Hoteles</span></div>
-      <div class="nav-item" onclick="goPage('negocios')" id="nav-negocios"><span class="ni" data-i="store"></span><span class="nn">NEGOCIOS (1–400)</span></div>
+      <div class="solo-neg nav-item" onclick="goPage('negocios')" id="nav-negocios"><span class="ni" data-i="store"></span><span class="nn">NEGOCIOS (1–400)</span></div>
       <div class="nav-item" onclick="goPage('vendedoras')" id="nav-vendedoras"><span class="ni" data-i="users"></span><span class="nn">Vendedoras GoMart</span></div>
       <div class="nav-item" onclick="goPage('contratos')" id="nav-contratos"><span class="ni" data-i="note"></span><span class="nn">Contratos GoMart</span></div>
       <div class="nav-section">Módulos</div>
@@ -1334,8 +1334,8 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
       </div>
       <div class="nav-section">Gestión</div>
       <div class="nav-item" onclick="goPage('checklist')" id="nav-checklist"><span class="ni" data-i="list"></span><span class="nn">Checklist Maestro</span> <span class="badge" id="badge-checklist" style="display:none">0</span></div>
-      <div class="nav-item auth-solo" onclick="goPage('cartera-neg')" id="nav-cartera-neg"><span class="ni" data-i="store"></span><span class="nn">Cartera negocios (5.000)</span></div>
-      <div class="nav-item auth-solo" onclick="goPage('cartera-per')" id="nav-cartera-per"><span class="ni" data-i="note"></span><span class="nn">Cartera personas (10.000)</span></div>
+      <div class="solo-neg nav-item auth-solo" onclick="goPage('cartera-neg')" id="nav-cartera-neg"><span class="ni" data-i="store"></span><span class="nn">Cartera negocios (5.000)</span></div>
+      <div class="solo-neg nav-item auth-solo" onclick="goPage('cartera-per')" id="nav-cartera-per"><span class="ni" data-i="note"></span><span class="nn">Cartera personas (10.000)</span></div>
       <div class="nav-item auth-solo" onclick="goPage('reportes')" id="nav-reportes"><span class="ni" data-i="note"></span><span class="nn">Reporte semanal</span></div>
       <div class="nav-item" onclick="goPage('notas')" id="nav-notas"><span class="ni" data-i="note"></span><span class="nn">Notas</span></div>
       <div class="nav-item" onclick="goPage('soportes')" id="nav-soportes"><span class="ni" data-i="clip"></span><span class="nn">Soportes</span></div>
@@ -1344,6 +1344,7 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
       <div class="nav-section">Opciones</div>
       <div class="nav-item" onclick="installApp()" id="nav-app"><span class="ni" data-i="download"></span><span class="nn">Descargar app</span></div>
       <div class="nav-item" onclick="toggleDark()" id="nav-dark"><span class="ni" data-i="moon"></span><span class="nn">Modo Oscuro</span></div>
+      <div class="solo-admin nav-item" onclick="goPage('accesos')" id="nav-accesos"><span class="ni">🔐</span><span class="nn">Accesos</span></div>
       <div class="auth-solo cuenta-caja">👤 <span><small>Cuenta conectada</small><b data-cuenta></b></span></div>
       <div class="nav-item" onclick="authSalir()" id="nav-salir" style="display:none"><span class="ni" data-i="exit"></span><span class="nn">Cerrar sesión</span></div>
       <div class="nav-item" onclick="goPage('config')" id="nav-config"><span class="ni" data-i="gear"></span><span class="nn">Configuración</span></div>
@@ -2628,7 +2629,69 @@ function anVisorHtml(d) {
     ${prog.length ? `<div class="dash-sub" style="margin-top:14px">Por PROGRESS</div>${svgBarrasH(prog)}` : ''}</div>`;
 }
 
+// NEGOCIOS y Carteras: solo para los correos de la tabla atocha_accesos.
+const PAGINAS_NEG = ['negocios', 'negpanel', 'cartera-neg', 'cartera-per'];
+let accesoNeg = !AUTH_ON;
+function accesoNegPoner(si) {
+  accesoNeg = si;
+  document.body.classList.toggle('solo-neg-off', !si);
+}
+async function accesoNegRevisar() {
+  if (!AUTH_ON || !authSession) return;
+  const llave = 'atocha_acceso_neg_' + authSession.user.id;
+  let si = false;
+  try { si = localStorage.getItem(llave) === '1'; } catch (e) { /* sin almacenamiento */ }
+  accesoNegPoner(si);
+  try {
+    const res = await sbFetch('/rest/v1/atocha_accesos?select=*&correo=eq.' + encodeURIComponent(String(authSession.user.email).toLowerCase()));
+    if (!res.ok) return;
+    const antes = accesoNeg;
+    const mio = await res.json();
+    accesoNegPoner(mio.length > 0);
+    document.body.classList.toggle('es-admin', !!(mio[0] && mio[0].admin));
+    try { localStorage.setItem(llave, accesoNeg ? '1' : '0'); } catch (e) { /* sin almacenamiento */ }
+    if (antes !== accesoNeg && (currentPage === 'dashboard' || PAGINAS_NEG.includes(currentPage))) goPage(currentPage);
+  } catch (e) { /* sin conexión: queda lo último conocido */ }
+}
+
+// Pantalla del propietario: quién ve NEGOCIOS y las Carteras. La base de datos rechaza a quien no sea admin.
+async function renderAccesos() {
+  const c = document.getElementById('page-content');
+  c.innerHTML = '<div class="card">Cargando…</div>';
+  let lista;
+  try {
+    const res = await sbFetch('/rest/v1/atocha_accesos?select=*&order=admin.desc,correo.asc');
+    if (!res.ok) throw new Error();
+    lista = await res.json();
+  } catch (e) { if (currentPage === 'accesos') c.innerHTML = '<div class="card">No se pudo cargar. Revisa tu internet y que hayas ejecutado el SQL de accesos.</div>'; return; }
+  if (currentPage !== 'accesos') return;
+  c.innerHTML = `<div class="card so-card"><div class="card-title" style="margin:0 0 6px">🔐 Accesos a NEGOCIOS y Carteras</div>
+    <div class="so-sub" style="margin-bottom:12px">La persona debe recargar la app para ver el cambio.</div>
+    <div class="modal-field"><label>Correo de Google de la persona</label><input type="email" id="acc-correo" placeholder="persona@gmail.com"></div>
+    <button type="button" class="btn-confirm" onclick="accesoDar()">Dar acceso</button>
+    <div class="so-scroll" style="margin-top:16px"><table class="so-tabla"><thead><tr><th>Correo</th><th></th></tr></thead><tbody>${lista.map(x =>
+      `<tr><td style="overflow-wrap:anywhere">${escHtml(x.correo)}</td><td>${x.admin ? '<b>Propietario</b>' : `<button type="button" class="edit-btn" data-correo="${embAttr(x.correo)}" onclick="accesoQuitar(this.dataset.correo)">Quitar</button>`}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+async function accesoCambiar(path, opts, ok) {
+  try {
+    const res = await sbFetch(path, opts);
+    if (res.status === 409) { showToast('Ese correo ya tiene acceso'); return; }
+    if (!res.ok) throw new Error();
+    showToast(ok); renderAccesos();
+  } catch (e) { showToast('⚠️ No se pudo guardar el cambio'); }
+}
+function accesoDar() {
+  const correo = document.getElementById('acc-correo').value.trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)) { showToast('Escribe un correo válido'); return; }
+  accesoCambiar('/rest/v1/atocha_accesos', { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ correo }) }, '✅ Acceso dado');
+}
+function accesoQuitar(correo) {
+  if (!confirm('¿Quitar el acceso a ' + correo + '?')) return;
+  accesoCambiar('/rest/v1/atocha_accesos?correo=eq.' + encodeURIComponent(correo), { method: 'DELETE' }, '✅ Acceso quitado');
+}
+
 function goPage(page) {
+  if (!accesoNeg && PAGINAS_NEG.includes(page)) page = 'dashboard';
   ensureDefaults();
   const cambio = page !== currentPage;
   currentPage = page;
@@ -2666,6 +2729,7 @@ function goPage(page) {
   else if (page === 'vendedoras') renderVendedorasPage();
   else if (page === 'contratos') renderContratosPage();
   else if (page === 'reportes') renderReportes();
+  else if (page === 'accesos') renderAccesos();
   else if (page === 'cartera-neg') renderCartera('neg');
   else if (page === 'cartera-per') renderCartera('per');
   else if (page === 'sync') renderSync();
@@ -2699,6 +2763,7 @@ function getPageTitle(page) {
   if (page === 'contactos') return 'Contactos';
   if (page === 'embudo') return 'Embudo de prospectos';
   if (page === 'reportes') return 'Reporte semanal';
+  if (page === 'accesos') return 'Accesos';
   if (page === 'cartera-neg') return 'Cartera de negocios';
   if (page === 'cartera-per') return 'Cartera de personas';
   if (page === 'sync') return 'Sincronización';
@@ -8694,7 +8759,7 @@ function buscarRender() {
   add('Notas', (state.notes || []).filter(n => has(n.title, n.body)).map(n => it(n.title || 'Sin título', String(n.body || '').slice(0, 80), `goPage('notas')`)));
   add('Ingresos', ingList().filter(i => has(i.concepto)).map(i => it(i.concepto, formatDate(i.fecha) + ' · ' + fmtCOP(i.monto), `dashAbrir('ing')`)));
   add('Tarjetas de trabajo', ttList().filter(t => has(t.nombre, t.desc, t.responsable, t.notas)).map(t => it(t.nombre, (TT_ESTADOS[t.estado] ? TT_ESTADOS[t.estado].n : '') + (t.responsable ? ' · ' + t.responsable : ''), `ttAbrir('${embAttr(t.id)}')`)));
-  add('Negocios (1–400)', negList().filter(n => has('#' + n.num, String(n.num), n.nombre, n.rubro, n.contacto, n.ciudad, n.vendedora)).map(n => it('#' + String(n.num).padStart(3, '0') + ' · ' + (n.nombre || 'Sin nombre'), (NEG_ESTADOS[n.estado] ? NEG_ESTADOS[n.estado].n : '') + (n.rubro ? ' · ' + n.rubro : ''), `negAbrir(${n.num})`)));
+  if (accesoNeg) add('Negocios (1–400)', negList().filter(n => has('#' + n.num, String(n.num), n.nombre, n.rubro, n.contacto, n.ciudad, n.vendedora)).map(n => it('#' + String(n.num).padStart(3, '0') + ' · ' + (n.nombre || 'Sin nombre'), (NEG_ESTADOS[n.estado] ? NEG_ESTADOS[n.estado].n : '') + (n.rubro ? ' · ' + n.rubro : ''), `negAbrir(${n.num})`)));
   add('Vendedoras GoMart', vgList().filter(v => has(v.nombre, v.zona, v.telefono, v.email)).map(v => it(v.nombre, (VG_ESTADOS[v.estado] ? VG_ESTADOS[v.estado].n : '') + (v.zona ? ' · ' + v.zona : ''), `goPage('vendedoras');vgAbrir('${embAttr(v.id)}')`)));
   add('Contratos GoMart', cgList().filter(c => has(c.cod, c.cliente, c.titulo, c.vendedora)).map(c => it((c.cod ? c.cod + ' · ' : '') + (c.cliente || 'Contrato'), (c.titulo || '') + (c.vencimiento ? ' · Vence ' + formatDate(c.vencimiento) : ''), `goPage('contratos');cgForm('${embAttr(c.id)}')`)));
   const total = grupos.reduce((t, g) => t + g.items.length, 0);
@@ -9063,6 +9128,7 @@ async function arrancar() {
   if (!authSession) { pantallaLogin(); return; }
   if (!(await authAsegurar())) { pantallaLogin('expirada'); return; }
   document.querySelectorAll('[data-cuenta]').forEach(el => { el.textContent = (authSession && authSession.user.email) || ''; });
+  accesoNegPoner(false); accesoNegRevisar();
   LS_USER = authSession.user.id;
   peElegir();                                       // primero pregunta: ¿Negocios o Personal?
   if (loadLocal()) { mostrarApp(); return; }
@@ -10547,6 +10613,7 @@ function negCardTopHtml(n) {
   </div>`;
 }
 function dashNegociosCard() {
+  if (!accesoNeg) return '';
   const l = negList();
   const nombrados = l.filter(n => (n.nombre || '').trim()).length;
   const gestionados = l.filter(n => n.estado === 'gestion' || n.estado === 'activo' || (n.gestiones || []).length > 0).length;
@@ -10559,6 +10626,7 @@ function dashNegociosCard() {
   </div>`;
 }
 function dashTop12NegociosSectionHtml() {
+  if (!accesoNeg) return '';
   const top = negTop12();
   return `<div class="section-header" style="margin-top:8px">
     <div class="section-title">Clientes VIP · Top 12</div>
@@ -11607,7 +11675,7 @@ function cgExportarCsv() {
 </script>
 <!-- ══ MODO PERSONAL (solo con ingreso de Google): datos propios, separados de los negocios ══ -->
 <style>
-.auth-solo{display:none}body.auth-on .auth-solo{display:flex}.cuenta-caja{gap:8px;align-items:center;padding:10px 20px;color:#fff;font-size:13px}.cuenta-caja span{min-width:0}.cuenta-caja small{display:block;font-size:10px;opacity:.55;text-transform:uppercase}.cuenta-caja b{display:block;overflow-wrap:anywhere}.toast{z-index:10050}
+.solo-neg-off .solo-neg{display:none!important}body:not(.es-admin) .solo-admin{display:none!important}.auth-solo{display:none}body.auth-on .auth-solo{display:flex}.cuenta-caja{gap:8px;align-items:center;padding:10px 20px;color:#fff;font-size:13px}.cuenta-caja span{min-width:0}.cuenta-caja small{display:block;font-size:10px;opacity:.55;text-transform:uppercase}.cuenta-caja b{display:block;overflow-wrap:anywhere}.toast{z-index:10050}
 #pers,#elegir{position:fixed;inset:0;z-index:10000;background:var(--gray-100,#f3f4f6);color:#111827;overflow:auto;display:none}
 #elegir{z-index:10010;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:20px;text-align:center}
 #elegir button{width:min(360px,100%);padding:22px;border:0;border-radius:16px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08);font:inherit;font-size:19px;font-weight:800;cursor:pointer;color:inherit}
