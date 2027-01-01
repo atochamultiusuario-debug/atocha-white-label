@@ -1312,11 +1312,11 @@ body.en-ventana .btn-ventana, body.en-ventana .btn-app, body.en-ventana #nav-app
       <div class="nav-item" onclick="goPage('tablero')" id="nav-tablero"><span class="ni" data-i="list"></span><span class="nn">Tablero de clientes</span></div>
       <div class="nav-item" onclick="goPage('contactos')" id="nav-contactos"><span class="ni" data-i="users"></span><span class="nn">Contactos</span></div>
       <div class="nav-section">GoMart &amp; Negocios</div>
-      <div class="nav-item" onclick="goPage('tarjetas')" id="nav-tarjetas"><span class="ni" data-i="briefcase"></span><span class="nn">Tarjetas de trabajo</span></div>
-      <div class="nav-item" onclick="goPage('gohotels')" id="nav-gohotels"><span class="ni" data-i="hotel"></span><span class="nn">GoHotels · Hoteles</span></div>
+      <div class="solo-prop nav-item" onclick="goPage('tarjetas')" id="nav-tarjetas"><span class="ni" data-i="briefcase"></span><span class="nn">Tarjetas de trabajo</span></div>
+      <div class="solo-prop nav-item" onclick="goPage('gohotels')" id="nav-gohotels"><span class="ni" data-i="hotel"></span><span class="nn">GoHotels · Hoteles</span></div>
       <div class="solo-neg nav-item" onclick="goPage('negocios')" id="nav-negocios"><span class="ni" data-i="store"></span><span class="nn">NEGOCIOS (1–400)</span></div>
-      <div class="nav-item" onclick="goPage('vendedoras')" id="nav-vendedoras"><span class="ni" data-i="users"></span><span class="nn">Vendedoras GoMart</span></div>
-      <div class="nav-item" onclick="goPage('contratos')" id="nav-contratos"><span class="ni" data-i="note"></span><span class="nn">Contratos GoMart</span></div>
+      <div class="solo-prop nav-item" onclick="goPage('vendedoras')" id="nav-vendedoras"><span class="ni" data-i="users"></span><span class="nn">Vendedoras GoMart</span></div>
+      <div class="solo-prop nav-item" onclick="goPage('contratos')" id="nav-contratos"><span class="ni" data-i="note"></span><span class="nn">Contratos GoMart</span></div>
       <div class="nav-section">Módulos</div>
       <div id="sb-modules"></div>
       <div class="nav-section nav-fold" id="fin-head" onclick="finToggle()"><span>Finanzas y más</span><span id="fin-ar">▸</span></div>
@@ -2632,6 +2632,9 @@ function anVisorHtml(d) {
 // NEGOCIOS y Carteras: solo para los correos de la tabla atocha_accesos.
 const PAGINAS_NEG = ['negocios', 'negpanel', 'cartera-neg', 'cartera-per'];
 let accesoNeg = !AUTH_ON;
+// Tarjetas de trabajo, GoHotels, Vendedoras y Contratos GoMart: solo el propietario.
+const PAGINAS_PROP = ['tarjetas', 'gohotels', 'vendedoras', 'contratos'];
+const esProp = () => !AUTH_ON || document.body.classList.contains('es-admin');
 function accesoNegPoner(si) {
   accesoNeg = si;
   document.body.classList.toggle('solo-neg-off', !si);
@@ -2642,13 +2645,21 @@ async function accesoNegRevisar() {
   let si = false;
   try { si = localStorage.getItem(llave) === '1'; } catch (e) { /* sin almacenamiento */ }
   accesoNegPoner(si);
+  const llaveProp = 'atocha_propietario_' + authSession.user.id;
+  let eraProp = false;
+  try { eraProp = localStorage.getItem(llaveProp) === '1'; } catch (e) { /* sin almacenamiento */ }
+  document.body.classList.toggle('es-admin', eraProp);
+  if (eraProp && currentPage === 'dashboard') goPage('dashboard');
   try {
     const res = await sbFetch('/rest/v1/atocha_accesos?select=*&correo=eq.' + encodeURIComponent(String(authSession.user.email).toLowerCase()));
     if (!res.ok) return;
     const antes = accesoNeg;
     const mio = await res.json();
     accesoNegPoner(mio.length > 0);
-    document.body.classList.toggle('es-admin', !!(mio[0] && mio[0].admin));
+    const prop = !!(mio[0] && mio[0].admin), cambioProp = prop !== esProp();
+    document.body.classList.toggle('es-admin', prop);
+    try { localStorage.setItem(llaveProp, prop ? '1' : '0'); } catch (e) { /* sin almacenamiento */ }
+    if (cambioProp && (currentPage === 'dashboard' || PAGINAS_PROP.includes(currentPage))) goPage(currentPage);
     try { localStorage.setItem(llave, accesoNeg ? '1' : '0'); } catch (e) { /* sin almacenamiento */ }
     if (antes !== accesoNeg && (currentPage === 'dashboard' || PAGINAS_NEG.includes(currentPage))) goPage(currentPage);
   } catch (e) { /* sin conexión: queda lo último conocido */ }
@@ -2707,6 +2718,7 @@ function accesoQuitar(correo) {
 
 function goPage(page) {
   if (!accesoNeg && PAGINAS_NEG.includes(page)) page = 'dashboard';
+  if (!esProp() && PAGINAS_PROP.includes(page)) page = 'dashboard';
   ensureDefaults();
   const cambio = page !== currentPage;
   currentPage = page;
@@ -8773,10 +8785,10 @@ function buscarRender() {
   add('Aliados', aliList().filter(a => has(a.nombre, a.contacto, a.notas, a.email)).map(a => it(a.nombre, (ALI_TIPOS[a.tipo] || {}).n || '', `aliOpen('${embAttr(a.id)}')`)));
   add('Notas', (state.notes || []).filter(n => has(n.title, n.body)).map(n => it(n.title || 'Sin título', String(n.body || '').slice(0, 80), `goPage('notas')`)));
   add('Ingresos', ingList().filter(i => has(i.concepto)).map(i => it(i.concepto, formatDate(i.fecha) + ' · ' + fmtCOP(i.monto), `dashAbrir('ing')`)));
-  add('Tarjetas de trabajo', ttList().filter(t => has(t.nombre, t.desc, t.responsable, t.notas)).map(t => it(t.nombre, (TT_ESTADOS[t.estado] ? TT_ESTADOS[t.estado].n : '') + (t.responsable ? ' · ' + t.responsable : ''), `ttAbrir('${embAttr(t.id)}')`)));
+  if (esProp()) add('Tarjetas de trabajo', ttList().filter(t => has(t.nombre, t.desc, t.responsable, t.notas)).map(t => it(t.nombre, (TT_ESTADOS[t.estado] ? TT_ESTADOS[t.estado].n : '') + (t.responsable ? ' · ' + t.responsable : ''), `ttAbrir('${embAttr(t.id)}')`)));
   if (accesoNeg) add('Negocios (1–400)', negList().filter(n => has('#' + n.num, String(n.num), n.nombre, n.rubro, n.contacto, n.ciudad, n.vendedora)).map(n => it('#' + String(n.num).padStart(3, '0') + ' · ' + (n.nombre || 'Sin nombre'), (NEG_ESTADOS[n.estado] ? NEG_ESTADOS[n.estado].n : '') + (n.rubro ? ' · ' + n.rubro : ''), `negAbrir(${n.num})`)));
-  add('Vendedoras GoMart', vgList().filter(v => has(v.nombre, v.zona, v.telefono, v.email)).map(v => it(v.nombre, (VG_ESTADOS[v.estado] ? VG_ESTADOS[v.estado].n : '') + (v.zona ? ' · ' + v.zona : ''), `goPage('vendedoras');vgAbrir('${embAttr(v.id)}')`)));
-  add('Contratos GoMart', cgList().filter(c => has(c.cod, c.cliente, c.titulo, c.vendedora)).map(c => it((c.cod ? c.cod + ' · ' : '') + (c.cliente || 'Contrato'), (c.titulo || '') + (c.vencimiento ? ' · Vence ' + formatDate(c.vencimiento) : ''), `goPage('contratos');cgForm('${embAttr(c.id)}')`)));
+  if (esProp()) add('Vendedoras GoMart', vgList().filter(v => has(v.nombre, v.zona, v.telefono, v.email)).map(v => it(v.nombre, (VG_ESTADOS[v.estado] ? VG_ESTADOS[v.estado].n : '') + (v.zona ? ' · ' + v.zona : ''), `goPage('vendedoras');vgAbrir('${embAttr(v.id)}')`)));
+  if (esProp()) add('Contratos GoMart', cgList().filter(c => has(c.cod, c.cliente, c.titulo, c.vendedora)).map(c => it((c.cod ? c.cod + ' · ' : '') + (c.cliente || 'Contrato'), (c.titulo || '') + (c.vencimiento ? ' · Vence ' + formatDate(c.vencimiento) : ''), `goPage('contratos');cgForm('${embAttr(c.id)}')`)));
   const total = grupos.reduce((t, g) => t + g.items.length, 0);
   if (!total) { box.innerHTML = '<div class="bus-vacio">Sin resultados para "' + escHtml(inp.value.trim()) + '".</div>'; return; }
   box.innerHTML = grupos.map(g => `<div class="bus-g">${escHtml(g.titulo)} <span>${g.items.length}</span></div>` +
@@ -10350,6 +10362,7 @@ function ttCardHtml(c) {
   </div>`;
 }
 function dashTarjetasCard() {
+  if (!esProp()) return '';
   const l = ttList();
   const act = l.filter(x => x.estado !== 'cerrada' && x.estado !== 'pausada').length;
   const cer = l.filter(x => x.estado === 'cerrada').length;
@@ -10362,6 +10375,7 @@ function dashTarjetasCard() {
   </div>`;
 }
 function dashTarjetasSectionHtml() {
+  if (!esProp()) return '';
   const l = ttList();
   return `<div class="section-header" style="margin-top:20px">
     <div class="section-title">Tarjetas de trabajo · Negocios (${l.length})</div>
@@ -11283,6 +11297,7 @@ function vgTotales(v) {
   return { ventasTotal, recaudadoTotal, comision, cantidad: ventas.length };
 }
 function dashVendedorasCard() {
+  if (!esProp()) return '';
   const l = vgList();
   const act = l.filter(v => v.estado === 'activa').length;
   const totV = l.reduce((s, v) => s + vgTotales(v).ventasTotal, 0);
@@ -11498,6 +11513,7 @@ function cgEstadoReal(c) {
   return 'vigente';
 }
 function dashContratosCard() {
+  if (!esProp()) return '';
   const l = cgList();
   const vig = l.filter(c => { const e = cgEstadoReal(c); return e === 'vigente' || e === 'por_vencer' || e === 'renovado'; }).length;
   const pv = l.filter(c => cgEstadoReal(c) === 'por_vencer').length;
@@ -11690,7 +11706,7 @@ function cgExportarCsv() {
 </script>
 <!-- ══ MODO PERSONAL (solo con ingreso de Google): datos propios, separados de los negocios ══ -->
 <style>
-.solo-neg-off .solo-neg{display:none!important}body:not(.es-admin) .solo-admin{display:none!important}.auth-solo{display:none}body.auth-on .auth-solo{display:flex}.cuenta-caja{gap:8px;align-items:center;padding:10px 20px;color:#fff;font-size:13px}.cuenta-caja span{min-width:0}.cuenta-caja small{display:block;font-size:10px;opacity:.55;text-transform:uppercase}.cuenta-caja b{display:block;overflow-wrap:anywhere}.toast{z-index:10050}
+.solo-neg-off .solo-neg{display:none!important}body:not(.es-admin) .solo-admin{display:none!important}body.auth-on:not(.es-admin) .solo-prop{display:none!important}.auth-solo{display:none}body.auth-on .auth-solo{display:flex}.cuenta-caja{gap:8px;align-items:center;padding:10px 20px;color:#fff;font-size:13px}.cuenta-caja span{min-width:0}.cuenta-caja small{display:block;font-size:10px;opacity:.55;text-transform:uppercase}.cuenta-caja b{display:block;overflow-wrap:anywhere}.toast{z-index:10050}
 #pers,#elegir{position:fixed;inset:0;z-index:10000;background:var(--gray-100,#f3f4f6);color:#111827;overflow:auto;display:none}
 #elegir{z-index:10010;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:20px;text-align:center}
 #elegir button{width:min(360px,100%);padding:22px;border:0;border-radius:16px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08);font:inherit;font-size:19px;font-weight:800;cursor:pointer;color:inherit}
